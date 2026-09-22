@@ -1,6861 +1,0 @@
-<!DOCTYPE html>
-<html lang="hu">
-<head>
-  <meta charset="UTF-8">
-  <title>Az én oldalam</title>
-</head>
-<body>
-  <h1>Szia!</h1>
-  <p>Dokumentum 1
-
-Free Coloring Pages – Fejlesztői specifikáció
-1. Projekt áttekintése
-1.1 A projekt célja
-A Free Coloring Pages célja egy modern, felhasználóbarát online platform létrehozása, ahol a látogatók ingyenesen böngészhetnek, gyűjthetnek és nyomtathatnak színezőket, majd ezekből saját, személyre szabott színezőkönyvet állíthatnak össze.
-A projekt nem egy hagyományos WordPress weboldalnak készül, hanem egy fokozatosan bővíthető webalkalmazásnak, amelynek alapját ugyan a WordPress biztosítja, de az üzleti logika saját fejlesztésű pluginokban valósul meg.
-A hosszú távú cél egy olyan rendszer kialakítása, amely egyszerre szolgálja ki:
-* az alkalmi látogatókat, 
-* a regisztrált felhasználókat, 
-* valamint a későbbi prémium előfizetőket, 
-miközben ugyanarra az architektúrára épül, és nem igényel teljes újraírást az egyes fejlesztési fázisok között.
-
-1.2 A projekt filozófiája
-A fejlesztés során alapelvként lett meghatározva, hogy mindig a lehető legegyszerűbb működő megoldást készítjük el, de úgy, hogy annak szerkezete később bővíthető legyen.
-Ez azt jelenti, hogy:
-* nem készülnek el idő előtt olyan funkciók, amelyekre még nincs szükség, 
-* ugyanakkor minden új kódrészlet úgy készül, hogy később minimális módosítással átállítható legyen fejlettebb működésre. 
-Ez a szemlélet biztosítja, hogy a projekt gyorsan fejlődhessen, miközben hosszú távon is fenntartható marad.
-
-1.3 A projekt hosszú távú víziója
-A jelenlegi cél egy olyan színezőkönyv-készítő rendszer felépítése, amelyben a felhasználó:
-* színezőket böngészhet, 
-* egyetlen kattintással saját könyvéhez adhatja azokat, 
-* tetszőleges PDF-et készíthet belőlük, 
-* majd később ugyanazt a könyvet elmentheti, szerkesztheti és újra felhasználhatja. 
-A hosszú távú terv azonban ennél jelentősen tovább mutat.
-A rendszer fokozatosan egy teljes értékű Coloring Book Builder alkalmazássá fejlődik, amely támogatni fogja többek között:
-* több saját könyv kezelését, 
-* könyvek mentését felhasználói fiókhoz, 
-* eszközök közötti szinkronizálást, 
-* egyedi borítók készítését, 
-* saját könyvcímek használatát, 
-* Drag & Drop oldalrendezést, 
-* különböző PDF elrendezéseket, 
-* prémium tartalmakat, 
-* valamint mesterséges intelligencia segítségével automatikusan összeállított színezőkönyveket. 
-
-1.4 A fejlesztés alapelve
-A projekt egyik legfontosabb döntése az volt, hogy az üzleti logika nem a WordPress különböző pluginjeiben fog szétszóródni, hanem egy saját fejlesztésű rendszerben koncentrálódik.
-A WordPress ebben a projektben elsősorban keretrendszerként működik.
-Feladatai:
-* tartalomkezelés, 
-* felhasználók kezelése, 
-* médiafájlok kezelése, 
-* adminisztráció. 
-Minden speciális működés – például:
-* My Coloring Book, 
-* PDF generálás, 
-* könyvépítés, 
-* könyvek kezelése, 
-* jövőbeni prémium funkciók, 
-a saját fejlesztésű plugin feladata marad.
-Ez biztosítja, hogy a projekt hosszú távon ne függjön egyetlen külső bővítmény architektúrájától sem.
-
-1.5 Fejlesztési stratégia
-A fejlesztés tudatosan több egymásra épülő fázisra lett bontva.
-1. fázis – Ingyenes használat
-A látogatók regisztráció nélkül:
-* böngészhetnek, 
-* saját könyvet építhetnek, 
-* PDF-et készíthetnek. 
-Ebben a fázisban a gyors használhatóság a legfontosabb.
-
-2. fázis – Regisztráció
-A felhasználó dönthet úgy, hogy regisztrál.
-A regisztráció célja nem pusztán a belépés, hanem az adatok hosszú távú megőrzése.
-A vendégként összeállított könyvek automatikusan átkerülhetnek a felhasználói fiókba.
-
-3. fázis – Saját könyvek
-A felhasználók már nem egyetlen könyvet kezelnek, hanem több különálló könyvet.
-Például:
-* Dinosaurs 
-* Cats 
-* Christmas 
-* Princesses 
-Mindegyik külön menthető és szerkeszthető.
-
-4. fázis – Prémium szolgáltatások
-A prémium funkciók nem külön rendszert alkotnak, hanem a meglévő rendszer kibővített lehetőségei.
-Ilyenek lehetnek:
-* korlátlan könyvek, 
-* egyedi borítók, 
-* saját címek, 
-* fejlett PDF lehetőségek, 
-* prémium színezők, 
-* AI-alapú könyvkészítés. 
-
-1.6 Felhasználói élmény (UX) alapelve
-A teljes projekt egyik legfontosabb célja, hogy a rendszer használata természetesnek és egyszerűnek érződjön.
-A felhasználónak lehetőség szerint:
-* ne kelljen technikai döntéseket hoznia, 
-* ne kelljen bonyolult beállításokat keresnie, 
-* mindig egyértelmű legyen a következő lépés, 
-* a rendszer automatikusan folytassa a megkezdett folyamatokat. 
-Ennek egyik legfontosabb példája a regisztráció.
-A cél az, hogy a látogató ne a weboldalra érkezéskor találkozzon regisztrációs kényszerrel, hanem csak akkor, amikor valódi értéket szeretne elmenteni vagy letölteni.
-Ezért a projekt jelenlegi iránya szerint:
-* a könyv építése vendégként is teljes értékű, 
-* a regisztráció csak a könyv végleges mentése vagy PDF letöltése előtt válik szükségessé, 
-* a rendszer automatikusan megőrzi a korábban összeállított könyvet, és a regisztráció után ugyanonnan folytatja a munkát. 
-Ez a megközelítés jelentősen javítja a felhasználói élményt, miközben üzleti szempontból is kedvezőbb konverziót eredményezhet.
-
-2. Rendszerarchitektúra
-2.1 Általános architektúra
-A Free Coloring Pages projekt egy WordPress alapú webalkalmazás, amelyben a WordPress biztosítja az alap infrastruktúrát, míg az üzleti logika döntő része saját fejlesztésű pluginokban valósul meg.
-Az architektúra egyik legfontosabb célja a rétegek egyértelmű szétválasztása.
-Felhasználó
-        │
-        ▼
-WordPress Frontend
-(Astra + Spectra + Gutenberg)
-        │
-        ▼
-Saját Pluginok
-(My Coloring Book, PDF Generator stb.)
-        │
-        ▼
-WordPress Core
-        │
-        ▼
-Adatbázis
-Ennek a felépítésnek köszönhetően a megjelenés, az üzleti logika és az adattárolás egymástól függetlenül fejleszthető.
-
-2.2 A WordPress szerepe
-A WordPress ebben a projektben nem maga az alkalmazás, hanem annak alapplatformja.
-Feladatai:
-* oldalak kezelése; 
-* bejegyzések kezelése; 
-* kategóriák; 
-* médiatár; 
-* ACF mezők tárolása; 
-* felhasználók kezelése; 
-* adminisztráció; 
-* jogosultságok; 
-* bővítmények futtatása. 
-A projekt egyik alapelve, hogy a WordPress Core működését a lehető legkevésbé módosítjuk, és minden egyedi logika külön pluginban kap helyet.
-
-2.3 A saját plugin szerepe
-A projekt központi eleme a saját fejlesztésű plugin.
-Jelenlegi neve:
-Coloring PDF Generator
-A plugin azonban már nem csupán PDF generálásra szolgál.
-Folyamatosan egy komplex alkalmazássá fejlődik, amely több önálló modult foglal magában.
-A plugin feladatai jelenleg:
-* PDF generálás (A4, A5) 
-* My Coloring Book 
-* könyvépítés 
-* AJAX kommunikáció 
-* shortcodes 
-* JavaScript alkalmazás 
-* Local Storage kezelés 
-A jövőben ugyanebben a pluginban kap helyet:
-* Drag & Drop 
-* több könyv kezelése 
-* borítókezelés 
-* könyvcímek 
-* felhasználói könyvek 
-* kedvencek 
-* prémium funkciók 
-* AI könyvkészítő 
-A cél, hogy minden üzleti logika ugyanabban az architektúrában maradjon.
-
-2.4 Frontend architektúra
-A frontend teljes egészében WordPress alapokra épül.
-Használt technológiák:
-* Astra Theme 
-* Spectra Blocks 
-* Gutenberg 
-* saját CSS 
-* saját JavaScript 
-A frontend nem használ külön JavaScript frameworköt (React, Vue, Angular stb.).
-Ez tudatos döntés.
-Indokok:
-* kisebb terhelés; 
-* egyszerűbb karbantartás; 
-* WordPress kompatibilitás; 
-* hosszú távú stabilitás. 
-
-2.5 Backend architektúra
-A backend jelenleg PHP alapú.
-A plugin:
-* shortcode-okat regisztrál; 
-* AJAX végpontokat biztosít; 
-* PDF-et generál; 
-* WordPress hookokat használ; 
-* kommunikál az ACF mezőkkel. 
-A cél, hogy a JavaScript soha ne közvetlenül az adatbázissal kommunikáljon, hanem mindig a pluginon keresztül.
-
-2.6 Adattárolási stratégia
-Ez a projekt egyik legfontosabb architekturális döntése.
-A fejlesztés több fázisra lett bontva.
-Jelenlegi állapot
-A My Coloring Book vendég felhasználóknál Local Storage-ban tárolja az adatokat.
-Ennek oka:
-* gyors fejlesztés; 
-* regisztráció nélküli használat; 
-* azonnali működés. 
-Ez azonban csak ideiglenes adattárolási réteg.
-A projekt hosszú távon nem erre épül.
-
-Tervezett végleges állapot
-A végleges rendszerben minden könyv adatbázisban lesz tárolva.
-A Local Storage szerepe kizárólag ideiglenes gyorsítótár lesz.
-Tervezett architektúra:
-Guest User
-
-↓
-
-Visitor ID
-
-↓
-
-Temporary Book
-
-↓
-
-Registration
-
-↓
-
-User Book
-
-↓
-
-Database
-Így a vendégként elkészített könyvek elvesztése nélkül átkerülhetnek a regisztrált felhasználóhoz.
-
-2.7 Adatforrás elválasztása
-A fejlesztés során alapelv lett, hogy az üzleti logika soha ne tudja, honnan érkeznek az adatok.
-Például:
-Most:
-BookStorage
-
-↓
-
-Local Storage
-Később:
-BookStorage
-
-↓
-
-AJAX
-
-↓
-
-Database
-A felsőbb rétegek számára ez teljesen átlátszó marad.
-Ez biztosítja, hogy később ne kelljen újraírni a teljes alkalmazást.
-
-2.8 UI és adatmodell szétválasztása
-A fejlesztés során fontos döntés volt, hogy a felhasználói felület ne közvetlenül tömbökkel dolgozzon.
-Régi megközelítés:
-[12,18,45,63]
-Új megközelítés:
-Book Entity
-
-↓
-
-pages
-
-↓
-
-UI
-Ez azért fontos, mert később ugyanaz az objektum tartalmazhatja:
-* könyv címét; 
-* borítót; 
-* layoutot; 
-* létrehozási dátumot; 
-* tulajdonost; 
-* jogosultságokat; 
-* prémium információkat. 
-A felületnek ezekről nem kell tudnia.
-
-2.9 Moduláris felépítés
-A projekt egyik legfontosabb célja, hogy minden nagyobb funkció külön modul legyen.
-Például:
-PDF Generator
-
-My Coloring Book
-
-Book Storage
-
-Book Collection
-
-Favorites
-
-Premium
-
-AI Builder
-Ezek egymással kommunikálnak, de önállóan is fejleszthetők.
-Ez jelentősen megkönnyíti a későbbi bővítéseket.
-
-2.10 Miért nem egy kész rendszerre épül?
-A fejlesztés során több lehetőség is felmerült:
-* WooCommerce alapú megoldás 
-* Membership plugin 
-* Learning Management rendszer 
-* Social plugin 
-* kész Book Builder plugin 
-Végül ezek mind elvetésre kerültek.
-Ennek oka, hogy egyik sem a projekt igényeire készült.
-Mindegyik:
-* túl nagy, 
-* túl sok felesleges funkciót tartalmaz, 
-* saját adatmodellt használ, 
-* nehezen alakítható át. 
-A saját plugin ezzel szemben pontosan azt a funkcionalitást valósítja meg, amire a projektnek szüksége van, és semmi fölöslegeset.
-
-2.11 Hosszú távú architektúra
-A jelenlegi cél nem egy egyszerű PDF-generátor fenntartása, hanem egy olyan stabil architektúra kialakítása, amelyre évek múlva is új funkciók építhetők.
-A teljes rendszer várható fejlődése:
-PDF Generator
-
-↓
-
-My Coloring Book
-
-↓
-
-Book Collection
-
-↓
-
-User Books
-
-↓
-
-Cloud Sync
-
-↓
-
-Premium Features
-
-↓
-
-AI Book Builder
-
-↓
-
-Marketplace (lehetséges jövőbeli irány)
-Ez a felépítés biztosítja, hogy a projekt ne zsákutcába fejlődjön, hanem fokozatosan bővíthető maradjon anélkül, hogy az alapokat újra kellene tervezni vagy írni.
-
-3. Meghozott architekturális döntések
-3.1 Általános fejlesztési filozófia
-A projekt során már a kezdetektől alapelvként lett meghatározva, hogy nem a lehető leggyorsabb megoldást, hanem a hosszú távon fenntartható és bővíthető architektúrát építjük fel.
-Ez a gyakorlatban azt jelenti, hogy minden jelentősebb technológiai döntés előtt több alternatívát is megvizsgáltunk, majd azt a megoldást választottuk, amely:
-* hosszú távon stabil, 
-* könnyen karbantartható, 
-* jól illeszkedik a WordPress ökoszisztémába, 
-* nem okoz vendor lock-int, 
-* és lehetővé teszi a projekt fokozatos bővítését. 
-Ennek köszönhetően a rendszer jelenlegi állapota ugyan egyszerűbb, mint a végleges cél, de az architektúra már most felkészült a későbbi fejlesztésekre.
-
-3.2 Miért WordPress?
-A projekt indulásakor több lehetőség is felmerült:
-* egyedi PHP alkalmazás; 
-* Laravel; 
-* Node.js; 
-* headless CMS; 
-* WordPress. 
-Végül a WordPress mellett döntöttünk.
-Indokok
-A projekt jelentős része tartalomkezelésből áll:
-* több ezer színező; 
-* kategóriák; 
-* címkék; 
-* SEO; 
-* képek kezelése; 
-* adminisztráció. 
-Ezeket a WordPress rendkívül stabilan és kiforrottan biztosítja.
-Így nem kell saját CMS-t fejleszteni, és az energiát a valódi üzleti logikára lehet fordítani.
-
-3.3 Miért Astra?
-Több sablon is szóba került.
-A végső választás az Astra lett.
-Indokok
-* rendkívül gyors; 
-* tiszta HTML struktúra; 
-* kiváló Gutenberg kompatibilitás; 
-* Spectra támogatás; 
-* könnyen testreszabható; 
-* nem erőltet saját page buildert; 
-* minimális felesleges CSS és JavaScript. 
-A cél egy gyors weboldal volt, nem egy látványos, de nehézkes sablon.
-
-3.4 Miért Spectra?
-Oldalépítőként több lehetőség is felmerült:
-* Elementor; 
-* Bricks; 
-* Beaver Builder; 
-* Spectra. 
-A Spectra mellett döntöttünk.
-Indokok
-* natív Gutenberg blokkokra épül; 
-* nem zár be saját rendszerébe; 
-* könnyen exportálható; 
-* kevés extra terhelést jelent; 
-* jól együttműködik az Astrával. 
-A cél az volt, hogy a lehető legtovább maradjunk a WordPress natív szerkesztési modelljénél.
-
-3.5 Miért Gutenberg?
-A Gutenberg használata tudatos döntés volt.
-Nem szerettünk volna egy olyan page buildert választani, amely:
-* saját shortcode rendszert használ; 
-* saját adatstruktúrát épít; 
-* nehezen migrálható. 
-A Gutenberg:
-* WordPress Core része; 
-* hosszú távon támogatott; 
-* egyre fejlettebb; 
-* jól kombinálható saját fejlesztésekkel. 
-
-3.6 Miért saját plugin?
-A projekt legfontosabb döntése az volt, hogy a teljes üzleti logika saját pluginban készül el.
-Ennek oka, hogy a projekt nem egy egyszerű weboldal, hanem egy speciális alkalmazás.
-A saját plugin biztosítja:
-* teljes kontrollt; 
-* egyszerű bővíthetőséget; 
-* átlátható kódszerkezetet; 
-* külső pluginoktól való függetlenséget. 
-A saját plugin kezeli többek között:
-* PDF generálást; 
-* My Coloring Book rendszert; 
-* könyvépítést; 
-* AJAX kommunikációt; 
-* később pedig a teljes prémium funkcionalitást is. 
-
-3.7 Miért nem WooCommerce?
-Felmerült, hogy már a projekt elején WooCommerce-re építsük a prémium rendszert.
-Ezt végül elvetettük.
-Indokok
-A WooCommerce jelenleg még nem ad valódi értéket.
-Most még nincs:
-* fizetős termék; 
-* előfizetés; 
-* rendelési folyamat. 
-Ha most épülne be, csak feleslegesen növelné a rendszer bonyolultságát.
-A WooCommerce később könnyen integrálható lesz, mert ugyanazt a WordPress felhasználói rendszert használja.
-
-3.8 Miért WP User Manager?
-A felhasználói rendszerhez több plugin is szóba került.
-Végül a WP User Manager (WPUM) lett kiválasztva.
-A döntés indokai
-* WordPress natív felhasználókat használ; 
-* nem épít saját user adatbázist; 
-* frontend login és regisztrációt biztosít; 
-* jól testreszabható; 
-* shortcode alapú; 
-* kompatibilis WooCommerce-szel. 
-A WPUM szerepe kizárólag a felhasználói felület biztosítása.
-Az üzleti logika nem kerül bele.
-
-3.9 Miért nem Membership plugin?
-Vizsgáltunk több komplett membership rendszert is.
-Ezek végül nem kerültek bevezetésre.
-Indokok
-A projektnek nincs szüksége:
-* fórumra; 
-* csoportokra; 
-* közösségi profilokra; 
-* előfizetés kezelésre; 
-* komplex jogosultsági rendszerre. 
-A cél sokkal egyszerűbb:
-* regisztráció; 
-* bejelentkezés; 
-* saját könyvek; 
-* későbbi prémium funkciók. 
-Ezért egy kisebb, rugalmasabb rendszer sokkal jobban illeszkedik a projekthez.
-
-3.10 Miért Local Storage-val indult a fejlesztés?
-Ez volt az egyik legtöbbet átgondolt döntés.
-A My Coloring Book első verziója Local Storage-t használ.
-Ennek oka:
-* gyors fejlesztés; 
-* regisztráció nélküli használat; 
-* azonnali működés; 
-* MVP gyors elkészítése. 
-Fontos azonban, hogy ez soha nem volt végleges cél, hanem tudatos átmeneti megoldás.
-
-3.11 Miért döntöttünk később adatbázis alapú működés mellett?
-A projekt előrehaladtával világossá vált, hogy a Local Storage hosszú távon több problémát okozna:
-* eszközváltáskor elvesznek az adatok; 
-* nincs szinkronizálás; 
-* nem kezel több könyvet megfelelően; 
-* nem támogatja a prémium funkciókat; 
-* nem kapcsolható felhasználói fiókhoz. 
-Ezért stratégiai döntés született:
-A végleges rendszer adatbázis alapú lesz, és a Local Storage legfeljebb átmeneti vagy gyorsítótár szerepet kap.
-Ez a döntés még a Drag & Drop fejlesztése előtt született meg, hogy később ne kelljen visszalépni és újraírni az alapokat.
-
-3.12 Miért nem kezdtük el azonnal a Drag & Drop fejlesztését?
-Az eredeti terv szerint a következő nagy funkció a Drag & Drop lett volna.
-A fejlesztés során azonban felismertük, hogy ez rossz sorrend lenne.
-Ha először a Drag & Drop készül el, majd később átállunk adatbázisra és több könyvre, akkor annak jelentős részét újra kellene írni.
-Ezért a fejlesztési prioritás megváltozott:
-1. Stabil adattárolási architektúra. 
-2. Felhasználói rendszer. 
-3. Adatbázis alapú könyvek. 
-4. Drag & Drop. 
-Így a Drag & Drop már a végleges adatszerkezetre épülhet.
-
-3.13 Az egyik legfontosabb döntés
-A projekt során végül kialakult egy alapelv, amely minden későbbi fejlesztésre érvényes.
-Nem ideiglenes funkciókat fejlesztünk, hanem végleges architektúrát építünk fokozatosan.
-Ez azt jelenti, hogy egy új funkció fejlesztése előtt mindig azt vizsgáljuk meg:
-* hogyan fog működni két év múlva; 
-* hogyan illeszkedik a regisztrációs rendszerhez; 
-* hogyan fog adatbázissal működni; 
-* hogyan bővíthető prémium funkciókkal; 
-* hogyan kerülhető el a későbbi teljes újraírás. 
-Ez az elv határozza meg a projekt teljes további fejlesztési irányát.
-
-4. WordPress környezet
-4.1 Általános környezet
-A Free Coloring Pages projekt teljes egészében WordPress alapokra épül.
-A cél nem egy egyedi PHP alkalmazás készítése volt, hanem egy olyan professzionális WordPress rendszer felépítése, amely hosszú távon stabilan fejleszthető, jól karbantartható és könnyen bővíthető.
-Az alapelv:
-* a WordPress biztosítja az infrastruktúrát; 
-* a saját pluginok biztosítják az üzleti logikát; 
-* a design a lehető legközelebb marad a WordPress natív működéséhez. 
-
-4.2 Téma (Theme)
-Astra
-A weboldal az Astra sablonra épül.
-Miért ezt választottuk?
-Az Astra jelenleg az egyik leggyorsabb és legtisztább WordPress sablon.
-Előnyei:
-* minimális CSS; 
-* minimális JavaScript; 
-* kiváló teljesítmény; 
-* Gutenberg kompatibilitás; 
-* Spectra kompatibilitás; 
-* könnyű testreszabhatóság; 
-* hosszú távú támogatás. 
-A projekt során cél volt, hogy a sablon csak a megjelenést biztosítsa, ne tartalmazzon üzleti logikát.
-
-4.3 Oldalszerkesztő
-Gutenberg
-A teljes weboldal Gutenberg blokkokkal készül.
-Ez tudatos döntés volt.
-Nem használunk:
-* Elementor; 
-* Divi; 
-* WPBakery; 
-* Beaver Builder. 
-A Gutenberg előnyei:
-* WordPress Core része; 
-* gyors; 
-* hosszú távon támogatott; 
-* könnyen kombinálható saját fejlesztésekkel. 
-
-4.4 Spectra
-A Gutenberg bővítésére a Spectra plugin került kiválasztásra.
-Feladata:
-* fejlettebb blokkok biztosítása; 
-* modernebb layout lehetőségek; 
-* reszponzív szerkesztés; 
-* egyszerűbb oldalépítés. 
-A Spectra kizárólag a megjelenést szolgálja.
-Semmilyen üzleti logika nincs benne.
-
-4.5 ACF (Advanced Custom Fields)
-A projekt egyik legfontosabb pluginje.
-Feladata:
-a színezőkhöz tartozó egyedi mezők kezelése.
-Jelenleg ezek közül a legfontosabb:
-print_image
-Ez tartalmazza azt a nagy felbontású képet, amelyből a PDF készül.
-A plugin jelenleg ezt használja:
-get_field('print_image')
-A jövőben további ACF mezők is megjelenhetnek:
-* difficulty 
-* recommended_age 
-* premium_only 
-* cover_image 
-* featured 
-* AI metadata 
-
-4.6 Saját plugin
-Coloring PDF Generator
-Ez a projekt központi pluginje.
-Bár eredetileg PDF generátorként indult, mára a teljes üzleti logika ide került.
-Feladata jelenleg:
-* PDF generálás 
-* My Coloring Book 
-* könyvépítő 
-* AJAX végpontok 
-* shortcode-ok 
-* JavaScript alkalmazás 
-* Local Storage kezelés 
-A jövőben ugyanebbe a pluginba kerül:
-* Drag & Drop 
-* Book Collection 
-* Cover rendszer 
-* kedvencek 
-* AI Book Builder 
-* prémium funkciók 
-A cél, hogy minden üzleti logika egyetlen jól szervezett pluginban maradjon.
-
-4.7 PDF könyvtár
-A PDF generáláshoz a projekt az FPDF könyvtárat használja.
-Jelenlegi felhasználása:
-* A4 PDF 
-* A5 PDF 
-* Full Book 
-* Half Book 
-* Mini Book 
-A PDF generálás teljes egészében szerveroldalon történik.
-A JavaScript kizárólag az oldalak listáját küldi át.
-
-4.8 WP User Manager
-A felhasználói rendszerhez a WP User Manager (WPUM) plugin került kiválasztásra.
-Feladata kizárólag:
-* Register oldal 
-* Login oldal 
-* Lost Password 
-* Reset Password 
-* My Account 
-A WPUM nem tartalmazza a My Coloring Book üzleti logikáját.
-A plugin kizárólag a WordPress felhasználói felületét biztosítja.
-
-4.9 My Account
-A My Account oldal jelenleg WP User Manager alapokra épül.
-A hosszú távú terv szerint ez lesz a felhasználó központi vezérlőpultja.
-Tervezett menüpontok:
-* Profile 
-* My Coloring Books 
-* Download History 
-* Favorites 
-* Premium 
-* Settings 
-Jelenleg ezek közül csak a WPUM által biztosított alap funkciók működnek.
-A többi a saját plugin részeként fog elkészülni.
-
-4.10 Saját CSS
-A projektben tudatos döntés volt, hogy:
-* a lehető legkevesebb külső CSS kerüljön használatra; 
-* minden egyedi megjelenés saját CSS-ben készüljön. 
-Ennek előnyei:
-* teljes kontroll; 
-* kisebb méret; 
-* könnyebb karbantarthatóság; 
-* egyszerű hibakeresés. 
-
-4.11 Saját JavaScript
-A projekt teljes JavaScript logikája saját fejlesztés.
-Nem használunk:
-* React 
-* Vue 
-* Angular 
-* Alpine 
-* jQuery UI 
-A cél a natív JavaScript használata.
-Előnyei:
-* kisebb méret; 
-* jobb teljesítmény; 
-* kevesebb függőség; 
-* egyszerűbb hibakeresés. 
-
-4.12 Shortcode rendszer
-A plugin több shortcode-ot biztosít.
-Jelenleg elkészült:
-Coloring PDF Buttons
-Feladata:
-* A4 letöltés 
-* A4 előnézet 
-* A5 letöltés 
-* A5 előnézet 
-
-Add to My Coloring Book
-Feladata:
-* adott színező hozzáadása 
-* eltávolítása 
-
-My Coloring Book Counter
-Feladata:
-* aktuális könyv oldalszámának megjelenítése 
-
-My Coloring Book Page
-Feladata:
-* könyv tartalmának megjelenítése 
-* AJAX betöltés 
-* eltávolítás 
-
-Book Download
-Feladata:
-PDF generálás:
-* Full 
-* Half 
-* Mini 
-
-4.13 AJAX
-A projekt jelenleg AJAX-ot használ a könyv oldalainak betöltésére.
-A kliens csak az oldalazonosítókat küldi.
-A szerver visszaadja:
-* cím; 
-* URL; 
-* bélyegkép. 
-Ez jelentősen csökkenti a Local Storage méretét.
-
-4.14 Local Storage
-Jelenleg még használatban van.
-Feladata:
-* vendég felhasználók könyvének tárolása. 
-Fontos megjegyzés:
-Ez nem végleges architektúra.
-A projekt későbbi szakaszában az adattárolás adatbázis alapú lesz.
-A Local Storage várhatóan csak gyorsítótárként vagy átmeneti vendégállapot tárolására marad meg.
-
-4.15 WordPress Hookok
-A projekt tudatosan a WordPress natív hook rendszerére épül.
-Jelenleg használt hookok:
-* init 
-* wp_head 
-* wp_footer 
-* wp_ajax_* 
-* wp_ajax_nopriv_* 
-* add_shortcode 
-A jövőben várhatóan bekerülnek:
-* user_register 
-* wp_login 
-* wp_logout 
-* profile_update 
-Ez biztosítja a kompatibilitást a WordPress ökoszisztémával.
-
-4.16 Jövőbeli bővítések
-A WordPress környezet úgy lett kialakítva, hogy később egyszerűen integrálható legyen:
-* WooCommerce 
-* Stripe 
-* PayPal 
-* Google Login 
-* Facebook Login 
-* AI szolgáltatások 
-* Cloud Storage 
-* Email automatizmusok 
-Mivel a rendszer a WordPress natív felhasználókezelésére épül, ezek a bővítések különösebb architekturális átalakítás nélkül illeszthetők lesznek a meglévő projektbe.
-
-5. Elkészült fejlesztések
-5.1 PDF rendszer
-A projekt első nagy fejlesztési szakasza a PDF generáló rendszer elkészítése volt.
-A cél egy olyan rendszer létrehozása volt, amely a weboldalon található színezőkből egyetlen kattintással nyomtatható PDF-et készít.
-A PDF generálás teljes egészében szerveroldalon történik, PHP és az FPDF könyvtár segítségével.
-
-5.1.1 Egyedi PDF letöltés
-Minden színező oldal rendelkezik saját PDF generálási lehetőséggel.
-A felhasználó két formátum közül választhat:
-* A4 
-* A5 
-Mindkettőhöz két művelet érhető el:
-* Preview 
-* Download 
-Ennek megfelelően jelenleg négy gomb jelenik meg:
-* Download PDF (A4) 
-* Preview PDF (A4) 
-* Download PDF (A5) 
-* Preview PDF (A5) 
-
-5.1.2 ACF integráció
-A PDF nem a WordPress kiemelt képet használja.
-Minden színező rendelkezik egy külön ACF mezővel:
-print_image
-Ez biztosítja a nyomtatásra optimalizált, nagy felbontású képet.
-A PDF generáló mindig ezt a mezőt használja.
-Ez lehetővé teszi, hogy:
-* a weboldalon optimalizált kép jelenjen meg; 
-* a PDF-ben pedig maximális minőségű kép szerepeljen. 
-
-5.1.3 Automatikus méretezés
-A rendszer automatikusan kiszámolja:
-* a kép arányát; 
-* az oldal méretét; 
-* a margókat. 
-Ennek eredményeként minden kép torzítás nélkül kerül a PDF-be.
-Nem történik:
-* nyújtás; 
-* vágás; 
-* torzítás. 
-
-5.1.4 Margók
-Mind az A4, mind az A5 PDF fix margóval készül.
-A képet mindig úgy méretezi a rendszer, hogy:
-* középre kerüljön; 
-* megtartsa az eredeti arányait; 
-* maximálisan kitöltse a rendelkezésre álló területet. 
-
-5.1.5 Fájlnév
-A letöltött PDF fájl neve automatikusan készül.
-A név tartalmazza:
-* a színező címét; 
-* a papírméretet. 
-Példa:
-dragon-coloring-page-a4.pdf
-
-5.1.6 Preview
-A Preview funkció ugyanazt a PDF-et generálja.
-A különbség csak az Output mód.
-A böngésző:
-* nem tölti le; 
-* hanem új lapon megjeleníti. 
-
-5.1.7 Download
-Download esetén ugyanaz a PDF készül el.
-A különbség:
-a böngésző letöltésként kezeli.
-
-5.1.8 Szerveroldali működés
-A PDF generálás során a kliens semmilyen képfeldolgozást nem végez.
-A folyamat:
-WordPress
-↓
-ACF
-↓
-print_image
-↓
-FPDF
-↓
-PDF
-↓
-Browser
-Ez gyorsabb és biztonságosabb, mint kliensoldali megoldás.
-
-5.1.9 Miért szerveroldali PDF?
-Több lehetőséget is megvizsgáltunk.
-Felmerült:
-* JavaScript PDF generálás; 
-* html2canvas; 
-* jsPDF. 
-Végül ezeket elvetettük.
-Indokok:
-* rosszabb minőség; 
-* böngészőfüggő működés; 
-* nagy memóriaigény; 
-* eltérő nyomtatási eredmények. 
-Az FPDF stabilabb és megbízhatóbb megoldásnak bizonyult.
-
-5.1.10 Jelenlegi állapot
-A PDF rendszer elkészült.
-Működik:
-* A4 letöltés 
-* A4 előnézet 
-* A5 letöltés 
-* A5 előnézet 
-Stabil.
-Jelenleg nem igényel további fejlesztést.
-A későbbi módosítások már kizárólag a My Coloring Book rendszerhez kapcsolódnak majd, nem az egyedi PDF generáláshoz.
-
-5.2 My Coloring Book rendszer
-5.2.1 A rendszer célja
-A My Coloring Book rendszer a Free Coloring Pages projekt központi funkciója.
-A cél nem egyszerűen több PDF egyidejű letöltése, hanem egy olyan interaktív könyvépítő létrehozása, amelyben a felhasználó saját színezőkönyvet állíthat össze.
-A rendszer úgy lett megtervezve, hogy a felhasználó:
-* böngészhesse a teljes színező adatbázist; 
-* tetszőleges oldalakat gyűjthessen össze; 
-* saját könyvet állíthasson össze; 
-* a könyvet különböző elrendezésekben PDF formátumban letölthesse. 
-A hosszú távú cél egy olyan élmény biztosítása, amely közel áll egy online könyvszerkesztő működéséhez.
-
-5.2.2 Jelenlegi működés
-A jelenlegi verzió vendég felhasználók számára is teljes mértékben használható.
-Regisztráció nélkül lehet:
-* oldalakat hozzáadni; 
-* oldalakat eltávolítani; 
-* a könyvet megtekinteni; 
-* PDF-et generálni. 
-Ez tudatos döntés volt.
-A cél az volt, hogy a felhasználó már a regisztráció előtt megtapasztalja a rendszer értékét.
-
-5.2.3 Oldalak hozzáadása
-Minden színező oldal rendelkezik egy:
-Add to My Coloring Book
-gombbal.
-A gomb működése:
-ha az oldal még nincs a könyvben
-↓
-hozzáadja
-ha már szerepel
-↓
-eltávolítja.
-Ez egy kétállapotú (toggle) működés.
-
-5.2.4 Gomb állapota
-A gomb szövege automatikusan változik.
-Lehetséges állapotok:
-📚 Add to My Coloring Book
-vagy
-❌ Remove from My Coloring Book
-A gomb mindig a könyv aktuális állapotát tükrözi.
-
-5.2.5 Könyv számláló
-A weboldalon található:
-My Coloring Book (X)
-számláló.
-Feladata:
-a könyvben lévő oldalak számának folyamatos kijelzése.
-A számláló automatikusan frissül:
-* hozzáadáskor; 
-* eltávolításkor; 
-* oldal betöltésekor. 
-
-5.2.6 My Coloring Book oldal
-A külön My Coloring Book oldal shortcode segítségével jelenik meg.
-A rendszer AJAX segítségével tölti be a könyv tartalmát.
-A Local Storage csak az oldalazonosítókat tartalmazza.
-Minden egyéb adat:
-* cím; 
-* kép; 
-* link; 
-AJAX-on keresztül érkezik a szervertől.
-Ez csökkenti a kliensoldali adattárolás méretét.
-
-5.2.7 Könyvkártyák
-Minden oldal kártyaként jelenik meg.
-A kártya tartalmazza:
-* bélyegképet; 
-* címet; 
-* linket; 
-* Remove gombot. 
-A kártyák megjelenése igazodik a weboldal többi részének dizájnjához.
-
-5.2.8 Reszponzív kialakítás
-Desktop nézetben:
-4 oszlopos rács.
-Mobilon:
-2 oszlopos elrendezés.
-A hover animáció mobilon automatikusan kikapcsol.
-
-5.2.9 AJAX működés
-A My Coloring Book oldal nem teljes oldalfrissítéssel dolgozik.
-A folyamat:
-Local Storage
-↓
-ID lista
-↓
-AJAX
-↓
-WordPress
-↓
-Post adatok
-↓
-HTML
-↓
-Megjelenítés
-Ez gyorsabb és kisebb adatforgalmat eredményez.
-
-5.2.10 Remove funkció
-A könyv oldalon minden elem eltávolítható.
-Eltávolításkor automatikusan frissül:
-* a könyv; 
-* a számláló; 
-* az aktuális lista; 
-* az Add/Remove gombok állapota. 
-Nincs szükség oldalfrissítésre.
-
-5.2.11 PDF generálás
-A könyv jelenleg három különböző elrendezésben tölthető le.
-Full Book
-Egy oldal egy PDF oldalon.
-
-Half Book
-Két színező egy A4 oldalra kerül.
-
-Mini Book
-Négy színező kerül egy A4 oldalra.
-Ez már egy könyvszerű mini elrendezést biztosít.
-
-5.2.12 PDF működés
-A JavaScript nem készít PDF-et.
-Csak ezt végzi:
-oldalak listája
-↓
-POST
-↓
-PHP
-↓
-FPDF
-↓
-letöltés
-A teljes PDF szerveroldalon készül.
-
-5.2.13 Adattárolás
-A jelenlegi verzió még Local Storage-t használ.
-Ez kizárólag az MVP gyors elkészítését szolgálta.
-A könyv jelenlegi állapota a böngészőben tárolódik.
-Ez azonban nem tekinthető végleges architektúrának.
-
-5.2.14 A jövőbeli architektúra
-A fejlesztés során stratégiai döntés született.
-A My Coloring Book végleges adattárolása nem Local Storage lesz.
-A végleges rendszer adatbázis alapú.
-A Local Storage legfeljebb:
-* gyorsítótár; 
-* átmeneti vendég állapot; 
-* offline támogatás 
-szerepet tölthet majd be.
-
-5.2.15 Több könyv támogatása
-Az eredeti Local Storage modell egyetlen könyvre épült.
-A projekt későbbi céljai azonban:
-* több könyv; 
-* saját cím; 
-* saját borító; 
-* külön beállítások; 
-* könyvenkénti PDF. 
-Ezért a rendszer hosszú távon Book Collection architektúrát használ majd.
-
-5.2.16 Tervezett Book modell
-A korábbi fejlesztések során már megszületett a végleges adatmodell terve.
-Egy könyv önálló entitásként fog létezni.
-Tartalmazni fogja például:
-* azonosító; 
-* cím; 
-* borító; 
-* elrendezés; 
-* oldalak listája; 
-* létrehozási idő; 
-* módosítási idő; 
-* tulajdonos. 
-Ez jelentős előrelépés az egyszerű ID lista tárolásához képest.
-
-5.2.17 Regisztráció előtti használat
-A projekt egyik fontos UX döntése volt, hogy:
-a My Coloring Book már regisztráció nélkül is használható legyen.
-A felhasználó:
-* gyűjthet oldalakat; 
-* szerkesztheti a könyvét; 
-* kipróbálhatja a rendszert. 
-A regisztráció csak akkor válik szükségessé, amikor valódi értéket szeretne kapni (például a könyv letöltése, mentése vagy szinkronizálása).
-
-5.2.18 Jelenlegi állapot
-A My Coloring Book rendszer jelenleg stabilan működik.
-Elkészült funkciók:
-* oldalak hozzáadása; 
-* oldalak eltávolítása; 
-* könyv számláló; 
-* AJAX lista; 
-* könyvkártyák; 
-* Full PDF; 
-* Half PDF; 
-* Mini PDF; 
-* reszponzív megjelenés. 
-A rendszer jelenleg Local Storage alapú.
-A következő nagy fejlesztési lépés az adattárolás adatbázisra történő átállítása lesz, amely lehetővé teszi a regisztrált felhasználók könyveinek tartós mentését, több könyv kezelését és a későbbi prémium funkciók bevezetését.
-
-5.3 JavaScript architektúra
-5.3.1 Általános felépítés
-A projekt kliensoldali működése teljes egészében saját fejlesztésű JavaScript kódra épül.
-Nem használunk:
-* React 
-* Vue 
-* Angular 
-* Alpine.js 
-* jQuery UI 
-A cél a lehető legegyszerűbb, gyors és könnyen karbantartható architektúra kialakítása volt.
-A JavaScript jelenleg közvetlenül a plugin részeként kerül betöltésre a wp_footer hook segítségével.
-Hosszabb távon várhatóan külön .js fájlokba lesz szervezve, de jelenleg egy helyen található, ami a fejlesztés korai szakaszában egyszerűbb hibakeresést tett lehetővé.
-
-5.3.2 Névtér használata
-Minden saját JavaScript objektum a globális CPG névtér alatt helyezkedik el.
-Például:
-* CPG.Engine 
-* CPG.Storage 
-* CPG.Book 
-* CPG.Library 
-Ez biztosítja, hogy:
-* ne szennyezzük a globális névteret; 
-* ne ütközzünk más pluginok JavaScript kódjával; 
-* a rendszer modulárisan bővíthető maradjon. 
-
-5.3.3 Moduláris felépítés
-A JavaScript nem egyetlen nagy függvényből áll.
-A működés külön objektumokra lett bontva.
-Minden objektumnak egy jól körülhatárolt feladata van.
-Például:
-Engine
-Alap segédfüggvények.
-Storage
-Az adattárolás absztrakciója.
-Jelenleg Local Storage-t használ.
-A cél az volt, hogy a rendszer később könnyen átállítható legyen adatbázis alapú működésre.
-Book
-A könyv üzleti logikája.
-Feladata például:
-* hozzáadás; 
-* eltávolítás; 
-* ellenőrzés; 
-* számlálás. 
-Library
-A felhasználói felület és a Book modul közötti réteg.
-Ez biztosítja, hogy a felhasználói felület ne közvetlenül a tárolást kezelje.
-
-5.3.4 Miért készült külön Storage réteg?
-A fejlesztés egyik fontos döntése volt, hogy ne minden JavaScript függvény közvetlenül a Local Storage-t használja.
-Ezért létrejött egy külön Storage réteg.
-Ennek előnyei:
-* egyetlen helyen történik az adattárolás; 
-* később könnyen lecserélhető adatbázisra; 
-* egyszerűbb hibakeresés; 
-* kisebb kódismétlés. 
-Ez már előkészítette a későbbi adatbázis alapú működést.
-
-5.3.5 Adapter szemlélet
-A projekt során kialakult egyik legfontosabb fejlesztési elv:
-A felhasználói felület ne tudja, honnan érkezik az adat.
-A UI csak a megfelelő modulokat hívja meg.
-Például:
-* könyv lekérése; 
-* könyv mentése; 
-* oldal hozzáadása; 
-* oldal eltávolítása. 
-A háttér lehet:
-* Local Storage; 
-* WordPress adatbázis; 
-* REST API; 
-* felhőszolgáltatás. 
-A UI működése ettől független marad.
-Ez jelentősen csökkenti a későbbi átállítások munkamennyiségét.
-
-5.3.6 DOM kezelés
-A JavaScript kizárólag natív DOM API-kat használ.
-Például:
-* querySelector 
-* querySelectorAll 
-* addEventListener 
-* classList 
-* dataset 
-Ez gyorsabb és könnyebben karbantartható megoldás, mint egy külső könyvtár használata.
-
-5.3.7 Event kezelés
-Minden interaktív elem eseménykezelőn keresztül működik.
-Például:
-* Add to Book 
-* Remove 
-* PDF Generate 
-A működés minden esetben eseményvezérelt.
-Nincs automatikus DOM figyelés vagy felesleges ciklus.
-
-5.3.8 AJAX kommunikáció
-A JavaScript csak az oldalazonosítókat küldi a szervernek.
-A szerver állítja elő:
-* cím; 
-* bélyegkép; 
-* permalink. 
-Ez csökkenti:
-* a Local Storage méretét; 
-* a kliensoldali adatduplikációt. 
-
-5.3.9 PDF generálás
-A JavaScript nem készít PDF-et.
-Feladata kizárólag:
-* az oldalak listájának összegyűjtése; 
-* az elrendezés kiválasztása; 
-* POST kérés összeállítása. 
-Maga a PDF teljes egészében szerveroldalon készül.
-Ez tudatos architekturális döntés volt.
-
-5.3.10 UI frissítés
-A felhasználói felület automatikusan frissül:
-* számláló; 
-* Add/Remove gomb; 
-* könyv lista. 
-Ehhez nincs szükség teljes oldalfrissítésre.
-A cél a folyamatos, alkalmazásszerű felhasználói élmény.
-
-5.3.11 Félbehagyott Book Collection refaktor
-A projekt során megkezdődött egy nagyobb JavaScript refaktor.
-Ennek célja egy új architektúra kialakítása volt:
-* Book Entity 
-* Book Collection 
-* Active Book 
-A fejlesztés során azonban stratégiai döntés született.
-Mivel a projekt következő nagy lépése már adatbázis alapú működés lesz, ezt a refaktort nem fejeztük be.
-Ennek oka:
-nem célszerű egy Local Storage-ra épülő többkönyves architektúrát teljesen elkészíteni, ha a következő fejlesztési szakaszban úgyis adatbázis veszi át ezt a szerepet.
-Ezért a Book Collection fejlesztés jelenleg leállításra került.
-
-5.3.12 Következő architekturális lépés
-A JavaScript következő nagy átalakítása már nem Local Storage környezetben történik.
-A tervezett működés:
-JavaScript
-↓
-REST API / AJAX
-↓
-WordPress
-↓
-Adatbázis
-↓
-Book
-↓
-Pages
-A JavaScript így már nem könyveket tárol, hanem adatokat kér le és küld a szervernek.
-
-5.3.13 Hosszú távú cél
-A JavaScript architektúra végső célja egy olyan kliensoldali alkalmazás kialakítása, amely:
-* gyors; 
-* moduláris; 
-* könnyen tesztelhető; 
-* adatforrás-független. 
-A felhasználói felület működését nem befolyásolja majd, hogy az adatok:
-* Local Storage-ból, 
-* WordPress adatbázisból, 
-* vagy egy későbbi API szolgáltatásból érkeznek. 
-Ez biztosítja, hogy a későbbi fejlesztések során ne kelljen a teljes felületet újraírni, csak az adattárolási réteget cserélni.
-
-5.4 Shortcode rendszer
-A Coloring PDF Generator plugin teljes frontendje WordPress shortcode-okra épül. Ennek célja, hogy a funkciók tetszőleges oldalakra vagy Gutenberg/Spectra blokkok közé helyezhetők legyenek anélkül, hogy a PHP sablonokat módosítani kellene.
-Ez fontos tervezési döntés volt, mert így:
-* a plugin független marad a témától, 
-* bármelyik oldalra egyszerűen beilleszthető, 
-* később új funkciók is ugyanebbe a rendszerbe illeszthetők. 
-
-1. Single Coloring Page gombok
-Shortcode
-[coloring_pdf_buttons]
-Feladata
-Az aktuális kifestő oldalán megjeleníti az egyedi PDF letöltési lehetőségeket.
-Jelenleg négy gomb készül:
-* Download A4 
-* Preview A4 
-* Download A5 
-* Preview A5 
-A shortcode automatikusan meghatározza az aktuális Post ID-t, ezért normál használat esetén nem kell paramétert megadni.
-Lehetőség van manuális használatra is:
-[coloring_pdf_buttons post_id="123"]
-
-2. Add to My Coloring Book gomb
-Shortcode
-[coloring_book_button]
-Feladata
-Megjeleníti az aktuális kifestő hozzáadására szolgáló gombot.
-A gomb:
-* meghatározza az aktuális Post ID-t, 
-* JavaScripten keresztül hozzáadja vagy eltávolítja a könyvből, 
-* automatikusan módosítja saját feliratát. 
-Például:
-📚 Add to My Coloring Book
-hozzáadás után:
-❌ Remove from My Coloring Book
-
-3. My Coloring Book számláló
-Shortcode
-[coloring_book_counter]
-Feladata
-Megjeleníti a könyv aktuális oldalszámát.
-Példa:
-📚 My Coloring Book (12)
-A számláló JavaScriptből automatikusan frissül.
-Később ugyanennek az elemnek a szerepe bővülhet:
-* könyvek száma 
-* aktív könyv neve 
-* oldal limitek 
-* prémium információk 
-
-4. My Coloring Book oldal
-Shortcode
-[coloring_book_page]
-Feladata
-Ez jeleníti meg a teljes könyvet.
-A shortcode csak egy konténert hoz létre.
-A tényleges tartalmat JavaScript tölti be AJAX segítségével.
-Folyamat:
-Book Pages
-
-↓
-
-AJAX
-
-↓
-
-WordPress
-
-↓
-
-HTML Card
-
-↓
-
-Grid Layout
-Ennek előnye:
-* gyors frissítés 
-* újratöltés nélkül működik 
-* drag & drop később egyszerűen beépíthető 
-
-5. Book Download blokk
-Shortcode
-[coloring_book_download]
-Feladata
-Megjeleníti a teljes könyv PDF-generálási lehetőségeit.
-Jelenleg három layout választható:
-* Full Page 
-* Half Page 
-* Mini 
-Majd egyetlen Generate PDF gomb indítja a generálást.
-A JavaScript:
-* összegyűjti az aktuális könyv oldalait, 
-* POST formot készít, 
-* elküldi a plugin PHP részének. 
-A PHP ezután elkészíti a PDF-et.
-
-Shortcode architektúra
-A rendszer egyik legfontosabb tervezési elve:
-A shortcode-ok kizárólag a megjelenítésért felelősek.
-Nem tartalmaznak üzleti logikát.
-Nem:
-* kezelnek localStorage-t, 
-* generálnak PDF-et, 
-* végeznek jogosultság-ellenőrzést, 
-* kezelnek felhasználókat. 
-Minden üzleti logika a plugin JavaScript illetve PHP rétegében található.
-
-Jövőbeni shortcode-ok
-A későbbi fejlesztések során további shortcode-ok készülhetnek ugyanebben a rendszerben.
-Például:
-[coloring_book_cover]
-egyedi borító szerkesztéshez
-[coloring_book_sort]
-ABC vagy kategória szerinti rendezéshez
-[coloring_book_history]
-korábbi könyvek listájához
-[coloring_book_favorites]
-kedvencek megjelenítéséhez
-[coloring_book_library]
-több könyv kezeléséhez
-[coloring_book_profile]
-felhasználói könyvstatisztikákhoz
-
-Tervezési filozófia
-A shortcode rendszer tudatosan moduláris.
-Minden shortcode egyetlen jól meghatározott feladatot lát el.
-Ennek előnyei:
-* könnyű karbantartás, 
-* egyszerű bővíthetőség, 
-* új funkciók hozzáadása a meglévő rendszer módosítása nélkül, 
-* teljes kompatibilitás Gutenberg, Spectra és Astra környezettel. 
-Ez a moduláris felépítés biztosítja, hogy a My Coloring Book rendszer később jelentősen bővíthető legyen (több könyv, drag & drop, prémium funkciók, felhasználói profilok), miközben a jelenlegi shortcode-ok változatlanul használhatók maradnak.
-
-5.5 AJAX rendszer
-A My Coloring Book rendszer egyik alapvető tervezési döntése volt, hogy az oldal tartalma ne PHP oldalgenerálással épüljön fel, hanem JavaScript és AJAX segítségével.
-Ennek célja:
-* gyorsabb felhasználói élmény, 
-* az oldal újratöltése nélküli frissítés, 
-* könnyebb bővíthetőség, 
-* a későbbi Drag & Drop és regisztrált felhasználói funkciók egyszerű integrálása. 
-
-Az AJAX szerepe a rendszerben
-Jelenleg az AJAX kizárólag egy feladatot lát el:
-A könyvben található oldalak adatainak lekérését.
-A JavaScript csak az oldalazonosítókat (Post ID-kat) ismeri.
-Például:
-[1738, 1343, 2352]
-Ezekből azonban még nem lehet felépíteni a felhasználói felületet.
-Szükség van további adatokra:
-* cím 
-* permalink 
-* kiemelt kép 
-* később kategória 
-* később nehézség 
-* később prémium státusz 
-* stb. 
-Ezeket az adatokat az AJAX kérés szolgáltatja.
-
-Jelenlegi adatfolyam
-A könyv oldalainak megjelenítése jelenleg így történik:
-LocalStorage
-
-↓
-
-Page ID lista
-
-↓
-
-AJAX kérés
-
-↓
-
-WordPress
-
-↓
-
-Post adatok
-
-↓
-
-JSON válasz
-
-↓
-
-JavaScript
-
-↓
-
-HTML kártyák
-
-↓
-
-Book Grid
-Ez a felépítés biztosítja, hogy a JavaScript csak az adatokat kapja meg, a HTML-t pedig kliensoldalon állítsa elő.
-
-WordPress AJAX endpoint
-A plugin saját AJAX végpontot használ.
-WordPress hookok:
-wp_ajax_cpg_get_book_items
-wp_ajax_nopriv_cpg_get_book_items
-Ennek köszönhetően:
-* vendégek is használhatják, 
-* bejelentkezett felhasználók is ugyanazt az API-t kapják, 
-* később jogosultságkezelés egyszerűen hozzáadható. 
-
-A kérés menete
-A JavaScript FormData objektumot készít.
-Például:
-action = cpg_get_book_items
-
-ids[] = 1738
-ids[] = 1343
-ids[] = 2352
-Ez POST kéréssel érkezik a WordPresshez.
-
-A PHP feladata
-A plugin:
-* végigmegy az ID listán, 
-* ellenőrzi az érvényességüket, 
-* lekéri:
-    * post title 
-    * permalink 
-    * featured image 
-majd JSON formátumban visszaküldi.
-Például:
-[
-    {
-        "id":1738,
-        "title":"Cute Dog",
-        "url":"https://...",
-        "image_url":"https://..."
-    }
-]
-
-A JavaScript feladata
-A JavaScript kizárólag a megjelenítésért felel.
-Feladata:
-* JSON feldolgozása 
-* HTML generálása 
-* Grid felépítése 
-* Remove gombok kezelése 
-* később Drag & Drop inicializálása 
-Ez fontos architekturális döntés.
-A PHP nem HTML-t küld vissza.
-Csak adatot.
-
-Miért nem HTML-t küld a szerver?
-Tudatos döntés volt.
-Nem ezt használjuk:
-PHP
-
-↓
-
-HTML
-
-↓
-
-Browser
-Hanem:
-PHP
-
-↓
-
-JSON
-
-↓
-
-JavaScript
-
-↓
-
-HTML
-Ennek előnyei:
-* modernebb felépítés, 
-* könnyebb új funkciókat hozzáadni, 
-* ugyanaz az API később mobilalkalmazásból is használható, 
-* Drag & Drop egyszerűen megvalósítható. 
-
-Jövőbeni AJAX végpontok
-A jelenlegi rendszer csak egy AJAX műveletet használ.
-A későbbiekben várhatóan külön végpont készül például:
-Könyv mentése
-save_book
-Feladata:
-* teljes könyv mentése 
-* adatbázisba 
-
-Könyv törlése
-delete_book
-
-Könyv átnevezése
-rename_book
-
-Könyvek listázása
-get_books
-
-Kedvencek
-toggle_favorite
-
-Drag & Drop sorrend mentése
-save_book_order
-
-Cover mentése
-save_cover
-
-PDF előkészítése
-prepare_pdf
-
-Kapcsolat a regisztrációs rendszerrel
-Jelenleg az AJAX vendég felhasználók számára is működik.
-A későbbi fejlesztési terv szerint az adatforrás fokozatosan átalakul.
-Jelenlegi működés:
-Browser
-
-↓
-
-LocalStorage
-
-↓
-
-AJAX
-
-↓
-
-WordPress
-Később:
-Browser
-
-↓
-
-AJAX
-
-↓
-
-WordPress
-
-↓
-
-Database
-
-↓
-
-JSON
-A frontend JavaScript ebből semmit sem fog érzékelni.
-Csak az AJAX végpont belső működése változik meg.
-Ez volt az egyik legfontosabb architekturális cél a projekt elején.
-
-Tervezési filozófia
-Az AJAX réteg kizárólag kommunikációs réteg.
-Nem tartalmaz üzleti logikát.
-Feladata kizárólag:
-* kérés fogadása, 
-* adatok lekérése, 
-* JSON válasz visszaadása. 
-A tényleges üzleti logika:
-* My Coloring Book, 
-* Book rendszer, 
-* jogosultságok, 
-* regisztráció, 
-* prémium funkciók, 
-mind külön rétegekben helyezkednek el.
-Ez biztosítja, hogy az AJAX API hosszú távon stabil maradjon, miközben a háttérrendszer (localStorage → adatbázis → felhő) később teljesen lecserélhető legyen a frontend módosítása nélkül.
-
-5.6 PDF Book Generator
-A My Coloring Book rendszer egyik legfontosabb eleme a PDF Book Generator, amely a felhasználó által összeállított könyvből nyomtatható PDF-et készít.
-A PDF-generálás a projekt egyik első teljesen elkészült funkciója volt, és a későbbi fejlesztések (Drag & Drop, több könyv, borító, felhasználói fiókok) is erre az alapra épülnek.
-
-Tervezési alapelvek
-A PDF-generátor fejlesztése során már a kezdetektől fontos cél volt, hogy a generálás független legyen attól, honnan származnak az oldalak.
-Ez azt jelenti, hogy a PDF-generátor nem ismeri:
-* a LocalStorage-t, 
-* a későbbi adatbázist, 
-* a felhasználói fiókokat, 
-* a prémium rendszert. 
-Egyetlen bemenetet vár:
-Oldalak ID listája
-Például:
-[1738, 1343, 2352, 811]
-Ez az egyik legfontosabb architekturális döntés volt a projekt során.
-
-Jelenlegi működés
-A My Coloring Book oldalról a JavaScript elküldi:
-* a kiválasztott oldalak ID-it, 
-* a kiválasztott elrendezést. 
-A PHP ezután elkészíti a PDF-et.
-Adatfolyam:
-Book
-
-↓
-
-Page ID lista
-
-↓
-
-POST
-
-↓
-
-PHP
-
-↓
-
-FPDF
-
-↓
-
-PDF
-
-PDF motor
-A projekt jelenleg az FPDF könyvtárat használja.
-Feladata:
-* új PDF létrehozása, 
-* oldalak kezelése, 
-* képek elhelyezése, 
-* fájl letöltése. 
-Az FPDF teljes egészében a plugin része.
-
-Képek forrása
-A PDF-generátor nem a WordPress kiemelt képeit használja.
-Minden oldalhoz az ACF-ben tárolt:
-print_image
-mező tartozik.
-Ez biztosítja, hogy:
-* a weboldalon megjelenő kép, 
-* valamint a nyomtatásra optimalizált kép 
-egymástól független legyen.
-Ez fontos döntés volt a projekt elején.
-
-Támogatott PDF típusok
-Jelenleg három könyvelrendezés működik.
-
-Full Page
-Jellemzők:
-* 1 kifestő / oldal 
-* álló A4 
-* maximális méret 
-* nyomtatásra optimalizált 
-Felhasználási cél:
-klasszikus kifestőkönyv.
-
-Half Page
-Jellemzők:
-* fekvő A4 
-* 2 oldal / lap 
-* könyvkötéshez megfelelő középső margó 
-A képek automatikusan méreteződnek.
-
-Mini Book
-Jellemzők:
-* álló A4 
-* 4 oldal / lap 
-* külön belső könyvkötési margó 
-* külön függőleges margó 
-Ez a legösszetettebb jelenlegi elrendezés.
-
-Automatikus méretezés
-Minden kép automatikusan méreteződik.
-A rendszer:
-* kiszámolja a rendelkezésre álló helyet, 
-* megtartja az eredeti képarányt, 
-* középre igazítja a képet. 
-Így:
-* nincs torzítás, 
-* nincs nyúlás, 
-* nincs levágás. 
-
-Margókezelés
-Mindhárom PDF-típus külön margókkal dolgozik.
-Példák:
-Full:
-* külső margó 
-Half:
-* külső margó 
-* középső könyvkötési margó 
-Mini:
-* külső margó 
-* vízszintes margó 
-* függőleges margó 
-* könyvkötési margó 
-Minden méret külön számolódik.
-
-Oldalak feldolgozása
-A PDF-generátor végigiterál az oldalak listáján.
-Minden elemnél:
-1. 
-betölti a Post ID-t
-↓
-2. 
-lekéri az ACF print_image mezőt
-↓
-3. 
-meghatározza a fájl helyét
-↓
-4. 
-kiszámolja a méretet
-↓
-5. 
-elhelyezi a PDF megfelelő pozícióján
-
-Fontos architekturális döntés
-A PDF-generátor nem építi fel a könyvet.
-Csak kirajzolja.
-A könyv összeállítása mindig a Book rendszer feladata.
-Ez tudatos rétegszétválasztás.
-
-Jelenlegi hiányzó funkciók
-A PDF-generátor jelenleg még nem tartalmazza:
-* borítóoldal 
-* utolsó oldal 
-* oldalszámozás 
-* tartalomjegyzék 
-* könyvcím 
-* szerző 
-* kategória oldalak 
-* vízjel 
-Ezek a későbbi fejlesztési fázis részei.
-
-Tervezett Cover Page
-A projektterv szerint minden könyv elejére opcionálisan kerülhet:
-* könyvcím 
-* saját cím 
-* háttérkép 
-* saját borító 
-* Free Coloring Pages logó 
-Ez külön PDF-oldalként fog elkészülni.
-
-Tervezett Last Page
-A könyv végére opcionálisan kerülhet:
-"Created with Free Coloring Pages"
-valamint:
-* weboldal URL 
-* QR-kód 
-* logó 
-Ez marketing és márkaépítési célokat szolgál.
-
-Drag & Drop kompatibilitás
-A PDF-generátor már most úgy készült el, hogy semmit sem tud a sorrend kialakulásáról.
-Ezért ha később a felhasználó Drag & Drop segítségével átrendezi az oldalakat, a PDF automatikusan ezt a sorrendet fogja követni.
-A PDF-generátor számára csak az ID lista sorrendje számít.
-
-Jövőbeni adatforrás
-Jelenleg:
-LocalStorage
-
-↓
-
-ID lista
-
-↓
-
-PDF
-Később:
-Database
-
-↓
-
-ID lista
-
-↓
-
-PDF
-vagy:
-Cloud
-
-↓
-
-ID lista
-
-↓
-
-PDF
-A PDF-generátort emiatt nem kell átírni.
-Ez a projekt egyik legfontosabb hosszú távú architekturális döntése.
-
-Tervezett jövőbeli bővítések
-A rendszer későbbi verzióiban várhatóan megjelennek:
-* Cover Designer 
-* egyedi könyvcím 
-* több PDF méret 
-* booklet nyomtatási mód 
-* automatikus oldalpárosítás 
-* nyomdai füzetkészítés 
-* saját háttér 
-* saját logó 
-* prémium elrendezések 
-* nagy méretű könyvek (100+ oldal) 
-Ezek mind ugyanarra a PDF-generátor alapra fognak épülni.
-
-Tervezési filozófia
-A PDF Book Generator kizárólag a dokumentum előállításáért felel.
-Nem tartalmaz:
-* felhasználókezelést, 
-* könyvkezelést, 
-* jogosultságkezelést, 
-* Drag & Drop logikát, 
-* mentési logikát. 
-Feladata kizárólag:
-az aktuális könyv állapotának nyomtatható PDF dokumentummá alakítása.
-Ez a rétegszétválasztás biztosítja, hogy a későbbi fejlesztések (regisztráció, adatbázis, több könyv, prémium funkciók) minimális módosítással illeszthetők legyenek a meglévő rendszerhez.
-
-5.7 UI és UX funkciók
-A Free Coloring Pages projekt egyik alapelve, hogy a felhasználó a lehető legkevesebb akadállyal tudjon saját kifestőkönyvet készíteni.
-A teljes felhasználói élmény (UX) arra épül, hogy a látogató már regisztráció nélkül is kipróbálhatja a rendszer legfontosabb funkcióit, és csak akkor találkozik regisztrációs kötelezettséggel, amikor valóban értéket kap (például a könyv letöltésekor).
-A cél egy egyszerű, gyors és modern könyvépítő felület kialakítása volt, amely később prémium funkciókkal bővíthető anélkül, hogy az alapvető használhatóság romlana.
-
-Tervezési alapelvek
-A projekt során az alábbi UX alapelveket fogadtuk el:
-* a felhasználó minél hamarabb sikerélményhez jusson; 
-* a rendszer működése legyen egyértelmű és kiszámítható; 
-* minden fontos művelet vizuális visszajelzést adjon; 
-* ne legyen szükségtelen oldalfrissítés; 
-* a kezelőfelület Gutenberg/Astra stílusába illeszkedjen; 
-* a felület mobilon is jól használható legyen. 
-
-Regisztráció nélküli használat
-A rendszer egyik legfontosabb döntése volt, hogy a látogató már vendégként is használhatja a könyvépítőt.
-Vendégként jelenleg elérhető:
-* kifestők böngészése; 
-* egyedi PDF letöltése (A4/A5); 
-* oldalak hozzáadása a My Coloring Book könyvhöz; 
-* könyv tartalmának megtekintése; 
-* PDF elrendezés kiválasztása (Full, Half, Mini). 
-A felhasználó így még a regisztráció előtt megismerheti a rendszer működését.
-
-Regisztráció időzítése
-A projekt során tudatos döntés született arról, hogy a regisztráció ne legyen az első lépés.
-A tervezett működés:
-1. A felhasználó szabadon építi a könyvét. 
-2. A könyvet tetszőlegesen szerkeszti. 
-3. Amikor a PDF letöltését kezdeményezi, a rendszer ellenőrzi, hogy be van-e jelentkezve. 
-4. Ha nincs, ekkor ajánlja fel a regisztrációt vagy a bejelentkezést. 
-5. A sikeres regisztráció után a folyamat automatikusan folytatódik. 
-Ez jelentősen csökkenti a belépési küszöböt, és várhatóan javítja a konverziós arányt.
-
-My Coloring Book oldal
-A My Coloring Book oldal a könyv vizuális szerkesztőfelülete.
-Feladatai:
-* a kiválasztott oldalak megjelenítése; 
-* könyv tartalmának áttekintése; 
-* oldalak eltávolítása; 
-* PDF elrendezés kiválasztása; 
-* PDF generálás indítása. 
-Ez a felület lesz a későbbi fejlesztések központi eleme is.
-
-Könyvkártyák
-Minden könyvoldal kártyaként jelenik meg.
-A kártya jelenleg tartalmazza:
-* kiemelt képet; 
-* címet; 
-* Remove gombot. 
-A jövőben további elemek is megjelenhetnek, például:
-* kategória; 
-* nehézségi szint; 
-* prémium jelölés; 
-* kedvenc ikon; 
-* Drag & Drop fogantyú. 
-
-Könyv számláló
-A fejlécben megjelenik a könyv aktuális elemszáma.
-Példa:
-📚 My Coloring Book (12)
-A számláló automatikusan frissül:
-* hozzáadáskor; 
-* törléskor; 
-* könyv módosításakor. 
-A cél, hogy a felhasználó mindig lássa könyve aktuális méretét.
-
-PDF elrendezés választó
-A felhasználó három különböző elrendezés közül választhat.
-Jelenleg:
-* Full Page 
-* Half Page 
-* Mini Book 
-A választás rádiógombokkal történik.
-A rendszer célja, hogy a későbbi prémium elrendezések is ugyanebbe a felületbe illeszkedjenek.
-
-Reszponzív működés
-A teljes könyvoldal mobilbarát kialakítású.
-Jelenlegi működés:
-Asztali nézet:
-* 4 oszlopos grid. 
-Mobil nézet:
-* 2 oszlopos grid. 
-A CSS ezt automatikusan kezeli.
-
-Animációk
-Jelenleg csak finom vizuális visszajelzések működnek.
-Például:
-* kép nagyítása hover esetén; 
-* árnyék megjelenése; 
-* gombszöveg automatikus változása. 
-A cél az volt, hogy az animációk ne legyenek zavaróak, hanem természetes visszajelzést adjanak.
-
-Gombok működése
-Az Add to My Coloring Book gomb állapota automatikusan változik.
-Ha az oldal még nincs a könyvben:
-📚 Add to My Coloring Book
-Ha már szerepel benne:
-❌ Remove from My Coloring Book
-Ez csökkenti a felhasználói bizonytalanságot.
-
-Tervezett Drag & Drop
-A projekt egyik legfontosabb következő funkciója.
-A cél:
-a könyv oldalainak egérrel történő átrendezése.
-Elvárt működés:
-Dog
-
-↓
-
-Cat
-
-↓
-
-Horse
-↓
-Drag
-↓
-Horse
-
-↓
-
-Dog
-
-↓
-
-Cat
-A PDF mindig ezt a sorrendet fogja követni.
-
-Tervezett rendezések
-A Drag & Drop mellett tervben szerepel:
-* ABC szerinti rendezés; 
-* kategória szerinti rendezés; 
-* véletlen sorrend. 
-A manuális sorrend azonban mindig elsődleges marad.
-
-Tervezett Cover Page
-A könyv elején opcionális borítóoldal jelenhet meg.
-Tervezett elemek:
-* könyvcím; 
-* saját cím; 
-* háttérkép; 
-* logó. 
-Ez elsősorban prémium funkcióként szerepel a projekttervben.
-
-Tervezett Last Page
-A könyv végén opcionális záróoldal jelenhet meg.
-Például:
-Created with Free Coloring Pages
-Lehetséges elemek:
-* logó; 
-* weboldal címe; 
-* QR-kód. 
-Ez egyszerre szolgál márkaépítési és marketing célokat.
-
-Tervezett információs elemek
-A könyvoldalon később megjelenhet:
-* oldalszám; 
-* könyv mérete; 
-* várható PDF méret; 
-* készítési idő becslése. 
-Példa:
-18 pages
-
-Estimated PDF size:
-24 MB
-
-Tervezett betöltési visszajelzés
-PDF generáláskor a felhasználó jelenleg nem kap vizuális visszajelzést.
-Tervezett funkciók:
-* Loading animáció; 
-* "Preparing your book..." üzenet; 
-* progress bar; 
-* generálás közbeni gombletiltás. 
-
-Egységes vizuális megjelenés
-A projekt során fontos döntés volt, hogy a My Coloring Book oldal teljesen illeszkedjen a weboldal többi részéhez.
-Ezért:
-* Astra sablon; 
-* Gutenberg blokkok; 
-* Spectra elemek; 
-* saját CSS 
-együtt alkotják a felületet.
-A plugin nem használ saját admin jellegű felületet vagy idegen komponenseket.
-
-Hosszú távú UX cél
-A végleges cél egy olyan könyvépítő felület létrehozása, amelyet a felhasználó ugyanúgy használhat, mint egy modern online dokumentumszerkesztőt.
-A tervezett felhasználói folyamat:
-1. Kifestők böngészése. 
-2. Oldalak hozzáadása a könyvhöz. 
-3. Oldalak szabad átrendezése. 
-4. Könyvcím és borító beállítása. 
-5. PDF elrendezés kiválasztása. 
-6. Könyv mentése. 
-7. PDF generálása. 
-A teljes folyamat egyszerű, vizuális és megszakítás nélküli élményt kíván nyújtani.
-
-Tervezési filozófia
-A projekt során végig azt az elvet követtük, hogy a felhasználó először értéket kapjon, és csak ezután találkozzon a regisztrációval vagy a prémium funkciókkal.
-Ez az alapelv határozza meg a teljes UI és UX fejlesztési irányát.
-A My Coloring Book nem csupán egy lista vagy kosár, hanem a weboldal központi élménye, amelyre a későbbi prémium funkciók és felhasználói szolgáltatások is épülnek.
-
-5.8 Jelenlegi állapot összegzése
-Ez a fejezet a Free Coloring Pages / My Coloring Book rendszer aktuális (stabil) állapotát rögzíti. A cél egy egyértelmű “pillanatkép” készítése a rendszerről, mielőtt a következő fejlesztési fázisok (drag & drop finomítás, több könyv, prémium logika, adatbázis-integráció) elindulnak.
-
-1. A rendszer jelenlegi érettségi szintje
-A projekt jelenleg egy működő MVP (Minimum Viable Product) állapotban van, amely már teljes értékű felhasználói élményt biztosít az alábbi területeken:
-* kifestők böngészése 
-* oldalak hozzáadása könyvhöz 
-* könyv tartalmának kezelése 
-* PDF generálás több elrendezéssel 
-* vendég mód használat 
-A rendszer már nem prototípus, hanem stabilan működő termék alap.
-
-2. My Coloring Book alapfunkciók
-A jelenlegi rendszer képes:
-* oldalak hozzáadására és eltávolítására 
-* könyv tartalmának LocalStorage alapú kezelésére 
-* könyv állapotának folyamatos frissítésére 
-* könyv tartalmának megjelenítésére 
-* AJAX alapú adatlekérésre a könyv oldalainak megjelenítéséhez 
-A könyv jelenleg egy egyszerű ID lista, amely a böngészőben tárolódik.
-
-3. PDF generálás állapota
-A PDF Book Generator teljes mértékben működőképes.
-Támogatott funkciók:
-* Full Page PDF (1 oldal / lap) 
-* Half Page PDF (2 oldal / lap) 
-* Mini Book PDF (4 oldal / lap) 
-* automatikus képarány-kezelés 
-* ACF print_image mező használata 
-* FPDF alapú generálás 
-A PDF rendszer már production-ready állapotban van.
-
-4. Felhasználói rendszer állapota
-A WP User Manager integráció elkészült.
-Jelenlegi állapot:
-* regisztráció működik 
-* bejelentkezés működik 
-* frontend login/register oldalak elkészültek 
-* WordPress natív user rendszer használata biztosított 
-A rendszer már alkalmas arra, hogy a vendég → regisztrált felhasználó átmenet később bekapcsolható legyen a könyv mentési logikába.
-
-5. Könyvkezelés (LocalStorage + Book Entity)
-A jelenlegi adatmodell:
-* LocalStorage alapú könyv 
-* ID lista tárolása 
-* Book Entity előkészítése megtörtént 
-* ActiveBook koncepció jelen van 
-A rendszer jelenleg:
-LocalStorage (cpg_book)
-
-↓
-
-ID lista
-
-↓
-
-UI + PDF
-A BookCollection struktúra már előkészíti a jövőbeli többkönyves rendszert.
-
-6. JavaScript architektúra állapota
-A frontend JavaScript moduláris szerkezetet használ:
-Jelenlegi fő modulok:
-* CPG.Engine (alap mentési réteg) 
-* CPG.Storage (LocalStorage wrapper) 
-* CPG.Book (könyv logika) 
-* CPG.Library (UI és könyvkapcsolat) 
-* CPG.BookCollection (több könyv előkészítés) 
-* CPG.ActiveBook (aktív könyv azonosítás) 
-A rendszer már részben előkészített a későbbi adatbázis migrációra.
-
-7. UI rendszer állapota
-A jelenlegi UI:
-* Gutenberg + Spectra alapú 
-* Astra kompatibilis 
-* saját CSS réteg 
-* reszponzív grid rendszer 
-Fő elemek:
-* könyv grid (4 → 2 oszlop mobilon) 
-* könyv kártyák 
-* add/remove gombok 
-* könyv számláló 
-* PDF elrendezés választó 
-A UI stabil és bővíthető.
-
-8. AJAX rendszer állapota
-Jelenleg egy egyszerű AJAX endpoint működik:
-* cpg_get_book_items 
-Feladata:
-* ID lista fogadása 
-* WordPress post adatok lekérése 
-* JSON válasz visszaadása 
-Ez biztosítja a dinamikus könyv megjelenítést.
-
-9. Drag & Drop állapot
-A Drag & Drop funkció:
-* jelenleg előkészítési fázisban van 
-* még nem stabilan implementált 
-* az adatmodell már támogatja (ID lista alapú működés) 
-A rendszer már képes a sorrend változtatásának logikai kezelésére, de a vizuális drag & drop UI még fejlesztés alatt áll.
-
-10. Regisztrációs rendszer állapota
-A WP User Manager integráció miatt:
-* a felhasználói regisztráció már működik 
-* a login rendszer kész 
-* a My Account oldal alapjai elérhetők 
-A könyv → felhasználó összekötés még nincs aktívan bekapcsolva, de az architektúra elő van készítve hozzá.
-
-11. Adatkezelési állapot
-Jelenleg két párhuzamos irány létezik:
-Aktív:
-* LocalStorage (guest könyv) 
-Előkészített:
-* WordPress user alapú könyvmentés 
-* több könyv kezelése 
-* ActiveBook rendszer 
-Ez a dual-state modell lehetővé teszi a zökkenőmentes átmenetet vendég → regisztrált felhasználó között.
-
-12. Fő rendszerkomponensek összegzése
-A jelenlegi rendszer fő elemei:
-Backend (WordPress / PHP)
-* PDF Generator (FPDF) 
-* AJAX endpoint 
-* shortcode rendszer 
-* ACF integráció 
-Frontend (JavaScript)
-* CPG modulrendszer 
-* LocalStorage könyv 
-* könyv UI kezelés 
-* AJAX könyv render 
-UI réteg
-* Gutenberg + Spectra 
-* Astra theme 
-* custom CSS 
-
-13. Stabilitási állapot
-A rendszer jelenlegi állapota:
-* ✔ működő MVP 
-* ✔ stabil PDF generálás 
-* ✔ működő könyv rendszer 
-* ✔ regisztrációs rendszer kész 
-* ✔ AJAX könyv megjelenítés működik 
-
-14. Következő fejlesztési irány
-A következő logikus lépések:
-1. Drag & Drop stabilizálása 
-2. BookCollection + ActiveBook teljes aktiválása 
-3. Vendég → user migráció bekötése 
-4. Könyv mentés adatbázis irányba 
-5. prémium funkciók előkészítése 
-
-15. Összegzés
-A rendszer jelenleg egy erős, stabil alapállapotban van, amely:
-* már használható valós felhasználásra, 
-* alkalmas forgalom gyűjtésére, 
-* és technikailag előkészített a skálázásra. 
-A legfontosabb eredmény, hogy:
-👉 a LocalStorage alapú MVP már működik, 👉 a WordPress user rendszer már készen áll, 👉 a PDF generálás production-ready, 👉 és az architektúra lehetővé teszi a későbbi adatbázis + prémium átállást újraírás nélkül.
-Ez a jelenlegi rendszer stabil alapot biztosít a következő fejlesztési fázishoz.
-
-6. My Coloring Books specifikáció
-A My Coloring Books rendszer a Free Coloring Pages projekt központi adat- és logikai rétege. Ez kezeli a felhasználó(k) által létrehozott könyveket, azok tartalmát, struktúráját és jövőbeli bővíthetőségét.
-A rendszer célja, hogy egyetlen egységes adatmodell szolgálja ki:
-* vendég felhasználókat (LocalStorage alapú könyv) 
-* regisztrált felhasználókat (WordPress user alapú könyv) 
-* későbbi prémium és adatbázis alapú rendszereket 
-
-6.1 Adatmodell
-A My Coloring Books rendszer adatmodellje úgy lett kialakítva, hogy később könnyen bővíthető legyen adatbázis vagy felhő alapú tárolás irányába.
-Az alap entitás:
-Book
-A Book jelenlegi és jövőbeli struktúrája:
-{
-  "id": 123456789,
-  "title": "My Coloring Book",
-  "cover": null,
-  "layout": "full",
-  "pages": [1738, 1343, 2352],
-  "sort": "manual",
-  "created": "2026-01-01",
-  "version": 1
-}
-
-6.2 Könyvek (Books)
-A Book a rendszer legfontosabb egysége.
-Funkciók:
-* egy könyv több oldalt tartalmaz 
-* minden könyv önálló entitás 
-* könyvhez metaadatok tartoznak 
-* több könyv támogatása előkészített 
-Jelenlegi állapot:
-* jelenleg 1 aktív könyv van (default) 
-* LocalStorage-ban tárolt ID lista 
-* BookCollection már elő van készítve több könyvhöz 
-Jövő:
-* több könyv párhuzamos kezelése 
-* felhasználónként több könyv 
-* könyvek közötti váltás (ActiveBook) 
-
-6.3 Oldalak (Pages)
-A könyv tartalma oldalakból áll.
-Oldal definíció:
-* minden oldal egy WordPress Post ID 
-* az ID-hez tartozik egy ACF print_image 
-* a PDF generátor ebből dolgozik 
-Adatmodell:
-pages: [1738, 1343, 2352, 811]
-Funkciók:
-* hozzáadás 
-* eltávolítás 
-* sorrendezés (jelenleg alap, később drag & drop) 
-* számlálás 
-Fontos:
-Az oldalak NEM tartalmaznak külön objektumot, csak ID-k.
-Ez szándékos döntés:
-* egyszerű 
-* gyors 
-* skálázható 
-* később bővíthető (pl. page metadata) 
-
-6.4 Cover (Borító)
-A Cover funkció jelenleg előkészített állapotban van.
-Jelenlegi állapot:
-* cover: null 
-* nincs aktív UI implementáció 
-* nincs PDF generálásban használva 
-Jövőbeli lehetőségek:
-A cover egy külön Book property lesz:
-"cover": {
-  "title": "My Animals Book",
-  "image": "cover.jpg",
-  "style": "premium"
-}
-Tervezett funkciók:
-* egyedi cím 
-* háttérkép 
-* logó 
-* prémium borító sablonok 
-* automatikus cover generálás 
-
-6.5 Layout (Elrendezés)
-A layout határozza meg a PDF generálás módját.
-Jelenlegi layout típusok:
-* full → 1 oldal / lap 
-* half → 2 oldal / lap 
-* mini → 4 oldal / lap 
-Adatmodell:
-layout: "full"
-Jellemzők:
-* könyv szintű beállítás 
-* PDF generátor ezt olvassa 
-* UI-ból választható 
-Jövőbeli bővítések:
-* booklet mode 
-* custom grid layout 
-* printable magazine layout 
-* premium template system 
-
-6.6 BookCollection rendszer
-A BookCollection a több könyv kezelésének alapja.
-Jelenlegi funkciók:
-* books tömb tárolása 
-* localStorage mentés (cpg_library_v2) 
-* default könyv létrehozása 
-* aktív könyv kezelés előkészítése 
-Adatszerkezet:
-books: [
-  {
-    id: 1,
-    title: "My Coloring Book",
-    pages: []
-  }
-]
-Aktív könyv:
-activeBookId
-Ez teszi lehetővé:
-* több könyv 
-* könyv váltás 
-* felhasználói könyvtár 
-
-6.7 Jövőbeli bővítések
-A My Coloring Books rendszer jövője több irányban bővíthető.
-
-1. Adatbázis integráció
-A LocalStorage helyett:
-* WordPress user meta 
-* vagy custom DB table 
-Struktúra változatlan marad.
-
-2. Felhasználói könyvtár
-Minden userhez:
-* több könyv 
-* könyv mentés 
-* könyv visszatöltés 
-
-3. Drag & Drop rendszer
-A pages tömb:
-[1738, 1343, 2352]
-vizuálisan:
-* átrendezhető 
-* menthető sorrend 
-* PDF ezt követi 
-
-4. Premium rendszer
-Lehetséges prémium mezők:
-* több könyv limit nélkül 
-* custom cover 
-* custom layout 
-* export opciók 
-* nagyobb PDF 
-
-5. Book metadata bővítés
-Későbbi Book struktúra:
-{
-  "title": "Animals Book",
-  "description": "...",
-  "tags": ["animals", "kids"],
-  "visibility": "private/public",
-  "premium": true,
-  "stats": {
-    "pages": 42,
-    "downloads": 10
-  }
-}
-
-6. Cloud sync
-Későbbi irány:
-* multi-device sync 
-* user account based storage 
-* versioning (book history) 
-
-6.8 Architektúra összegzés
-A My Coloring Books rendszer egy rétegzett, bővíthető architektúra:
-Rétegek:
-UI (Gutenberg / JS)
-↓
-Book API (CPG.Library / BookCollection)
-↓
-Storage Layer (LocalStorage / később DB)
-↓
-PDF Generator
-Fontos elv:
-👉 minden felső réteg független az alatta lévőtől
-Ez biztosítja, hogy:
-* LocalStorage → DB csere nem tör semmit 
-* UI nem függ backendtől 
-* PDF generátor stabil marad 
-
-6.9 Összegzés
-A My Coloring Books rendszer jelenleg:
-✔ működőképes MVP ✔ LocalStorage alapú ✔ PDF kompatibilis ✔ több könyves rendszer előkészítve ✔ layout rendszer stabil ✔ adatmodell bővíthető
-A legfontosabb eredmény:
-👉 a rendszer már most alkalmas arra, hogy később regisztrációval, adatbázissal és prémium funkciókkal bővíthető legyen újraírás nélkül.
-
-7. Felhasználói folyamatok
-A Free Coloring Pages rendszer felhasználói folyamatai a teljes UX (user experience) gerincét adják. A cél egy olyan végpontig tartó élmény kialakítása, ahol a felhasználó regisztráció nélkül is elkezdheti a könyvépítést, majd természetes módon jut el a regisztrációig és a PDF letöltésig.
-A rendszer egyik legfontosabb tervezési elve:
-👉 a felhasználó ne akadályokba, hanem fokozatos értékadásba ütközzön
-
-7.1 Böngészés
-A böngészési folyamat a belépési pont a rendszerbe.
-Felhasználói cél:
-* kifestők felfedezése 
-* inspiráció gyűjtése 
-* első interakció a rendszerrel 
-Funkciók:
-* kifestők listázása (WordPress post alapú) 
-* featured image megjelenítés 
-* kategória alapú böngészés (később) 
-* mobilbarát grid layout 
-UX elv:
-A böngészés teljesen nyitott:
-* nincs login 
-* nincs regisztráció 
-* nincs korlátozás 
-👉 ez az első “belépési élmény” a rendszerbe
-
-7.2 Könyv építése (My Coloring Book)
-Ez a rendszer központi felhasználói folyamata.
-Felhasználói cél:
-* kiválasztott kifestők összegyűjtése 
-* saját könyv létrehozása 
-* tartalom szerkesztése 
-Folyamat:
-1. felhasználó böngészik 
-2. rákattint: “Add to My Coloring Book” 
-3. oldal bekerül a könyvbe (LocalStorage) 
-4. könyv automatikusan frissül 
-5. számláló frissül UI-on 
-Funkciók:
-* add/remove oldalak 
-* könyv számláló 
-* AJAX alapú könyv megjelenítés 
-* Remove funkció a könyv oldalon 
-UX elv:
-* azonnali visszajelzés 
-* nincs oldalfrissítés 
-* minden interakció azonnali 
-
-7.3 PDF generálás
-A PDF a rendszer végponti értékadás.
-Felhasználói cél:
-* kész, letölthető kifestőkönyv 
-Folyamat:
-1. felhasználó kiválasztja az elrendezést:
-    * Full 
-    * Half 
-    * Mini 
-2. rákattint: Generate PDF 
-3. rendszer összegyűjti az ID-kat 
-4. POST request indul 
-5. PHP FPDF generálja a dokumentumot 
-6. letöltés vagy preview 
-UX elv:
-* egy kattintásos generálás 
-* azonnali eredmény 
-* vizuális egyszerűség 
-
-7.4 Regisztráció
-A regisztráció nem belépési pont, hanem konverziós pont.
-Felhasználói cél:
-* könyv mentése 
-* későbbi visszatérés 
-* több könyv kezelése 
-Trigger:
-A rendszer csak akkor kéri a regisztrációt, amikor a felhasználó:
-👉 PDF letöltést vagy mentési műveletet indít
-Folyamat:
-1. user vendégként építi a könyvet 
-2. PDF generálás vagy mentés indítása 
-3. rendszer ellenőrzi a login státuszt 
-4. ha nincs login:
-    * redirect login/register oldalra (WP User Manager) 
-5. regisztráció után:
-    * folyamat folytatódik 
-UX elv:
-* “value first, login later” 
-* nincs korai akadály 
-* regisztráció csak érték után történik 
-
-7.5 Login
-A login célja a már létrehozott könyvek elérésének biztosítása.
-Felhasználói cél:
-* meglévő könyvek elérése 
-* mentett tartalom visszatöltése 
-* több eszközös használat 
-Funkciók:
-* WP User Manager frontend login 
-* session alapú belépés 
-* WordPress user integráció 
-UX elv:
-* gyors, egyszerű belépés 
-* minimalista UI 
-* nincs zavaró admin felület 
-
-7.6 Prémium folyamatok
-A prémium rendszer még tervezési fázisban van, de a user flow már definiált.
-Felhasználói cél:
-* fejlettebb könyvépítési funkciók elérése 
-* korlátlan könyv használat 
-* extra design és export lehetőségek 
-Tervezett prémium trigger pontok:
-* Drag & Drop (korlátozott → teljes) 
-* több könyv létrehozása 
-* custom cover használat 
-* nagyobb PDF-ek generálása 
-* prémium kifestők 
-Folyamat:
-1. user használja az ingyenes funkciókat 
-2. eléri a korlátot vagy prémium funkciót 
-3. rendszer jelzi a prémium szükségességét 
-4. upgrade / login / purchase flow indul 
-UX elv:
-* nem tiltás, hanem “soft upgrade” 
-* funkciók kipróbálhatók 
-* prémium érték bemutatása használat közben 
-
-7.7 Teljes user journey
-A teljes felhasználói út:
-Böngészés
-   ↓
-Add to Book
-   ↓
-Book építése
-   ↓
-Szerkesztés / rendezés
-   ↓
-PDF kiválasztás
-   ↓
-Generate PDF
-   ↓
-Regisztráció (ha szükséges)
-   ↓
-Download PDF
-
-7.8 Kulcs UX elvek
-A teljes rendszer ezekre az elvekre épül:
-1. Value first
-A felhasználó először értéket kap, csak utána kell regisztrálnia.
-2. Zero friction browsing
-A böngészés és könyvépítés teljesen akadálymentes.
-3. Instant feedback
-Minden interakció azonnali vizuális visszajelzést ad.
-4. Progressive disclosure
-A rendszer komplexitása fokozatosan jelenik meg:
-* alap funkciók → vendég 
-* extra funkciók → regisztráció 
-* prémium funkciók → fizetés 
-5. State preservation
-A felhasználó soha nem veszít adatot:
-* vendég state → menthető 
-* regisztráció → migrálható 
-* könyv → megmarad 
-
-7.9 Összegzés
-A felhasználói folyamatok célja egy folyamatosan épülő, megszakítás nélküli élmény biztosítása.
-A rendszer jelenleg:
-✔ teljes böngészési élményt ad ✔ lehetővé teszi a könyv építését ✔ támogatja a PDF generálást ✔ előkészített regisztrációs flow-val rendelkezik ✔ prémium rendszer logikailag elő van készítve
-A legfontosabb eredmény:
-👉 a felhasználó már most teljes értékű élményt kap, miközben a rendszer fokozatosan átvezethető regisztrációs és prémium modellbe.
-
-8. Design és UX irányelvek
-A Free Coloring Pages projekt design és UX rendszere tudatosan egyszerű, Gutenberg-kompatibilis és skálázható elvekre épül. A cél nem egy “design-heavy” felület létrehozása, hanem egy olyan funkcionális rendszer, amely később prémium élménnyé bővíthető, miközben megőrzi az egyszerű használhatóságot.
-A design döntések minden esetben a következő prioritási sorrendet követik:
-1. használhatóság 
-2. érthetőség 
-3. sebesség 
-4. vizuális megjelenés 
-5. animációk és extra effektek 
-
-8.1 Alap UX filozófia
-A rendszer UX alapja a “frictionless creation” elv.
-Ez azt jelenti:
-* a felhasználó azonnal használni tudja a rendszert 
-* nincs tanulási görbe 
-* nincs kötelező onboarding 
-* minden funkció magától értetődő 
-A cél egy olyan élmény, ahol:
-👉 a felhasználó nem tanulja a rendszert, hanem használja
-
-8.2 Minimalista UI megközelítés
-A felület tudatosan minimalista.
-Jellemzők:
-* Gutenberg blokkok dominálnak 
-* Spectra komponensek használata 
-* Astra theme alap 
-* minimális egyedi UI komponens 
-Miért?
-* gyors betöltés 
-* könnyű karbantartás 
-* WordPress natív integráció 
-* jövőbeli bővíthetőség 
-
-8.3 Vizualitás és layout elvek
-A rendszer vizuális struktúrája grid-alapú.
-Könyv grid:
-* desktop: 4 oszlop 
-* tablet: 2–3 oszlop 
-* mobil: 2 oszlop 
-Design elv:
-* minden elem “card-based” 
-* minden kép domináns 
-* szöveg másodlagos 
-A vizuális fókusz mindig:
-👉 a kifestő képe
-
-8.4 Interakciós elvek
-A rendszer interakciói egyszerűek és azonnaliak.
-Alapelvek:
-* minden kattintás azonnali visszajelzést ad 
-* nincs oldalfrissítés (AJAX) 
-* nincs modal túlhasználat 
-* nincs bonyolult UI réteg 
-Példák:
-* “Add to Book” → azonnali állapotváltás 
-* könyv számláló → valós idejű frissítés 
-* remove → azonnali UI update 
-
-8.5 Visszajelzések (Feedback rendszer)
-A UX egyik kulcseleme a folyamatos visszajelzés.
-Jelenlegi feedback típusok:
-* gomb szöveg változás (Add → Remove) 
-* számláló frissítés 
-* hover animációk 
-* AJAX betöltés 
-Jövőbeli feedback:
-* loading spinner PDF generáláskor 
-* “Preparing your book…” állapot 
-* progress bar 
-* success animáció PDF letöltésnél 
-
-8.6 Navigációs elvek
-A rendszer navigációja egyszerű és lineáris.
-Fő oldalak:
-* Browsing 
-* My Coloring Book 
-* PDF Download 
-Elv:
-👉 nincs mély menürendszer
-A felhasználó mindig 1–2 kattintásra van a fő céljától.
-
-8.7 Mobil UX
-A mobil használat kiemelt prioritás.
-Mobil elvek:
-* nagy, érinthető gombok 
-* 2 oszlopos grid 
-* minimalista szöveg 
-* scroll-alapú navigáció 
-Tiltott minták:
-* hover-függő funkciók 
-* túl sűrű UI 
-* apró kattintható elemek 
-
-8.8 Animációs stratégia
-A rendszer szándékosan visszafogott animációkat használ.
-Jelenlegi animációk:
-* image hover zoom 
-* shadow transition 
-* button text swap 
-Elv:
-👉 animáció = feedback, nem dekoráció
-A cél nem a “wow effect”, hanem a használhatóság támogatása.
-
-8.9 Kontraszt és olvashatóság
-A design egyik alapelve a jó olvashatóság.
-Elvek:
-* tiszta háttér 
-* kontrasztos gombok 
-* nagy képek dominanciája 
-* minimális szöveg 
-A rendszer nem magazin, hanem eszköz.
-
-8.10 Komponens alapú gondolkodás
-A UI elemek újrahasznosítható komponensek.
-Példák:
-* book card 
-* add/remove button 
-* counter 
-* PDF selector 
-* book grid 
-Elv:
-👉 minden UI elem később újrahasznosítható legyen prémium funkciókhoz is
-
-8.11 WordPress integrációs UX
-A design teljesen WordPress natív.
-Használt rendszerek:
-* Gutenberg 
-* Spectra 
-* Astra 
-* shortcode alapú beillesztés 
-Elv:
-👉 a felhasználó nem érzi, hogy “pluginban van”
-
-8.12 Tiltott UX minták
-A projektben tudatosan kerülni kell:
-* túl komplex admin jellegű UI 
-* több lépéses folyamatok alapfunkcióknál 
-* kötelező regisztráció korai szakaszban 
-* túl sok popup vagy modal 
-* zsúfolt dashboard jelleg 
-
-8.13 Jövőbeli UX bővítések
-A design rendszer később bővíthető:
-Tervezett fejlesztések:
-* drag & drop visual feedback 
-* könyv preview mode 
-* cover designer UI 
-* PDF preview UI 
-* progress tracking 
-* animált onboarding (opcionális) 
-
-8.14 UX stratégiai összefoglaló
-A teljes UX stratégia lényege:
-👉 a felhasználó azonnal értéket kap, és fokozatosan jut el a komplex funkciókhoz
-A rendszer:
-* nem tanítja a felhasználót 
-* hanem természetesen vezeti végig 
-* minden lépésben értéket ad 
-* és csak akkor kér cserébe (regisztráció / premium), amikor már kialakult az élmény 
-
-8.15 Összegzés
-A design és UX rendszer jelenleg:
-✔ stabil ✔ egyszerű ✔ WordPress-kompatibilis ✔ mobilbarát ✔ bővíthető ✔ prémium irányra előkészített
-A legfontosabb elv:
-👉 a rendszer nem egy “weboldal”, hanem egy eszköz, amelynek használata természetes és akadálymentes
-Ez biztosítja, hogy a későbbi prémium és account funkciók organikusan épüljenek rá, anélkül hogy az alap UX-et újra kellene tervezni.
-
-9.1 Architektúra alapelv: “különválasztott felelősségek”
-A rendszer egyik legfontosabb technikai döntése:
-👉 minden réteg külön felelősséget kap
-Rétegek:
-1. UI réteg
-* Gutenberg / shortcode HTML 
-* Astra + Spectra design 
-* csak megjelenítés 
-2. JavaScript réteg
-* könyv kezelése (add/remove/toggle) 
-* UI frissítés 
-* local state + későbbi API hívások előkészítése 
-3. Data Access réteg
-* jelenleg: localStorage 
-* később: WordPress AJAX + DB 
-4. Backend (WordPress PHP)
-* PDF generálás 
-* AJAX endpointok 
-* shortcode renderelés 
-
-9.2 Adattárolási stratégia
-Jelenlegi állapot (MVP)
-* localStorage = fő adatforrás 
-* kulcs: cpg_book 
-* tartalom: ID lista 
-
-[12, 45, 78, 91]
-
-Irányelv
-👉 localStorage NEM üzleti logika, csak cache
-Jövőbeli cél
-Az adatforrás cserélhető legyen:
-* localStorage (guest) 
-* WordPress user meta (login user) 
-* adatbázis (premium / cloud könyvek) 
-
-9.3 Fontos szabály: PDF generátor izolálása
-A PDF rendszer:
-✔ NEM tud localStorage-ról ✔ NEM tud UI-ról ✔ NEM tud drag & drop-ról
-👉 csak ezt kapja:
-
-ID lista → PDF
-
-Ez biztosítja, hogy:
-* később nem kell újraírni 
-* adatforrás bármikor cserélhető 
-* backend stabil marad 
-
-9.4 JavaScript adatkezelési elv
-Alap szabály
-👉 minden könyv művelet egyetlen API-n keresztül történik
-Jelenleg:
-
-CPG.Book.get()
-CPG.Book.addPage()
-CPG.Book.removePage()
-CPG.Book.toggle()
-
-Fontos technikai döntés
-❌ NINCS közvetlen localStorage használat UI-ból ✔ minden a Book / Storage rétegen keresztül megy
-
-9.5 Storage adapter elv (kritikus döntés)
-A rendszer jövőbiztosítása miatt:
-jelenleg:
-
-localStorage
-
-később:
-
-AJAX → WordPress DB
-
-cél:
-👉 ne kelljen UI-t újraírni
-Csak ez változik:
-
-CPG.Storage.get()
-CPG.Storage.save()
-
-
-9.6 Visitor vs User logika (fontos jövőbeli alap)
-jelenlegi MVP:
-* mindenki guest 
-* localStorage alapú könyv 
-jövő:
-típus	tárolás
-guest	localStorage
-user	WordPress DB
-premium	cloud / extended DB
-alap elv:
-👉 guest → user átmenet NEM töröl adatot
-Ez kulcsfontosságú:
-* visitor ID megmarad 
-* login után merge történik 
-* adatvesztés nincs 
-
-9.7 State kezelés (kritikus UX szabály)
-A rendszer state alapú:
-state típusok:
-* book pages 
-* active book 
-* pending actions (később) 
-* layout choice 
-* PDF settings 
-szabály:
-👉 UI soha nem “számol”, csak megjelenít
-
-9.8 AJAX irányelvek (jövőbeli)
-Amikor bevezetésre kerül:
-szabályok:
-* minden AJAX endpoint:
-    * cpg_* namespace 
-    * JSON response 
-    * minimal logic 
-* frontend:
-    * nem tud WordPress logikát 
-    * csak adatot kér 
-
-9.9 PDF generálás technikai szabályai
-jelenlegi rendszer:
-* FPDF 
-* PHP alapú image rendering 
-szabály:
-👉 PDF generálás mindig backend
-Soha nem kerül:
-* JS-be 
-* böngészőbe 
-* localStorage-ba 
-input:
-
-post_id + size + layout + id list
-
-output:
-
-PDF file stream
-
-
-9.10 Biztonsági alapelvek
-szabályok:
-* minden POST adat sanitize-olva 
-* minden ID intval() 
-* fájl létezés ellenőrzés 
-* get_field kontroll 
-
-9.11 Skálázhatósági elv
-A rendszer úgy van tervezve, hogy később:
-bővíthető legyen:
-* több könyv 
-* felhasználói könyvtár 
-* drag & drop ordering 
-* cloud sync 
-* prémium csomagok 
-kulcs:
-👉 jelenlegi ID lista később objektummá bővíthető
-
-9.12 Feature flag előkészítés
-Későbbi irány:
-
-CPG_FREE_LIMIT
-CPG_PRO_ENABLED
-CPG_DRAG_LIMIT
-
-cél:
-👉 funkciók kapcsolhatók legyenek kód módosítás nélkül
-
-9.13 Legfontosabb technikai döntések összefoglalva
-✔ localStorage csak átmeneti réteg ✔ PDF backend marad ✔ UI nem tartalmaz üzleti logikát ✔ Book API központi réteg ✔ adatmodell később bővíthető ✔ guest → user átmenet veszteség nélkül ✔ AJAX csak adatcsere, nem logika
-
-9.14 Kritikus fejlesztési elv (projekt filozófia)
-👉 “A UI soha nem tudja, honnan jön az adat”
-Ez az egész rendszer alapelve.
-
-10.1 “Egy lépés = egy módosítás” szabály
-A fejlesztés egyik legfontosabb tanulsága:
-👉 nem szabad több logikai változtatást egyszerre bevezetni
-szabály:
-* mindig csak egy rész módosul 
-* utána teszt 
-* csak utána következő lépés 
-tilos:
-❌ teljes JS újraírás egy lépésben ❌ több rendszer egyszerre refaktorálása ❌ “összecseréljük az egészet” típusú módosítás
-cél:
-👉 mindig visszakövethető legyen, hol romlott el valami
-
-10.2 Nincs “big bang refactor”
-A projekt egyik legfontosabb tanulsága:
-👉 a teljes rendszer egyszerre történő átalakítása hibaforrás
-helyette:
-* inkrementális fejlesztés 
-* kis egységek 
-* stabil alapra építés 
-példa:
-✔ jó:
-* csak getActivePages() bevezetése 
-* csak storage réteg módosítása 
-❌ rossz:
-* Book + Storage + UI + AJAX egyszerre 
-
-10.3 Debugolhatóság szabálya
-Minden új funkciónak:
-👉 egyértelműen tesztelhetőnek kell lennie
-szabályok:
-* minden adat logolható 
-* minden state visszakövethető 
-* localStorage ellenőrizhető 
-* AJAX válasz JSON 
-cél:
-👉 “ha elromlik, 2 perc alatt megtaláljuk miért”
-
-10.4 Single Source of Truth elv
-A rendszerben minden adatnak egy “igazi forrása” van.
-jelenlegi MVP:
-* Book state → localStorage 
-későbbi:
-* Book state → WordPress DB 
-szabály:
-👉 NEM lehet több párhuzamos igazság
-tiltott példa:
-❌ localStorage + DB + JS state külön logika
-
-10.5 Nincs direkt localStorage használat UI-ból
-szabály:
-👉 UI soha nem hívhat localStorage-t direkt
-helyette:
-
-CPG.Library.getActivePages()
-CPG.Library.saveActivePages()
-
-cél:
-* később backendre váltás fájdalommentes legyen 
-* UI ne változzon 
-
-10.6 Adatmodell bővíthetőség szabálya
-A jelenlegi egyszerű ID lista:
-
-[1,2,3,4]
-
-szabály:
-👉 minden új funkció csak bővítés lehet, nem csere
-jövőbeli irány:
-
-{
-  items: [1,2,3],
-  title: "My Book",
-  layout: "full",
-  cover: null
-}
-
-tiltott:
-❌ teljes új struktúra “nulláról” minden alkalommal
-
-10.7 Backend izoláció szabály
-szabály:
-👉 PHP csak generál, nem dönt
-PHP feladat:
-* PDF generálás 
-* image rendering 
-* AJAX endpoint 
-PHP nem csinál:
-❌ UI logika ❌ könyv kezelés ❌ user state kezelés
-
-10.8 Frontend felelősségi szabály
-JavaScript feladat:
-* state kezelés 
-* UI frissítés 
-* user interaction 
-JavaScript nem csinál:
-❌ PDF generálás ❌ adatbázis hívás közvetlenül ❌ file kezelés
-
-10.9 “Nem törünk működő rendszert” szabály
-Ez egy kulcsfontosságú projekt elv:
-👉 ami működik, azt nem írjuk újra indok nélkül
-szabály:
-* ha működik → csak bővítjük 
-* ha hibás → izolált javítás 
-* ha refactor → kis egységben 
-
-10.10 Feature gate szabály (jövőbiztosítás)
-Minden prémium vagy későbbi funkció:
-👉 feature flag mögé kerül
-példa:
-
-CPG_PRO_ENABLED
-CPG_FREE_LIMIT
-
-cél:
-* később könnyen kapcsolható 
-* A/B tesztelhető 
-* üzleti modell rugalmas 
-
-10.11 State változtatás szabály
-szabály:
-👉 minden state változás explicit
-példa:
-❌ rossz:
-
-pages.push(id)
-
-✔ jó:
-
-CPG.Library.addPage(id)
-
-cél:
-* követhető logika 
-* debugolható működés 
-* későbbi API csere 
-
-10.12 Nincs “spagetti JS” engedélyezve
-szabály:
-* minden modul külön namespace 
-* CPG.* struktúra kötelező 
-* nincs globális változó 
-
-10.13 Event-alapú UI frissítés elv
-szabály:
-👉 UI mindig esemény után frissül
-példa:
-* addPage → updateCounter 
-* removePage → reload UI 
-* toggle → refresh state 
-cél:
-👉 UI soha nem “találgat”
-
-10.14 Verziókezelési gondolkodás
-A rendszer minden fontos adatában:
-
-version: 1
-
-cél:
-* későbbi migrációk támogatása 
-* adatstruktúra változás kezelése 
-
-10.15 Legfontosabb fejlesztési elv összefoglalva
-👉 “Minden rendszer akkor jó, ha később kicserélhető anélkül, hogy a felhasználó észrevenné”
-Ez a teljes projekt alapelve.
-
-11. Roadmap
-Ez a fejezet a projekt jelenlegi állapotából kiindulva határozza meg a további fejlesztési irányt. A cél nem csupán új funkciók hozzáadása, hanem egy olyan rendszer fokozatos felépítése, amely hosszú távon is stabil, bővíthető és üzletileg fenntartható marad.
-
-11.1 Jelenlegi állapot
-A projekt jelenleg egy működő MVP (Minimum Viable Product) állapotban van.
-Elkészült:
-* egyedi PDF letöltés (A4) 
-* egyedi PDF letöltés (A5) 
-* My Coloring Book rendszer 
-* Full Book PDF 
-* Half Book PDF 
-* Mini Book PDF 
-* AJAX alapú könyvlista megjelenítés 
-* LocalStorage alapú könyvkezelés 
-* WordPress frontend integráció 
-* WP User Manager alapú regisztrációs rendszer 
-Ez már önmagában egy teljesen használható rendszer.
-
-11.2 Következő nagy fejlesztési szakasz
-A további fejlesztések elsődleges célja már nem új PDF-ek készítése, hanem a My Coloring Book élmény fejlesztése.
-A hangsúly áttevődik:
-PDF Generator → Book Builder
-
-11.3 Első fejlesztési blokk
-Drag & Drop rendezés
-Ez lesz a My Coloring Book legfontosabb új funkciója.
-Feladata:
-* oldalak átrendezése 
-* manuális sorrend 
-* automatikus mentés 
-* PDF ugyanebben a sorrendben készül 
-Fontos szabály:
-A Drag & Drop kizárólag a könyv oldalainak sorrendjét módosíthatja.
-Nem generál HTML-t.
-Nem készít PDF-et.
-Nem kommunikál közvetlenül adatbázissal.
-
-11.4 Második fejlesztési blokk
-Cover Page
-A könyvek saját borítót kapnak.
-A Cover később tartalmazhatja:
-* könyv címét 
-* borítóképet 
-* szerzőt 
-* dátumot 
-A Cover a Book Entity része lesz.
-
-11.5 Harmadik fejlesztési blokk
-Last Page
-Automatikus utolsó oldal.
-Például:
-Created with Free Coloring Pages
-Ez minden PDF végére bekerülhet.
-
-11.6 Negyedik fejlesztési blokk
-Rendezési lehetőségek
-Tervezett rendezések:
-* ABC 
-* kategória 
-* véletlen 
-* manuális 
-A manuális sorrend mindig elsőbbséget élvez.
-
-11.7 Ötödik fejlesztési blokk
-Könyv információk
-Megjelenítendő adatok:
-* oldalszám 
-* várható PDF méret 
-* könyv címe 
-* borító 
-
-11.8 Hatodik fejlesztési blokk
-Loading rendszer
-PDF generálás közben:
-* Loading overlay 
-* Progress indicator 
-* "Preparing your Coloring Book..." 
-A cél a jobb felhasználói élmény.
-
-11.9 Hetedik fejlesztési blokk
-Saját könyvek
-A jelenlegi rendszer egyetlen könyvet kezel.
-A jövőben:
-* Dinosaurs 
-* Cats 
-* Christmas 
-* Halloween 
-* Farm Animals 
-egy felhasználónak több könyve is lehet.
-
-11.10 Nyolcadik fejlesztési blokk
-Regisztrált felhasználók támogatása
-Most már rendelkezésre áll a WP User Manager.
-Ez lehetővé teszi:
-* saját könyvek mentése 
-* több eszköz közötti szinkronizálás 
-* felhasználói profil 
-A következő fejlesztési szakaszban a My Coloring Book plugin fog kapcsolódni a WordPress felhasználói rendszerhez.
-
-11.11 Kilencedik fejlesztési blokk
-Adatbázis alapú tárolás
-A jelenlegi LocalStorage alapú működés helyett fokozatos átállás történik adatbázisra.
-Fontos döntés:
-Ez nem egyszeri átírás lesz.
-A cél egy hibrid rendszer kialakítása.
-Vendég:
-LocalStorage
-Bejelentkezett:
-WordPress adatbázis
-A két rendszer ugyanazt az API-t fogja használni.
-
-11.12 Tizedik fejlesztési blokk
-Saját könyvek kezelése
-Minden könyv rendelkezhet majd:
-* címmel 
-* borítóval 
-* layouttal 
-* létrehozási dátummal 
-* módosítás dátumával 
-* egyedi azonosítóval 
-
-11.13 Tizenegyedik fejlesztési blokk
-Kedvencek
-Külön Favorites rendszer készül.
-Ez teljesen külön fog működni a My Coloring Book rendszertől.
-Nem ugyanaz.
-Favorites:
-kedvenc kifestők.
-Book:
-PDF könyvek.
-
-11.14 Tizenkettedik fejlesztési blokk
-Premium funkciók
-A jelenlegi elképzelések szerint prémium lehet például:
-* korlátlan könyv 
-* korlátlan oldalszám 
-* saját borító 
-* saját cím 
-* felhőben mentés 
-* könyvtörténet 
-* booklet nyomtatás 
-* exkluzív kifestők 
-A Drag & Drop jelenlegi döntés szerint várhatóan mindenki számára elérhető marad.
-
-11.15 AI alapú Book Builder
-Távlati terv.
-Például:
-"Create a 30 page Dog Coloring Book."
-Az AI:
-* kiválasztja a megfelelő képeket 
-* összeállítja a könyvet 
-* létrehozza a PDF-et 
-Ez a projekt egyik hosszú távú célja.
-
-11.16 Hosszú távú architektúra
-A teljes rendszer három nagy részre oszlik.
-Frontend
-* Astra 
-* Spectra 
-* Gutenberg 
-* WP User Manager 
-↓
-My Coloring Book Plugin
-* könyvek 
-* PDF 
-* Drag & Drop 
-* Cover 
-* Layout 
-* Favorites 
-* Business Logic 
-↓
-WordPress
-* Users 
-* Database 
-* WooCommerce 
-* Payments 
-Ez biztosítja, hogy a plugin önálló maradjon, miközben bármikor integrálható további WordPress szolgáltatásokkal.
-
-11.17 Fejlesztési prioritások
-A jelenlegi prioritási sorrend:
-1. My Coloring Book adatmodell véglegesítése 
-2. Drag & Drop 
-3. Cover Page 
-4. Last Page 
-5. Rendezési funkciók 
-6. Könyv információk 
-7. Loading rendszer 
-8. Adatbázis integráció 
-9. Saját könyvek 
-10. Favorites 
-11. Premium funkciók 
-12. AI Book Builder 
-Ez a sorrend biztosítja, hogy minden új fejlesztés stabil alapokra épüljön, és később se kelljen a már elkészült rendszert újraírni.
-
-12. Nyitott feladatok
-Ez a fejezet összegzi azokat a konkrét feladatokat és fejlesztési pontokat, amelyek jelenleg még nincsenek implementálva, de a projekt további fejlődése szempontjából kulcsfontosságúak.
-A cél az, hogy egyértelmű legyen: 👉 mi hiányzik még 👉 mi következik pontosan 👉 milyen sorrendben érdemes haladni
-
-12.1 Jelenleg működő alap
-A rendszer jelenlegi állapota:
-* My Coloring Book működik (LocalStorage alap) 
-* PDF generálás kész (A4 / A5 / Full / Half / Mini) 
-* Book oldal AJAX-al tölti be az elemeket 
-* WP User Manager regisztráció működik 
-* alap UI és shortcode rendszer kész 
-* könyv hozzáadás / törlés működik 
-👉 Ez egy stabil MVP alap.
-
-12.2 Kritikus hiányzó funkciók
-Ezek a rendszer következő “kötelező” elemei:
-12.2.1 Drag & Drop sorrendezés
-Jelenleg még nincs implementálva.
-Feladat:
-* könyv elemek vizuális átrendezése 
-* sorrend mentése 
-* PDF generálás ennek a sorrendnek megfelelően 
-Status: ❌ nincs kész Prioritás: 🔥 nagyon magas
-
-12.2.2 Active Book rendszer stabilizálása
-A jelenlegi rendszerben már megjelent:
-* active book koncepció 
-* BookCollection 
-* pages kezelés 
-Viszont:
-* nincs teljesen tisztázva az adatforrás 
-* van pár párhuzamos logikai ág (Library / Book / Storage) 
-Feladat:
-👉 egyértelműen tisztázni:
-* mi a “single source of truth” 
-* melyik objektum felel az aktív könyvért 
-* melyik API használatos véglegesen 
-Status: ⚠️ részben kész
-
-12.2.3 Data layer tisztítás
-Jelenleg több réteg létezik:
-* CPG.Book 
-* CPG.Library 
-* CPG.Storage 
-* CPG.BookCollection 
-* CPG.ActiveBook 
-Feladat:
-👉 egyesítés / tisztázás
-Cél:
-* 1 fő API réteg 
-* 1 storage adapter 
-* 1 book state logika 
-Status: ⚠️ részben redundáns
-
-12.2.4 UI / UX finomítás
-Hiányzó elemek:
-* loading állapot PDF generáláskor 
-* könyv üres állapot UI 
-* visszajelzés (toast / notification) 
-* counter finomítás 
-* “saved” állapot visszajelzés 
-Status: ⚠️ hiányos
-
-12.2.5 Cover Page implementáció
-Még nincs megvalósítva.
-Feladat:
-* könyv borító adat 
-* cover image (opcionális) 
-* cover megjelenítés PDF-ben 
-Status: ❌ nincs kész
-
-12.2.6 Last Page (branding oldal)
-Hiányzik:
-* “Created with Free Coloring Pages” 
-* opcionális branding page PDF végén 
-Status: ❌ nincs kész
-
-12.2.7 Több könyv kezelése (multi-book)
-Jelenleg:
-* gyakorlatilag egy aktív könyv van 
-Hiány:
-* több könyv kezelése userenként 
-* könyv kiválasztás 
-* könyv váltás 
-Status: ⚠️ részben előkészítve
-
-12.2.8 Könyv mentési rendszer tisztázása
-Jelenleg:
-* LocalStorage mentés 
-* BookCollection alapok 
-Hiány:
-* végleges mentési stratégia 
-* vendég vs user logika tisztázása 
-Status: ⚠️ koncepcionális
-
-12.2.9 Regisztrációs flow integráció (WPUM + Book system)
-Most már:
-* WP User Manager működik 
-* regisztráció elérhető 
-Hiány:
-* guest → user adat migráció 
-* visitor_id rendszer 
-* pending actions (pl. PDF generálás folytatása) 
-* state megőrzés login után 
-Status: ❌ nincs implementálva
-
-12.2.10 Jogosultságok (Free / Premium előkészítés)
-Még nincs aktív üzleti logika:
-Hiány:
-* free limit (oldalszám / könyv) 
-* drag & drop restriction logika 
-* premium flag rendszer 
-* feature gating 
-Status: ❌ nincs kész
-
-12.3 Technikai adattisztítási feladatok
-Ezek nem új funkciók, hanem stabilizáció:
-* duplicate state kezelés megszüntetése 
-* CPG namespace tisztítása 
-* method egységesítés 
-* storage adapter előkészítés (future DB migration) 
-Status: ⚠️ fontos refaktor
-
-12.4 Jövőbeli, de még nem indított fejlesztések
-Ezek már a következő fázis részei:
-* AI Book Builder 
-* több eszköz szinkron 
-* felhő alapú könyv mentés 
-* WooCommerce integráció 
-* subscription model 
-* advanced sorting (A-Z, category) 
-Status: ⏳ nincs implementáció
-
-12.5 Kritikus következő lépés (prioritás)
-A projekt jelenlegi legfontosabb iránya:
-👉 1. Drag & Drop bevezetése 👉 2. Data layer tisztítása 👉 3. Active Book stabilizálása
-Ez a három együtt:
-✔ megalapozza a multi-book rendszert ✔ előkészíti a regisztrációs mentést ✔ stabilizálja a PDF generálást ✔ tisztítja a jelenlegi architektúrát
-
-12.6 Összegzés
-A rendszer jelenleg:
-* működő MVP 
-* de több párhuzamos logikai réteggel 
-* és részben tisztázatlan state kezeléssel 
-A következő fejlesztési szakasz célja:
-👉 nem új funkciók hozzáadása 👉 hanem a rendszer stabil “core”-jának kialakítása
-Ez fogja lehetővé tenni a későbbi:
-* regisztráció alapú mentést 
-* prémium funkciókat 
-* multi-book rendszert 
-* AI bővítéseket 
-13. Tanulságok és ismert problémák
-Ez a fejezet a projekt fejlesztése során szerzett tapasztalatokat, hibákat, irányváltásokat és jelenleg ismert problémákat foglalja össze. A cél, hogy a későbbi fejlesztés során ezek ne ismétlődjenek meg, és egyértelmű legyen, milyen döntések vezettek a jelenlegi állapothoz.
-
-13.1 Legfontosabb tanulság: az architektúra fontosabb, mint a funkció
-A projekt egyik legfontosabb felismerése:
-👉 nem az új funkciók a nehezek 👉 hanem az, hogy a rendszer ne essen szét közben
-A kezdeti fejlesztések során több párhuzamos logikai réteg jött létre:
-* CPG.Book 
-* CPG.Library 
-* CPG.Storage 
-* CPG.BookCollection 
-* CPG.ActiveBook 
-Ez rövid távon működött, de hosszú távon:
-❌ nehezen átlátható ❌ duplikált logikát tartalmaz ❌ több “igazságforrást” hoz létre
-Tanulság:
-👉 mindig egyetlen “source of truth” kell az állapotnak
-
-13.2 LocalStorage vs adatbázis félrecsúszott gondolkodás
-A projekt elején LocalStorage volt a fő megoldás, ami helyes MVP döntés volt.
-Viszont egy ponton:
-* elkezdett keveredni a jövőbeli adatbázis modell gondolata 
-* több külön storage réteg jött létre 
-* BookCollection + Library + Storage párhuzamosan kezdett élni 
-Tanulság:
-👉 a storage rétegnek absztraktnak kell lennie 👉 nem szabad több “félig kész irányt” egyszerre fenntartani
-A helyes irány:
-✔ 1 API réteg ✔ 1 storage adapter ✔ 1 adatmodell
-
-13.3 State kezelés problémák
-Jelenleg a rendszerben a state több helyen él:
-* localStorage 
-* Book object 
-* Library wrapper 
-* Collection object 
-* ActiveBook rendszer 
-Ez vezetett:
-❌ szinkronizációs hibákhoz ❌ logikai eltérésekhez ❌ nehezen debugolható hibákhoz
-Tanulság:
-👉 az állapot nem osztható szét több “félig felelős” objektum között
-
-13.4 JavaScript struktúra fokozatos szétcsúszása
-A fejlődés során a JS kód:
-* lépésről lépésre bővült 
-* új funkciók ráépültek a meglévőkre 
-* nem történt teljes refaktor minden lépés után 
-Ez eredményezte:
-❌ egymásra épülő, de nem egységes logikát ❌ nehezen követhető flow-t ❌ hibás feltételkezeléseket (pl. includes, active pages keveredése)
-Tanulság:
-👉 minden nagyobb funkció után konszolidáció szükséges
-
-13.5 Active Book rendszer koncepcionális csúszása
-Az Active Book bevezetése helyes irány volt, de:
-* nem lett teljesen egységesítve a Library rendszerrel 
-* több helyen párhuzamosan kezelte ugyanazt az adatot 
-* nem lett véglegesítve a “single active book source” 
-Tanulság:
-👉 egy fogalom = egy implementáció 👉 nem lehet ugyanazt az adatot több rendszerből kezelni
-
-13.6 Drag & Drop előtti túl korai komplexitás
-A projekt célja:
-👉 Drag & Drop könyvépítő
-Viszont a fejlesztés során:
-* túl korán lett bonyolult state kezelés 
-* több adatmodell jelent meg a drag & drop előtt 
-* a rendszer komplexebb lett, mint maga a feature indokolta volna 
-Tanulság:
-👉 először UX 👉 csak utána adatmodell optimalizáció 👉 nem fordítva
-
-13.7 WP User Manager integráció tanulságai
-A WP User Manager bevezetése jó döntés volt, mert:
-✔ natív WordPress user rendszer ✔ gyors frontend login/register ✔ WooCommerce kompatibilis
-Viszont fontos tanulság:
-👉 a user rendszer NEM üzleti logika
-A hibás irány az lenne, ha:
-* a WPUM kezdené kezelni a könyveket 
-* vagy a plugin logika belefolyna a user kezelésbe 
-A helyes elválasztás:
-✔ WPUM = belépési kapu ✔ My Coloring Book = üzleti motor
-
-13.8 PDF generátor stabilitása (pozitív tanulság)
-A PDF rendszer egyik legerősebb része:
-✔ teljesen független a frontend state-től ✔ csak ID listát kap ✔ layout moduláris (full / half / mini)
-Tanulság:
-👉 ez a helyes architektúra minta
-Ez a rendszer:
-* már most kompatibilis jövőbeli adatbázissal 
-* nem igényel refaktort regisztrációkor 
-
-13.9 Ismert probléma: párhuzamos API rétegek
-Jelenleg több “könyv API” létezik:
-* CPG.Book 
-* CPG.Library 
-* CPG.BookCollection 
-Ez jelenleg:
-❌ redundáns ❌ potenciálisan ellentmondásos
-Ez az egyik legfontosabb refaktor pont.
-
-13.10 Ismert probléma: nem egységes könyv adatmodell
-A rendszer különböző pontokon:
-* egyszer ID array-t használ 
-* máshol object struktúrát 
-* máshol entity formátumot 
-Tanulság:
-👉 az adatmodellnek egyetlen hivatalos formát kell kapnia
-
-13.11 Ismert UX probléma: visszajelzés hiánya
-Jelenleg hiányzik:
-* loading állapot 
-* success feedback 
-* hibakezelési UI 
-* vizuális visszajelzés könyv műveleteknél 
-Ez nem technikai, hanem UX hiányosság.
-
-13.12 Legfontosabb összegző tanulság
-A projekt jelenlegi állapotából a legfontosabb tanulság:
-👉 A rendszer nem funkcióban, hanem struktúrában kell hogy erős legyen
-A helyes irány:
-✔ egy adatforrás ✔ egy storage réteg ✔ egy book engine ✔ tiszta felelősségi körök
-Nem:
-❌ több párhuzamos helper rendszer ❌ többféle state logika ❌ részlegesen egységesített megoldások
-
-13.13 Záró gondolat
-A projekt alapja jó.
-A PDF generátor stabil.
-A Book Builder koncepció működik.
-A fő kihívás már nem a funkciók létrehozása, hanem:
-👉 a rendszer egységesítése és tisztítása
-Ez a következő fejlesztési szakasz legfontosabb feladata.
-
-14. Projekt állapota az átadás időpontjában
-Ez a fejezet rögzíti a Free Coloring Pages projekt aktuális állapotát a dokumentáció lezárásának pillanatában. Ez az “átadási pillanatkép”, amely alapján a fejlesztés később pontosan folytatható, visszakövethető és újrakezdhető.
-
-14.1 Általános állapot
-A projekt jelenleg egy működő, stabil MVP (Minimum Viable Product) állapotban van.
-A rendszer már képes:
-* kifestők böngészésére 
-* egyedi képek hozzáadására könyvhöz 
-* My Coloring Book összeállítására 
-* könyv tartalmának mentésére (LocalStorage) 
-* könyv megjelenítésére 
-* PDF generálásra több formátumban 
-* felhasználói regisztrációra és loginra (WP User Manager) 
-Ez azt jelenti, hogy a core termék működik:
-👉 a felhasználó tud könyvet építeni és letölteni
-
-14.2 Frontend állapot
-A frontend jelenleg:
-Elkészült:
-* Gutenberg + Spectra alapú oldalépítés 
-* Astra sablon integráció 
-* shortcode rendszer:
-    * PDF gombok 
-    * Book gomb 
-    * Counter 
-    * Book page 
-    * Download UI 
-* teljes könyv UI:
-    * grid megjelenítés 
-    * remove funkció 
-    * AJAX betöltés 
-* alap UX:
-    * add to book gomb 
-    * remove from book 
-    * könyv számláló 
-
-14.3 My Coloring Book rendszer állapota
-Jelenlegi működés:
-A rendszer egy vendég-alapú könyvkezelést valósít meg:
-* LocalStorage alapú könyv 
-* ID lista tárolása 
-* könyv műveletek:
-    * addPage 
-    * removePage 
-    * toggle 
-    * count 
-Jelenlegi adatmodell:
-Egyszerű formátum:
-[1738, 1343, 2352]
-
-JavaScript architektúra:
-Jelenleg több réteg létezik:
-* CPG.Book (core logika) 
-* CPG.Library (wrapper API) 
-* CPG.Storage (LocalStorage adapter) 
-* CPG.BookCollection (multi-book előkészítés) 
-* CPG.ActiveBook (aktív könyv ID kezelés) 
-👉 Ezek még NEM teljesen egységesített rendszer.
-
-14.4 PDF Generator állapota
-A PDF rendszer teljesen működőképes.
-Funkciók:
-* A4 PDF generálás 
-* A5 PDF generálás 
-* Full page layout 
-* Half page layout (2 oldal / lap) 
-* Mini layout (4 oldal / lap) 
-Technológia:
-* PHP (WordPress plugin) 
-* FPDF library 
-* ACF print_image mező 
-* WordPress attachment rendszer 
-Működési elv:
-* a frontend csak ID listát küld 
-* a backend ebből generál PDF-et 
-* layout paraméter határozza meg a formátumot 
-👉 Ez egy stabil, jövőbiztos megoldás
-
-14.5 WordPress integráció
-Használt rendszer:
-* WordPress core 
-* Astra theme 
-* Spectra plugin 
-* Gutenberg editor 
-* WP User Manager 
-WP User Manager állapota:
-✔ regisztráció működik ✔ login működik ✔ frontend user felület elkészült ✔ WooCommerce kompatibilis alap biztosított
-
-14.6 AJAX rendszer
-Jelenlegi funkció:
-* könyv elemek lekérése AJAX-on keresztül 
-* admin-ajax.php endpoint 
-* JSON válasz:
-    * id 
-    * title 
-    * url 
-    * image_url 
-👉 Ez biztosítja a dinamikus könyv oldalt
-
-14.7 UX és UI állapot
-Működő elemek:
-* Add to Book gomb 
-* Remove from Book gomb 
-* Counter (oldalszám) 
-* Book grid 
-* PDF download UI 
-Hiányzó UX elemek:
-* loading state PDF generálásnál 
-* success/failure visszajelzések 
-* animációk 
-* progress indikátor 
-
-14.8 Regisztrációs rendszer állapota
-Elkészült:
-* WP User Manager alapú:
-    * register 
-    * login 
-    * lost password 
-    * account page 
-Hiány:
-* guest → user adat migráció 
-* könyv mentés userhez 
-* visitor ID rendszer 
-👉 jelenleg még NEM kapcsolódik a Book rendszerhez
-
-14.9 Könyv rendszer és felhasználó kapcsolat
-Jelenlegi állapot:
-* könyv csak LocalStorage-ban él 
-* nincs userhez kötés 
-* nincs adatbázis mentés 
-Következmény:
-👉 regisztráció nem befolyásolja a könyvet
-Ez szándékos MVP döntés volt.
-
-14.10 Teljes rendszer architektúra (jelenlegi)
-Frontend (Astra + Gutenberg)
-        ↓
-JavaScript (CPG system)
-        ↓
-LocalStorage
-        ↓
-PHP PDF Generator
-        ↓
-FPDF output
-
-14.11 Elkészült funkciók összefoglalása
-Core rendszer:
-✔ könyv építés ✔ könyv mentés (guest) ✔ könyv megjelenítés ✔ könyv szerkesztés ✔ PDF generálás
-Layout:
-✔ A4 ✔ A5 ✔ Full ✔ Half ✔ Mini
-WordPress:
-✔ shortcode rendszer ✔ AJAX endpoint ✔ WP User Manager integráció
-
-14.12 Még NINCS elkészítve
-❌ Drag & Drop ❌ adatbázis alapú mentés ❌ user-book összekapcsolás ❌ több könyv kezelése UI-ban ❌ premium rendszer ❌ loading UX ❌ cover page ❌ last page ❌ sorting rendszer ❌ AI book builder
-
-14.13 Kritikus állapotértékelés
-A projekt jelenleg:
-✔ erős pontok
-* stabil PDF motor 
-* működő könyv rendszer 
-* jó UX alap 
-* WordPress integráció kész 
-* regisztráció már működik 
-⚠ gyenge pontok
-* túl sok JS réteg (CPG.Book / Library / Collection) 
-* nincs egységes state 
-* LocalStorage-only könyv 
-* nincs backend könyv persistence 
-
-14.14 Átadás összegzése
-A projekt átadáskor:
-👉 a termék már használható 👉 a felhasználó már tud könyvet építeni 👉 PDF már generálható 👉 regisztráció már elérhető
-De:
-👉 a rendszer még MVP szinten van 👉 az üzleti logika még nincs backendre kötve 👉 a könyvkezelés még kliens oldali
-
-14.15 Végső állapot definíció
-A projekt jelenleg:
-👉 “Functional MVP with frontend state persistence”
-Nem:
-❌ full SaaS ❌ database-driven system ❌ premium platform
-Hanem:
-✔ működő, bővíthető alaptermék ✔ jövőbeli monetizációra előkészítve
-
-Dokumentum 2
-
-1. Projekt célja és architektúra
-1.1 A projekt célja
-A Free Coloring Pages projekt célja egy modern, gyors és felhasználóbarát weboldal létrehozása, ahol a látogatók ingyenesen böngészhetnek, összeállíthatják saját kifestőkönyvüket, majd azt több különböző formátumban PDF-ként letölthetik.
-A projekt egyik legfontosabb alapelve, hogy a felhasználó számára a lehető legkevesebb akadály jelenjen meg. A látogatónak nem kell regisztrálnia ahhoz, hogy megismerje a weboldalt vagy kipróbálja a könyvépítő rendszert. A regisztráció csak akkor válik szükségessé, amikor a felhasználó valódi értéket szeretne kapni (például PDF generálás vagy könyv mentése).
-Ez a megközelítés jelentősen csökkenti a belépési küszöböt, javítja a felhasználói élményt és várhatóan növeli a regisztrációk arányát, mivel a felhasználó már időt és energiát fektetett saját könyvének összeállításába.
-
-1.2 A projekt fő funkciói
-A rendszer központi eleme a saját fejlesztésű My Coloring Book WordPress plugin.
-Ez nem egy egyszerű kedvencek lista, hanem egy komplett könyvépítő rendszer.
-Jelenleg elkészült vagy tervezett funkciói:
-Már működő funkciók
-* egyedi kifestők hozzáadása a könyvhöz; 
-* A4 PDF generálása; 
-* A5 PDF generálása; 
-* Full Book PDF generálása; 
-* Half Book PDF generálása; 
-* Mini Book PDF generálása; 
-* saját könyv összeállítása; 
-* PDF letöltése. 
-Következő fejlesztések
-* Drag & Drop sorrendezés; 
-* több különálló könyv kezelése; 
-* egyedi könyvborító (Cover); 
-* könyvek átnevezése; 
-* könyvek mentése felhasználói fiókba; 
-* könyvek automatikus visszatöltése; 
-* letöltési előzmények; 
-* kedvencek; 
-* prémium funkciók. 
-A plugin hosszú távon a weboldal legfontosabb szolgáltatása lesz.
-
-1.3 A projekt alapfilozófiája
-A fejlesztés során több alkalommal is megerősített alapelv, hogy:
-A regisztráció nem cél, hanem egy természetes lépés a felhasználói folyamatban.
-A felhasználó először értéket kap.
-Csak ezután kérjük meg arra, hogy hozzon létre egy fiókot.
-Ez a folyamat a következő:
-
-Landing Page
-      │
-      ▼
-Böngészés
-      │
-      ▼
-Kifestők kiválasztása
-      │
-      ▼
-My Coloring Book összeállítása
-      │
-      ▼
-Drag & Drop (később)
-      │
-      ▼
-Cover (később)
-      │
-      ▼
-Generate PDF
-      │
-      ▼
-Regisztráció vagy Bejelentkezés
-      │
-      ▼
-Automatikus folytatás
-      │
-      ▼
-PDF elkészül
-      │
-      ▼
-Letöltés
-
-A felhasználó soha nem veszítse el azt a könyvet, amelyet már összeállított.
-
-1.4 A projekt architektúrája
-A fejlesztés során tudatos döntés született arról, hogy a rendszer több, jól elkülönülő rétegből álljon.
-1. WordPress
-Feladata:
-* felhasználók kezelése; 
-* hitelesítés; 
-* jogosultságok; 
-* munkamenetek (session); 
-* alap infrastruktúra. 
-A WordPress nem fog üzleti logikát tartalmazni.
-
-2. WP User Manager
-A WP User Manager kizárólag a felhasználói hitelesítés frontend felületét biztosítja.
-Feladatai:
-* regisztráció; 
-* bejelentkezés; 
-* kijelentkezés; 
-* jelszó-visszaállítás; 
-* profil szerkesztése; 
-* automatikus bejelentkezés regisztráció után; 
-* átirányítások kezelése. 
-A plugin nem kezeli:
-* könyveket; 
-* PDF-eket; 
-* kedvenceket; 
-* prémium jogosultságokat; 
-* üzleti logikát. 
-Ez szándékos tervezési döntés.
-
-3. My Coloring Book plugin
-Ez a projekt valódi alkalmazása.
-Minden üzleti logika ebben található.
-Feladatai:
-* könyvek kezelése; 
-* Visitor ID kezelés; 
-* vendég könyvének tárolása; 
-* regisztráció utáni könyv átvétele; 
-* Visitor → User összekapcsolás; 
-* Pending Actions kezelése; 
-* PDF generálás; 
-* Cover kezelés; 
-* könyvek mentése; 
-* letöltési előzmények; 
-* kedvencek; 
-* prémium funkciók. 
-A teljes alkalmazáslogika kizárólag ebben a pluginban található.
-
-1.5 A felhasználói állapotok
-A rendszer kétféle felhasználót kezel.
-Vendég (Guest)
-Regisztráció nélkül használhatja:
-* böngészést; 
-* könyv összeállítását; 
-* Drag & Drop funkciót (később); 
-* Cover funkciót (később). 
-A vendég könyve nem veszhet el.
-Ezért hosszú távon a könyv már nem localStorage-ban lesz tárolva.
-A cél egy szerveroldali Visitor ID alapú tárolás.
-
-Regisztrált felhasználó
-A regisztráció után:
-* a Visitor ID összekapcsolódik a WordPress felhasználóval; 
-* minden könyv átkerül a felhasználóhoz; 
-* a felhasználó több könyvet kezelhet; 
-* a könyvek bármikor visszatölthetők; 
-* elérhetővé válnak a prémium funkciók. 
-
-1.6 Pending Action architektúra
-A fejlesztés egyik legfontosabb döntése volt az úgynevezett Pending Action rendszer.
-Ennek célja, hogy a felhasználó munkája soha ne vesszen el.
-Példa:
-
-Generate PDF
-      │
-      ▼
-Felhasználó nincs bejelentkezve
-      │
-      ▼
-Pending Action mentése
-      │
-      ▼
-WP User Manager Register/Login
-      │
-      ▼
-Automatikus Login
-      │
-      ▼
-Visitor → User Merge
-      │
-      ▼
-Pending Action folytatása
-      │
-      ▼
-PDF elkészül
-
-A WP User Manager csak a hitelesítést végzi.
-A teljes folyamat vezérlése a My Coloring Book plugin feladata.
-
-1.7 A Dashboard (My Account) koncepciója
-A fejlesztés során fontos döntés született arról, hogy a projekt nem a WP User Manager Account oldalára fog épülni.
-A WP User Manager csak egy egyszerű profilkezelő felület marad.
-A projekt saját Dashboardot fog készíteni.
-Ennek oka, hogy a felhasználó elsődleges célja nem a profiladatok kezelése, hanem saját könyveinek elérése.
-Ezért a későbbi Dashboard várható részei:
-* Continue My Coloring Book; 
-* My Coloring Books; 
-* Download History; 
-* Favorites; 
-* Premium; 
-* Account Settings. 
-A Dashboard teljes egészében a My Coloring Book plugin része lesz.
-Az Account Settings menüpont viszont a WP User Manager profiloldalára mutat majd.
-
-1.8 Hosszú távú cél
-A projekt hosszú távú célja egy olyan moduláris rendszer kialakítása, ahol:
-* a WordPress biztosítja az alap infrastruktúrát; 
-* a WP User Manager kizárólag a hitelesítést végzi; 
-* a My Coloring Book plugin tartalmazza az összes üzleti logikát. 
-Ez a szétválasztás lehetővé teszi, hogy a jövőben akár a hitelesítési réteg (pl. WP User Manager) lecserélhető legyen anélkül, hogy a könyvkezelő vagy PDF-generáló rendszerhez hozzá kellene nyúlni.
-
-Fejezet összefoglalása
-A projekt első nagy tervezési mérföldköve során kialakult egy világos és skálázható architektúra:
-* WordPress biztosítja a felhasználókezelés technikai alapjait. 
-* WP User Manager kizárólag a frontend hitelesítési folyamatokat (regisztráció, bejelentkezés, profil) kezeli. 
-* My Coloring Book plugin valósítja meg a teljes üzleti logikát, a könyvkezelést, a PDF-generálást, a vendég→felhasználó átmenetet és a jövőbeni prémium funkciókat. 
-A teljes rendszer központi UX-elve, hogy a felhasználó mindig megszakítás nélkül folytathassa azt a műveletet, amelyet eredetileg elindított, és a regisztráció soha ne jelentsen akadályt, hanem a folyamat természetes részévé váljon.
-
-2. Meghozott döntések és elvetett alternatívák
-2.1 A fejezet célja
-A projekt tervezése során számos technikai és architekturális döntés született. Ezek közül több esetben több lehetséges megoldást is megvizsgáltunk, majd hosszabb elemzés után választottuk ki a végleges irányt.
-A cél nem csupán az volt, hogy az aktuális problémát megoldjuk, hanem hogy egy hosszú távon bővíthető, jól karbantartható és fejlesztőbarát rendszert alakítsunk ki.
-Ez a fejezet dokumentálja ezeket a döntéseket, valamint azokat az alternatívákat is, amelyeket végül tudatosan elvetettünk.
-
-2.2 A WordPress saját felhasználói rendszerének használata
-Vizsgált lehetőségek
-A) Saját felhasználói rendszer fejlesztése
-Felmerült annak lehetősége, hogy a projekt teljesen saját felhasználókezelő rendszert készítsen.
-Ez magában foglalta volna:
-* saját regisztráció; 
-* saját bejelentkezés; 
-* saját jelszókezelés; 
-* saját jogosultságkezelés. 
-Miért vetettük el?
-Ez gyakorlatilag a WordPress egyik legstabilabb és legtöbbet tesztelt komponensének újrafejlesztését jelentette volna.
-Ennek hátrányai:
-* jelentősen megnövekedett fejlesztési idő; 
-* biztonsági kockázatok; 
-* saját hitelesítési logika karbantartása; 
-* WordPress frissítésekkel való kompatibilitás biztosítása. 
-Meghozott döntés
-A projekt teljes mértékben a WordPress natív felhasználói rendszerére épül.
-A WordPress feladata:
-* felhasználók kezelése; 
-* hitelesítés; 
-* munkamenetek; 
-* jogosultságok. 
-
-2.3 Saját regisztrációs oldalak fejlesztése
-Vizsgált lehetőség
-Kezdetben felmerült, hogy minden regisztrációs és bejelentkezési oldalt teljesen saját fejlesztéssel készítsünk el.
-Ez magában foglalta volna:
-* saját űrlapok; 
-* saját validáció; 
-* WordPress függvények közvetlen használata. 
-Miért vetettük el?
-Bár technikailag megvalósítható lett volna, jelentős többletmunkát igényelt volna.
-Újra kellett volna készíteni:
-* regisztráció; 
-* login; 
-* logout; 
-* jelszó-visszaállítás; 
-* e-mail kezelések; 
-* biztonsági ellenőrzések. 
-Mindez olyan funkció, amelyet a WordPress és a WP User Manager már stabilan biztosít.
-Meghozott döntés
-A frontend hitelesítést a WP User Manager végzi.
-A projekt csak a megjelenést és az üzleti logikát készíti el.
-
-2.4 Social Login
-Vizsgált lehetőség
-Felmerült, hogy már az első verzióban legyen:
-* Google Login; 
-* Facebook Login. 
-Miért vetettük el?
-A cél jelenleg nem egy komplett tagsági rendszer elkészítése.
-A social login:
-* újabb pluginokat; 
-* API kulcsokat; 
-* fejlesztői fiókokat; 
-* hosszabb tesztelést igényelne. 
-Ez jelenleg nem növeli arányosan a projekt értékét.
-Meghozott döntés
-Az első verzió kizárólag e-mailes regisztrációt használ.
-A social login később bármikor hozzáadható.
-Az architektúra ezt nem akadályozza.
-
-2.5 WooCommerce integráció
-Vizsgált lehetőség
-Felmerült több olyan plugin használata, amely WooCommerce integrációt csak fizetős verzióban biztosított.
-Miért vetettük el?
-A projekt jelenlegi állapotában:
-* nincs webshop; 
-* nincs előfizetés; 
-* nincs checkout. 
-Ezért nem indokolt olyan rendszert választani, amely már most WooCommerce-re épít.
-Meghozott döntés
-A WooCommerce majd később kapcsolódik a projekthez.
-A felhasználói rendszer ettől függetlenül épül fel.
-
-2.6 WP User Manager kiválasztása
-Vizsgált pluginek
-Több alternatívát is megvizsgáltunk.
-Köztük olyan megoldásokat, amelyek:
-* shortcode alapúak; 
-* saját Account rendszert tartalmaznak; 
-* WooCommerce integrációt kínálnak; 
-* social login funkciókat biztosítanak. 
-Tapasztalatok
-A legtöbb plugin esetében:
-* a WooCommerce integráció fizetős volt; 
-* a social login fizetős volt; 
-* az Account oldal bővítése fizetős volt. 
-Miért választottuk a WP User Managert?
-Tesztelés után megállapítottuk, hogy az ingyenes verzió már biztosítja:
-* frontend regisztráció; 
-* frontend login; 
-* frontend logout; 
-* My Account oldal; 
-* jelszó-visszaállítás; 
-* automatikus login regisztráció után; 
-* redirect támogatás; 
-* WordPress kompatibilitás; 
-* Gutenberg kompatibilitás. 
-Ez elegendő alapot biztosít.
-
-2.7 A WP User Manager szerepe
-Vizsgált lehetőség
-Felmerült, hogy a projekt a WP User Manager teljes Account rendszerére épüljön.
-Miért vetettük el?
-A plugin Account oldala elsősorban:
-* profil; 
-* jelszó; 
-* felhasználói adatok 
-kezelésére készült.
-A projekt viszont:
-* könyveket; 
-* PDF-eket; 
-* kedvenceket; 
-* prémium funkciókat 
-kezel.
-Ez már alkalmazáslogika.
-Meghozott döntés
-A WP User Manager kizárólag hitelesítési réteg marad.
-
-2.8 Saját Dashboard
-Meghozott döntés
-A projekt saját Dashboardot készít.
-Ez független lesz a WP User Manager Account oldalától.
-A Dashboard feladata lesz:
-* könyvek; 
-* letöltések; 
-* kedvencek; 
-* prémium; 
-* könyv folytatása. 
-A profil szerkesztése továbbra is a WP User Manager feladata marad.
-
-2.9 Regisztráció időpontja
-Vizsgált lehetőség
-Sok weboldal már az első látogatáskor regisztrációt kér.
-Miért vetettük el?
-Ez jelentősen rontja a felhasználói élményt.
-A látogató még nem kapott értéket.
-Nincs motivációja regisztrálni.
-Meghozott döntés
-A regisztráció csak akkor történik meg, amikor a felhasználó:
-* PDF-et szeretne; 
-* könyvet szeretne menteni. 
-Ez jelentősen jobb UX-et eredményez.
-
-2.10 localStorage használata
-Jelenlegi állapot
-A My Coloring Book jelenleg localStorage-t használ.
-Miért nem marad így?
-A localStorage:
-* böngészőhöz kötött; 
-* nem működik több eszköz között; 
-* törölhető; 
-* nem kapcsolható felhasználóhoz. 
-Meghozott döntés
-Hosszú távon:
-* szerveroldali tárolás; 
-* Visitor ID; 
-* regisztráció után User ID. 
-
-2.11 Visitor → User átmenet
-Ez volt a projekt egyik legfontosabb döntése.
-Meghozott döntés
-A felhasználó könyve soha nem veszhet el.
-Ezért:
-
-Visitor
-
-↓
-
-Book létrejön
-
-↓
-
-Generate PDF
-
-↓
-
-Register
-
-↓
-
-Visitor → User Merge
-
-↓
-
-Book megmarad
-
-↓
-
-PDF elkészül
-
-Ez lesz a teljes rendszer egyik legfontosabb eleme.
-
-2.12 Pending Action rendszer
-Vizsgált lehetőség
-Regisztráció után mindig a My Account oldal jelenjen meg.
-Miért vetettük el?
-A felhasználó nem ezért regisztrált.
-Ő PDF-et szeretett volna.
-Meghozott döntés
-A rendszer elmenti:
-* mit szeretett volna csinálni. 
-Regisztráció után automatikusan folytatja.
-Ez lett a Pending Action architektúra.
-
-2.13 My Account filozófia
-Vizsgált lehetőség
-Hagyományos profiloldal.
-Miért vetettük el?
-A projekt nem közösségi oldal.
-A felhasználót nem a profilja érdekli.
-Hanem:
-* könyvei; 
-* PDF-jei; 
-* alkotásai. 
-Meghozott döntés
-A Dashboard lesz a rendszer központja.
-Nem a Profile oldal.
-
-2.14 Moduláris architektúra
-A fejlesztés során végleges döntés született arról, hogy a projekt három, egymástól jól elkülönülő rétegből álljon:
-WordPress
-* infrastruktúra; 
-* felhasználók; 
-* jogosultságok. 
-WP User Manager
-* hitelesítés; 
-* frontend login; 
-* frontend register; 
-* frontend profile. 
-My Coloring Book
-* teljes üzleti logika; 
-* könyvek; 
-* PDF; 
-* Dashboard; 
-* Favorites; 
-* Premium. 
-Ez biztosítja, hogy bármelyik réteg később külön is cserélhető vagy továbbfejleszthető legyen.
-
-2.15 Végleges döntések összefoglalása
-A projekt jelenlegi architektúráját az alábbi alapelvek határozzák meg:
-* A WordPress natív felhasználókezelésére építünk, saját hitelesítési rendszer fejlesztése helyett. 
-* A WP User Manager kizárólag a felhasználók regisztrációját, bejelentkezését, kijelentkezését, jelszó-visszaállítását és profilkezelését végzi. 
-* A projekt nem épít a WP User Manager Account oldalára; saját Dashboard készül a My Coloring Book plugin részeként. 
-* A regisztráció csak akkor történik, amikor a felhasználó valóban értéket szeretne kapni (PDF letöltés, könyv mentése). 
-* A felhasználó munkája soha nem veszhet el: a Visitor → User Merge és a Pending Action rendszer biztosítja a folyamat megszakítás nélküli folytatását. 
-* A social login és a WooCommerce integráció tudatosan későbbi fejlesztési fázisra került. 
-* A teljes rendszer moduláris felépítésű, így a hitelesítési réteg, az üzleti logika és az infrastruktúra egymástól függetlenül fejleszthető és cserélhető.
-
-
-3. WordPress környezet és technológiai stack
-3.1 A fejezet célja
-Ez a fejezet a projekt teljes technológiai környezetét dokumentálja.
-Nem csupán a jelenleg használt WordPress témát és bővítményeket ismerteti, hanem azt is, hogy milyen szerepet töltenek be az egyes komponensek, valamint mely területekért felelősek.
-A projekt egyik alapelve, hogy minden rendszernek jól meghatározott feladata legyen, és ne legyen átfedés a különböző komponensek között.
-
-3.2 WordPress
-A teljes projekt alapját a WordPress biztosítja.
-A WordPress feladata kizárólag az infrastruktúra biztosítása.
-Nem kerül bele üzleti logika.
-A WordPress felelősségi köre
-* felhasználók kezelése; 
-* jogosultságok; 
-* szerepkörök; 
-* hitelesítés; 
-* session kezelés; 
-* média kezelés; 
-* oldalak; 
-* bejegyzések; 
-* taxonómiák; 
-* REST API; 
-* plugin rendszer. 
-A projekt minden egyéb funkcióját saját fejlesztés vagy külön plugin valósítja meg.
-
-3.3 Astra Theme
-A projekt alap témája:
-Astra
-Az Astra kiválasztásának okai:
-* gyors; 
-* stabil; 
-* minimális terhelés; 
-* Gutenberg kompatibilis; 
-* Spectra kompatibilis; 
-* könnyen testreszabható; 
-* hosszú távon támogatott. 
-A projekt nem használ nehéz page builder témát.
-Az Astra kizárólag megjelenítési rétegként szolgál.
-
-3.4 Gutenberg
-A teljes weboldal Gutenberg alapú.
-Ez tudatos döntés volt.
-Nem használunk:
-* Elementor; 
-* Divi; 
-* WPBakery; 
-* Beaver Builder. 
-Ennek okai:
-* jobb teljesítmény; 
-* kisebb memóriahasználat; 
-* natív WordPress kompatibilitás; 
-* egyszerűbb karbantartás; 
-* hosszabb távú támogatás. 
-A teljes tartalom Gutenberg blokkokból épül fel.
-
-3.5 Spectra
-A Gutenberg funkcionalitását a Spectra egészíti ki.
-A Spectra a projekt elsődleges blokkgyűjteménye.
-Feladata:
-* Container; 
-* Grid; 
-* Hero; 
-* Buttons; 
-* CTA; 
-* Accordion; 
-* FAQ; 
-* Icon Box; 
-* Info Box; 
-* Timeline; 
-* Call To Action; 
-* egyéb modern blokkok. 
-A teljes frontend dizájn Spectrára épül.
-
-3.6 Essential Blocks
-A projekt kisebb mértékben használja az Essential Blocks bővítményt is.
-Ennek oka:
-Bizonyos blokkok vagy funkciók egyszerűbben megvalósíthatók vele, mint a Spectrával.
-Az Essential Blocks nem a projekt alapja.
-Csak kiegészítő szerepet tölt be.
-
-3.7 WP User Manager
-A felhasználókezelést a WP User Manager biztosítja.
-A plugin feladata kizárólag:
-* frontend regisztráció; 
-* frontend login; 
-* frontend logout; 
-* elfelejtett jelszó; 
-* profil szerkesztése; 
-* automatikus login; 
-* redirect kezelés. 
-A plugin nem tartalmaz üzleti logikát.
-
-A tesztelés során igazolt működő funkciók
-A projektben sikeresen tesztelve:
-* regisztráció; 
-* login; 
-* logout; 
-* lost password; 
-* My Account oldal; 
-* automatikus login regisztráció után; 
-* redirectek. 
-
-Amit nem használunk
-A WP User Manager:
-* Account Dashboard funkcióját; 
-* prémium moduljait; 
-* saját könyvkezelő rendszerét; 
-* egyéb fizetős funkcióit. 
-A projekt saját Dashboardot készít.
-
-3.8 My Coloring Book plugin
-Ez a projekt saját fejlesztésű WordPress pluginja.
-Ez tartalmazza az összes üzleti logikát.
-Feladata:
-* könyvek; 
-* PDF; 
-* Cover; 
-* Favorites; 
-* Dashboard; 
-* Premium; 
-* Download History; 
-* Visitor kezelés; 
-* Pending Actions; 
-* Visitor → User Merge. 
-Ez a projekt legfontosabb komponense.
-
-3.9 Egyéb WordPress pluginek
-A jelenlegi fejlesztői környezetben aktív pluginek:
-Search Exclude
-Feladata:
-Keresési találatok kizárása meghatározott tartalmakból.
-
-WP Popular Posts
-Feladata:
-Népszerű tartalmak kezelése.
-Jelenleg nincs közvetlen kapcsolata a My Coloring Book rendszerrel.
-
-WordPress Importer
-Csak adminisztrációs célokra.
-Nincs hatása a végleges rendszer működésére.
-
-3.10 Amit tudatosan nem használunk
-A projekt során több technológia is felmerült, amelyeket végül nem építettünk be.
-Page Builder
-Nem használunk:
-* Elementor; 
-* Divi; 
-* WPBakery. 
-
-Saját Authentication
-Nem készül saját:
-* login; 
-* register; 
-* session; 
-* password rendszer. 
-Ezeket a WordPress biztosítja.
-
-Saját Membership plugin
-Nem készül külön tagsági rendszer.
-A projekt a WordPress felhasználókezelésére épít.
-
-Saját User Database
-Nem készül külön felhasználói adatbázis.
-Minden WordPress Userként létezik.
-
-3.11 A technológiai rétegek
-A projekt három jól elkülönített rétegre épül.
-Infrastrukturális réteg
-WordPress
-Feladata:
-* user; 
-* roles; 
-* auth; 
-* media; 
-* pages. 
-
-Hitelesítési réteg
-WP User Manager
-Feladata:
-* login; 
-* logout; 
-* register; 
-* password; 
-* profile. 
-
-Alkalmazási réteg
-My Coloring Book
-Feladata:
-* könyvek; 
-* PDF; 
-* Dashboard; 
-* Favorites; 
-* Premium; 
-* Visitor ID; 
-* Pending Actions. 
-
-3.12 Frontend technológia
-A frontend kialakításának alapelvei:
-* Gutenberg; 
-* Spectra; 
-* egyedi CSS; 
-* minimális külső függőség; 
-* gyors betöltés; 
-* reszponzív működés. 
-A cél nem látványos animációk készítése, hanem gyors, stabil és jól használható felület kialakítása.
-
-3.13 A My Account technológiai felépítése
-Fontos architekturális döntés született.
-A WP User Manager Account oldala:
-* csak profil kezelés. 
-A projekt saját Dashboardja:
-* külön WordPress oldal; 
-* saját My Coloring Book komponensek; 
-* saját shortcode vagy blokk; 
-* saját üzleti logika. 
-Ez a két rendszer külön életet él.
-
-3.14 A projekt jelenlegi technológiai állapota
-A projekt jelenlegi infrastruktúrája stabilnak tekinthető.
-A következő elemek már véglegesnek tekinthetők:
-* WordPress; 
-* Astra; 
-* Gutenberg; 
-* Spectra; 
-* WP User Manager; 
-* My Coloring Book plugin architektúrája. 
-A további fejlesztések már erre az infrastruktúrára épülnek.
-
-3.15 Fejlesztési alapelvek a technológiai stack kialakításánál
-A projekt során az alábbi technológiai alapelvek alakultak ki:
-* A lehető legtöbb natív WordPress funkció használata. 
-* Kizárólag olyan plugin beépítése, amely valódi értéket ad, és nem duplikálja a WordPress képességeit. 
-* Az üzleti logika minden esetben a saját fejlesztésű My Coloring Book pluginba kerüljön. 
-* A hitelesítés és a felhasználókezelés ne keveredjen az alkalmazáslogikával. 
-* A frontend teljes egészében Gutenberg + Spectra alapokon épüljön. 
-* A rendszer maradjon moduláris, hogy a későbbiekben bármelyik réteg külön cserélhető vagy továbbfejleszthető legyen. 
-
-Fejezet összefoglalása
-A Free Coloring Pages projekt technológiai stackje tudatosan egyszerű, moduláris és hosszú távon fenntartható.
-* WordPress biztosítja az alap infrastruktúrát és a natív felhasználókezelést. 
-* Astra szolgál könnyű és gyors témaként. 
-* Gutenberg + Spectra adja a teljes frontend szerkesztési környezetet. 
-* WP User Manager kizárólag a felhasználói hitelesítés és profilkezelés frontend rétegét valósítja meg. 
-* My Coloring Book plugin tartalmazza a teljes üzleti logikát és a projekt egyedi funkcióit. 
-Ez a technológiai felépítés jól elkülöníti a felelősségi köröket, csökkenti a külső függőségeket, és stabil alapot biztosít a későbbi fejlesztésekhez, például a több könyv kezeléséhez, a felhőalapú mentéshez, a prémium szolgáltatásokhoz és a WooCommerce integrációhoz.
-
-4. Elkészült fejlesztések
-4.1 A fejezet célja
-Ez a fejezet összefoglalja a projekt jelenlegi állapotában már elkészült fejlesztéseket.
-Nem kizárólag programozási feladatokat tartalmaz, hanem minden olyan funkcionális és architekturális elemet is, amely már véglegesnek tekinthető.
-A fejlesztések egy része már működő rendszer, más része pedig részletesen megtervezett architektúra, amelyre a következő fejlesztési fázisok épülnek.
-
-4.2 A My Coloring Book plugin
-A projekt legfontosabb elkészült fejlesztése a saját WordPress plugin:
-My Coloring Book
-A plugin nem egy egyszerű PDF-generáló modul, hanem egy önálló alkalmazás, amely lehetővé teszi, hogy a felhasználó saját kifestőkönyvet állítson össze.
-A plugin architektúrája már elkészült és a jelenlegi rendszer működőképes alapját képezi.
-
-Jelenleg működő funkciók
-Saját könyv összeállítása
-A felhasználó tetszőleges számú kifestőt hozzáadhat saját könyvéhez.
-A könyv dinamikusan épül fel.
-
-PDF generálás
-A rendszer többféle PDF-et képes előállítani.
-Jelenleg támogatott:
-* A4 PDF 
-* A5 PDF 
-* Full Book PDF 
-* Half Book PDF 
-* Mini Book PDF 
-A PDF-generálás a plugin egyik központi funkciója.
-
-Könyvkezelés
-A plugin kezeli a felhasználó által kiválasztott oldalak listáját.
-Ez képezi minden további funkció alapját.
-
-4.3 A felhasználói rendszer előkészítése
-A projekt során elkészült a teljes felhasználói rendszer alapjainak megtervezése és technikai előkészítése.
-Fontos hangsúlyozni, hogy a cél jelenleg nem egy tagsági rendszer létrehozása volt.
-A cél:
-stabil felhasználói infrastruktúra kialakítása.
-
-4.4 WP User Manager integráció
-A projektben kiválasztásra került a WP User Manager.
-A plugin telepítése és tesztelése megtörtént.
-Igazoltan működik:
-* frontend regisztráció; 
-* frontend login; 
-* frontend logout; 
-* lost password; 
-* profile; 
-* automatikus login; 
-* redirect rendszer. 
-
-A tesztelés eredménye
-A projektben kipróbálásra került:
-✔ Regisztráció
-✔ Login
-✔ Logout
-✔ My Account
-✔ Redirect
-✔ Auto Login
-A plugin megfelel a projekt követelményeinek.
-
-4.5 Regisztrációs rendszer
-A következő funkciók elkészültek vagy véglegesen eldőltek.
-Regisztráció
-A rendszer WordPress User létrehozását végzi.
-A projekt nem készít saját felhasználói adatbázist.
-
-Login
-Frontend login működik.
-
-Logout
-Frontend logout működik.
-
-Lost Password
-Frontend jelszó-visszaállítás működik.
-
-Profile
-A WP User Manager kezeli.
-
-4.6 Redirect rendszer
-A WP User Manager képes kezelni:
-* After Login 
-* After Registration 
-* After Logout 
-Ez fontos alapot biztosít a későbbi My Coloring Book integrációhoz.
-
-4.7 Auto Login
-Tesztelve lett.
-A sikeres regisztráció után a felhasználó automatikusan bejelentkezik.
-Ez fontos része lesz a Pending Action architektúrának.
-
-4.8 Saját Dashboard koncepció
-A fejlesztés során megszületett a döntés.
-Nem a WP User Manager Account oldala lesz használva.
-Helyette készül:
-saját Dashboard.
-Ez jelenleg még tervezési fázisban van, de architekturálisan végleges döntés.
-
-4.9 Pending Action architektúra
-A projekt egyik legfontosabb elkészült tervezési eleme.
-Már végleges döntés született róla.
-Feladata:
-a felhasználó munkája ne vesszen el.
-A rendszer képes lesz:
-* művelet mentésére; 
-* login után folytatásra; 
-* automatikus visszatérésre. 
-
-4.10 Visitor → User Merge
-Szintén elkészült architekturális szinten.
-A működés:
-
-Guest
-
-↓
-
-Book
-
-↓
-
-Register
-
-↓
-
-Visitor Merge
-
-↓
-
-User Book
-
-Ez a teljes rendszer egyik alapköve.
-
-4.11 Felhasználói élmény (UX)
-A projekt során végleges UX döntések születtek.
-A felhasználó:
-nem regisztrál az első látogatáskor.
-Hanem:
-* böngészik; 
-* könyvet készít; 
-* csak PDF előtt regisztrál. 
-Ez végleges koncepció.
-
-4.12 Dashboard filozófia
-Megszületett az a döntés, hogy a Dashboard nem profiloldal lesz.
-Hanem:
-alkalmazás kezdőoldal.
-A felhasználó elsődleges célja:
-könyvei kezelése.
-Nem profil szerkesztése.
-
-4.13 Technológiai architektúra
-A projekt három jól elkülönített rétegre épül.
-WordPress
-Infrastruktúra.
-
-WP User Manager
-Authentication.
-
-My Coloring Book
-Application.
-Ez végleges döntés.
-
-4.14 A jelenlegi fejlesztési állapot
-A projekt jelenlegi állapotában már rendelkezik:
-Stabil infrastruktúrával
-* WordPress 
-* Astra 
-* Gutenberg 
-* Spectra 
-
-Stabil felhasználókezeléssel
-* Register 
-* Login 
-* Logout 
-* Lost Password 
-* Profile 
-
-Stabil PDF rendszerrel
-* PDF 
-* több méret 
-* könyvépítés 
-
-Stabil architektúrával
-* Visitor 
-* User 
-* Pending Actions 
-* Dashboard 
-* Book rendszer 
-
-4.15 Amit még nem tekintünk elkészült fejlesztésnek
-Fontos elkülöníteni a működő rendszert a következő fejlesztési szakasztól.
-Még nem készült el:
-* Drag & Drop 
-* Cover 
-* Multiple Books 
-* Favorites 
-* Dashboard 
-* Download History 
-* Premium 
-* Visitor Database 
-* Visitor Merge implementáció 
-* Pending Action implementáció 
-Ezek már megtervezett funkciók.
-Megvalósításuk a következő fejlesztési fázis feladata.
-
-4.16 Az elkészült fejlesztések jelentősége
-A projekt jelenlegi állapotában már nem csupán egy WordPress weboldal.
-Rendelkezik:
-* saját alkalmazás architektúrával; 
-* saját plugin rendszerrel; 
-* saját PDF infrastruktúrával; 
-* saját felhasználói koncepcióval; 
-* jól elkülönített technológiai rétegekkel. 
-Ez lehetővé teszi, hogy a további fejlesztések már ne alapozással, hanem valódi funkcióbővítéssel foglalkozzanak.
-
-Fejezet összefoglalása
-A projekt első nagy fejlesztési szakasza sikeresen lezárult.
-Az elkészült rendszer biztosítja:
-* a saját fejlesztésű My Coloring Book plugin működő alapjait; 
-* a többféle PDF-generálási lehetőséget; 
-* a WordPress natív felhasználókezelésére épülő hitelesítési réteget; 
-* a WP User Manager sikeresen tesztelt integrációját; 
-* a moduláris architektúrát, amely világosan szétválasztja az infrastruktúrát, a hitelesítést és az üzleti logikát. 
-Emellett megszülettek azok a stratégiai döntések is (Visitor → User Merge, Pending Action rendszer, saját Dashboard koncepció), amelyek meghatározzák a projekt következő fejlesztési szakaszát. A további munka már ezeknek a megtervezett architekturális elemeknek a konkrét megvalósítására épül.
-
-5. Elkészült kódok és technikai módosítások
-5.1 A fejezet célja
-Ez a fejezet nem a teljes forráskódot tartalmazza, hanem dokumentálja azokat a technikai módosításokat, egyedi kódokat és fejlesztői döntéseket, amelyek a projekt során elkészültek, és amelyeket a későbbi fejlesztések során figyelembe kell venni.
-A cél, hogy egy új fejlesztő pontosan tudja:
-* milyen egyedi módosítások készültek; 
-* milyen technológiákat használ a projekt; 
-* milyen kódokat nem szabad később "véletlenül" újra elkészíteni; 
-* mely területek igényelnek további fejlesztést. 
-
-5.2 Saját fejlesztésű My Coloring Book plugin
-A projekt legfontosabb saját fejlesztése egy külön WordPress plugin.
-A plugin nem egy egyszerű kiegészítő, hanem a projekt teljes üzleti logikáját tartalmazza.
-Feladatai:
-* My Coloring Book kezelése; 
-* PDF generálás; 
-* könyvkezelés; 
-* a későbbi Dashboard; 
-* Visitor kezelés; 
-* Pending Action rendszer; 
-* Visitor → User Merge; 
-* Favorites; 
-* Premium funkciók. 
-A plugin architektúrája már kialakult.
-A következő fejlesztések ehhez a pluginhoz készülnek.
-
-5.3 PDF-generáló rendszer
-A projekt saját PDF-generáló rendszert használ.
-Jelenleg támogatott formátumok:
-* A4 PDF 
-* A5 PDF 
-* Full Book 
-* Half Book 
-* Mini Book 
-Ez a rendszer már működik.
-A későbbi fejlesztések ezt bővítik majd Cover és több könyv támogatással.
-
-5.4 WordPress felhasználói rendszer
-A projekt nem készített saját felhasználói adatbázist.
-Minden felhasználó:
-* natív WordPress User. 
-Ez végleges technikai döntés.
-Ennek megfelelően a saját plugin minden esetben WordPress User ID-val dolgozik.
-
-5.5 WP User Manager integráció
-A projekt technikai szempontból a WP User Managerre építi a frontend hitelesítést.
-A plugin automatikusan létrehozza a szükséges oldalakat.
-Tesztelés során igazolt működés:
-* Register 
-* Login 
-* Logout 
-* Lost Password 
-* Profile 
-A projekt nem módosítja a plugin belső működését.
-Kizárólag konfigurációs szinten használja.
-
-5.6 Redirect rendszer
-A WP User Manager rendelkezik beépített Redirect rendszerrel.
-A következő redirectek érhetők el:
-* After Login 
-* After Registration 
-* After Logout 
-* Backend Register 
-* Backend Lost Password 
-* Backend Profile 
-A projekt szempontjából különösen fontos:
-After Registration
-mivel ez lesz később a Pending Action rendszer egyik belépési pontja.
-
-5.7 Automatikus bejelentkezés
-A plugin támogatja:
-Login After Registration
-funkciót.
-Ez be lett kapcsolva.
-A tesztelés igazolta:
-regisztráció után automatikus login történik.
-Ez elengedhetetlen a későbbi Visitor → User Merge folyamat számára.
-
-5.8 Regisztrációs űrlap
-A WP User Manager ingyenes verziója biztosítja:
-Default Registration Form
-Lehetőségek:
-* mezők sorrendje; 
-* mezők eltávolítása; 
-* HTML blokk hozzáadása; 
-* Role kiválasztása; 
-* Login After Registration; 
-* Terms & Conditions. 
-A mezők bővítése azonban fizetős funkció.
-Ez fontos korlátozás.
-
-5.9 Gutenberg blokkok
-A WP User Manager Gutenberg blokkokat biztosít.
-A blokk használata során megállapításra került:
-A blokk kevés megjelenítési beállítással rendelkezik.
-Jobb oldali opciók:
-* Register link 
-* Lost Password link 
-* Additional CSS 
-* CSS Classes 
-A részletes konfiguráció nem a blokkban történik.
-Hanem:
-WP User Manager → Forms
-felületen.
-Ez fontos tapasztalat.
-
-5.10 Saját Dashboard
-Jelenleg még nincs implementálva.
-Viszont technikailag eldőlt:
-nem a WP User Manager Dashboardját használjuk.
-A saját Dashboard:
-* külön WordPress oldal; 
-* saját shortcode vagy Gutenberg blokk; 
-* saját My Coloring Book komponensek. 
-
-5.11 Saját shortcode-ok
-A jelenlegi beszélgetés során új shortcode nem készült.
-A Dashboard valószínűleg saját shortcode vagy Gutenberg blokk formájában készül majd.
-Ez még nyitott fejlesztési feladat.
-
-5.12 Hookok
-Jelenleg még nem készült egyedi hook implementáció.
-Viszont már ismert a későbbi felhasználásuk.
-Várható hook területek:
-* sikeres regisztráció; 
-* sikeres login; 
-* Pending Action folytatás; 
-* Visitor Merge; 
-* Dashboard betöltése. 
-Ezek a következő fejlesztési szakaszban készülnek.
-
-5.13 CSS módosítások
-A projekt során több egyedi CSS módosítás is készült.
-Korábbi fejlesztésekből ismert példák:
-* Astra Full Width beállítások finomhangolása; 
-* Spectra blokkok megjelenése; 
-* Gutenberg elemek igazítása; 
-* elválasztó (Separator) vastagságának egyedi CSS-sel történő szabályozása. 
-A jelen beszélgetési szakaszban új CSS nem készült a regisztrációs rendszerhez, de a WP User Manager blokkjai támogatják:
-* egyedi CSS osztályok használatát; 
-* blokk szintű egyedi CSS megadását. 
-Ez lehetőséget biztosít a projekt arculatához igazított megjelenés kialakítására.
-
-5.14 Template módosítások
-Jelenleg nem történt template override.
-A WP User Manager saját sablonjait nem módosítjuk.
-Ha később szükséges lesz:
-* saját Dashboard; 
-* saját Account Settings oldal; 
-akkor ezek külön sablonként készülnek el.
-
-5.15 Saját adatkezelés
-Jelenleg:
-My Coloring Book
-↓
-localStorage
-A végleges architektúra azonban már eldőlt.
-A jövőben:
-Guest
-↓
-Visitor ID
-↓
-Server Storage
-↓
-Register
-↓
-User Storage
-Ez még nem implementált.
-
-5.16 Elkészült technikai döntések
-A következő döntések véglegesnek tekinthetők.
-Hitelesítés
-WordPress + WP User Manager
-
-Dashboard
-Saját fejlesztés.
-
-Könyvkezelés
-My Coloring Book plugin.
-
-PDF
-My Coloring Book plugin.
-
-User Merge
-My Coloring Book plugin.
-
-Pending Action
-My Coloring Book plugin.
-
-Favorites
-My Coloring Book plugin.
-
-Premium
-My Coloring Book plugin.
-
-5.17 Fejlesztői tapasztalatok
-A WP User Manager tesztelése során több fontos tapasztalat született:
-1.
-A plugin telepítés után automatikusan létrehozza a szükséges oldalakat.
-
-2.
-A konfiguráció jelentős része nem Gutenberg blokk szinten történik.
-Hanem:
-Admin → WP User Manager.
-
-3.
-A regisztrációs űrlap mezői ingyenes verzióban korlátozottan bővíthetők.
-
-4.
-A Redirect rendszer alkalmas lesz a későbbi Pending Action architektúra kiszolgálására.
-
-5.
-A Login After Registration funkció megfelelően működik.
-Ez kulcsfontosságú.
-
-5.18 A jelenlegi technikai állapot
-A projekt jelenlegi technikai állapota alapján kijelenthető, hogy:
-* stabil WordPress infrastruktúra áll rendelkezésre; 
-* a felhasználói hitelesítés működik; 
-* a PDF-generáló rendszer működik; 
-* a saját plugin architektúrája kialakult; 
-* a következő fejlesztésekhez szükséges technikai alapok rendelkezésre állnak. 
-A további fejlesztések már nem az infrastruktúra kiépítéséről, hanem az üzleti logika bővítéséről szólnak.
-
-Fejezet összefoglalása
-A projekt jelenlegi állapotában kevés közvetlen egyedi kód került dokumentálásra ebben a beszélgetési szakaszban, azonban számos technikai döntés már véglegesnek tekinthető.
-A legfontosabbak:
-* A My Coloring Book plugin marad a teljes alkalmazás üzleti logikájának helye. 
-* A WordPress natív felhasználókezelésére építünk, külön felhasználói rendszer fejlesztése nélkül. 
-* A WP User Manager kizárólag a hitelesítési és profilkezelési felületet biztosítja. 
-* A későbbi Dashboard, Pending Action, Visitor → User Merge és Favorites funkciók mind a saját pluginban valósulnak meg. 
-* A technikai alapok (automatikus bejelentkezés, redirectek, regisztrációs folyamat) már rendelkezésre állnak, így a következő fejlesztési szakasz teljes mértékben az alkalmazás funkcionalitásának bővítésére koncentrálhat.
-
-6. My Account rendszer
-6.1 A fejezet célja
-Ez a fejezet a projekt My Account rendszerének teljes koncepcióját, architektúráját és jövőbeli működését dokumentálja.
-A fejlesztés során fontos döntés született arról, hogy a My Account nem egy hagyományos WordPress profiloldal lesz, hanem egy saját fejlesztésű alkalmazásközpont (Dashboard), amely szorosan kapcsolódik a My Coloring Book rendszerhez.
-A dokumentum külön kitér arra is, hogy milyen kapcsolatban áll ez a rendszer a WP User Manager bővítménnyel.
-
-6.2 A My Account rendszer célja
-A legtöbb WordPress oldalon a "My Account" oldal kizárólag a felhasználói profil kezelésére szolgál.
-A Free Coloring Pages projektben azonban más a cél.
-A felhasználó nem azért tér vissza az oldalra, hogy:
-* módosítsa az e-mail címét; 
-* szerkessze a profilját; 
-* megváltoztassa a jelszavát. 
-A felhasználó elsődleges célja:
-* folytatni a saját kifestőkönyvét; 
-* megnyitni korábbi könyveit; 
-* letölteni elkészült PDF-jeit; 
-* kezelni kedvenceit; 
-* később elérni a prémium funkciókat. 
-Ezért a projektben a My Account valójában egy Dashboard, nem pedig egy klasszikus profiloldal.
-
-6.3 Meghozott architekturális döntés
-A fejlesztés során végleges döntés született arról, hogy:
-A My Account oldal teljesen független lesz a WP User Manager saját Account oldalától.
-Ez az egyik legfontosabb architekturális döntés a projektben.
-
-Miért?
-A WP User Manager feladata kizárólag:
-* regisztráció; 
-* bejelentkezés; 
-* kijelentkezés; 
-* jelszó-visszaállítás; 
-* profil kezelés. 
-Minden egyéb funkció már a projekt üzleti logikájához tartozik.
-Ezért nem célszerű egy külső plugin fizetős funkcióira építeni.
-
-6.4 Miért nem használjuk a WP User Manager Account oldalát?
-A tesztelés során megállapítottuk, hogy az ingyenes verzióban elérhető:
-* Profile 
-* Settings 
-A projekt számára fontos funkciók azonban már fizetős modulok lennének:
-* könyvek; 
-* kedvencek; 
-* egyedi Dashboard elemek; 
-* prémium modulok. 
-Mivel ezek egyébként is a saját fejlesztésű My Coloring Book plugin részét képezik, nem lenne célszerű ezeket egy külső plugin fizetős bővítményeire építeni.
-
-6.5 A végleges felépítés
-A projekt két különálló rendszert használ.
-1. WP User Manager
-Feladata:
-* Register 
-* Login 
-* Logout 
-* Lost Password 
-* Profile 
-* Password Change 
-Ez kizárólag hitelesítési és profilkezelési réteg.
-
-2. Saját Dashboard (My Account)
-Feladata:
-* My Coloring Books 
-* Continue My Coloring Book 
-* Download History 
-* Favorites 
-* Premium 
-* Account Settings 
-Ez már teljes egészében a saját alkalmazás része.
-
-6.6 A Dashboard szerepe
-A Dashboard lesz az a hely, ahová a felhasználó visszatér.
-Nem adminisztrációs oldal.
-Hanem alkalmazás kezdőoldal.
-Ez a különbség alapvetően meghatározza a teljes felhasználói élményt.
-
-6.7 Tervezett Dashboard menüpontok
-A beszélgetések során kialakult végleges struktúra:
-
-My Dashboard
-
-├── Continue My Coloring Book
-├── My Coloring Books
-├── Download History
-├── Favorites
-├── Premium
-└── Account Settings
-
-
-Continue My Coloring Book
-Ez lesz a Dashboard legfontosabb eleme.
-Feladata:
-a felhasználó egy kattintással visszatérhessen az utoljára szerkesztett könyvéhez.
-Ez a legfontosabb CTA (Call To Action).
-
-My Coloring Books
-A későbbi verziókban itt jelennek meg:
-* Animals 
-* Dinosaurs 
-* Christmas 
-* Princess 
-* stb. 
-Minden könyvhöz tartozhat:
-* Open 
-* Rename 
-* Duplicate 
-* Delete 
-Ez még fejlesztés alatt álló funkció.
-
-Download History
-A felhasználó korábban elkészített PDF-jei.
-Például:
-* Animals.pdf 
-* Christmas.pdf 
-* Farm.pdf 
-Ez lehetővé teszi a korábbi letöltések gyors elérését.
-
-Favorites
-A felhasználó kedvenc kifestői.
-Ez külön funkció lesz a könyvektől.
-A kedvencek nem egyenlőek a könyv tartalmával.
-
-Premium
-A jövőbeni prémium szolgáltatások belépési pontja.
-Például:
-* Unlimited Books 
-* AI Cover 
-* Cloud Backup 
-* Commercial License 
-Jelenleg csak helyfenntartó.
-
-Account Settings
-Ez az egyetlen Dashboard menüpont, amely átvezeti a felhasználót a WP User Manager profiloldalára.
-Ott történik:
-* e-mail módosítása; 
-* jelszó módosítása; 
-* profil szerkesztése. 
-
-6.8 Mi működik már?
-Jelenleg működik:
-* Register 
-* Login 
-* Logout 
-* Lost Password 
-* Profile 
-* Auto Login 
-A Dashboard még nem készült el.
-
-6.9 Mi csak terv?
-Még nem készült el:
-* Continue My Coloring Book 
-* My Coloring Books 
-* Download History 
-* Favorites 
-* Premium 
-* Dashboard UI 
-Azonban ezek architektúrája már végleges.
-
-6.10 A kapcsolat a My Coloring Book rendszerrel
-A Dashboard szorosan kapcsolódik a My Coloring Book pluginhoz.
-A Dashboard minden adatát ez a plugin szolgáltatja.
-Például:
-* könyvek; 
-* PDF-ek; 
-* kedvencek; 
-* letöltések; 
-* prémium jogosultságok. 
-A WP User Manager ezekről semmit sem tud.
-
-6.11 A kapcsolat a WP User Managerrel
-A két rendszer között minimális kapcsolat lesz.
-A Dashboard csak azt vizsgálja:
-* be van-e jelentkezve a felhasználó. 
-Ha igen:
-betölti a saját adatokat.
-Ha nem:
-átirányítja a felhasználót a Login oldalra.
-A profil módosítása mindig a WP User Manager feladata marad.
-
-6.12 Hosszú távú előnyök
-Ez a szétválasztás számos előnyt biztosít.
-Függetlenség
-Ha a jövőben más login pluginra váltunk:
-a Dashboard változatlan maradhat.
-
-Egyszerűbb fejlesztés
-A My Coloring Book plugin kizárólag a saját funkcióit fejleszti.
-Nem kell alkalmazkodni egy külső Dashboard struktúrájához.
-
-Könnyebb karbantartás
-A profilkezelés és az alkalmazáslogika külön fejlődhet.
-
-Nagyobb rugalmasság
-Később bármikor:
-* WooCommerce; 
-* Social Login; 
-* Membership; 
-* SaaS funkciók; 
-is hozzáadhatók.
-
-6.13 UX filozófia
-A Dashboard tervezése során több alapelv alakult ki.
-A felhasználó ne adminisztrációt lásson.
-Hanem:
-a saját alkotásait.
-
-A legfontosabb gomb mindig látható legyen.
-Ez:
-Continue My Coloring Book
-
-A profil ne domináljon.
-A felhasználó ritkán módosítja.
-A könyveit viszont gyakran használja.
-
-Egyszerűség
-Nem készül:
-* közösségi profil; 
-* aktivitási lista; 
-* avatar rendszer; 
-* social feed. 
-Minden csak a könyvkészítést szolgálja.
-
-6.14 A My Account rendszer jelenlegi állapota
-Jelenleg elkészült:
-* a teljes architektúra; 
-* a technológiai döntések; 
-* a WP User Manager integráció; 
-* a felhasználói folyamat megtervezése. 
-Még fejlesztés alatt áll:
-* Dashboard UI; 
-* Dashboard komponensek; 
-* Dashboard adatkapcsolatok. 
-
-6.15 Fejlesztési irány
-A következő fejlesztési szakaszban a Dashboard várhatóan:
-* saját WordPress oldalként készül el; 
-* a My Coloring Book plugin biztosítja az adatokat; 
-* Gutenberg + Spectra elemekből épül fel; 
-* később saját shortcode vagy egyedi Gutenberg blokk segítségével jeleníti meg a dinamikus tartalmakat. 
-Ez biztosítja, hogy a felület illeszkedjen a weboldal egységes dizájnjához, miközben a mögöttes üzleti logika továbbra is a saját pluginban marad.
-
-Fejezet összefoglalása
-A projekt egyik legfontosabb döntése volt, hogy a My Account oldal nem a WP User Manager Account oldalára épül, hanem egy teljesen saját fejlesztésű Dashboard lesz.
-A felelősségi körök világosan elkülönülnek:
-* A WP User Manager kizárólag a hitelesítést és a profilkezelést végzi. 
-* A My Coloring Book plugin biztosítja a Dashboard minden üzleti funkcióját és adatát. 
-Ez a megoldás hosszú távon rugalmasabb, könnyebben fejleszthető, és lehetővé teszi, hogy a projekt a saját igényei szerint bővüljön anélkül, hogy egy külső plugin fizetős funkcióitól vagy belső felépítésétől függne.
-
-7. My Coloring Book rendszer
-7.1 A fejezet célja
-Ez a fejezet a projekt legfontosabb komponensét, a My Coloring Book rendszert mutatja be.
-A My Coloring Book nem egy egyszerű WordPress plugin, hanem a Free Coloring Pages projekt saját fejlesztésű alkalmazása, amely a teljes üzleti logikát megvalósítja.
-A fejlesztés során végleges döntés született arról, hogy minden olyan funkció, amely közvetlenül a felhasználó által összeállított könyvekhez kapcsolódik, kizárólag ebben a pluginban kap helyet.
-Ez biztosítja a rendszer modularitását, bővíthetőségét és hosszú távú karbantarthatóságát.
-
-7.2 A My Coloring Book szerepe
-A My Coloring Book a projekt központi szolgáltatása.
-A felhasználó számára ez jelenti az oldal legnagyobb értékét.
-A plugin feladata nem pusztán PDF-ek előállítása, hanem egy teljes könyvépítő élmény biztosítása.
-A rendszer lehetővé teszi, hogy a felhasználó:
-* kiválassza a számára tetsző kifestőket; 
-* saját könyvet állítson össze; 
-* később átrendezze annak oldalait; 
-* egyedi borítót válasszon; 
-* a könyvet elmentse; 
-* különböző PDF-formátumokban letöltse. 
-
-7.3 A rendszer filozófiája
-A fejlesztés során többször is megerősített alapelv volt:
-A felhasználó először alkot, csak utána regisztrál.
-Ez alapvetően eltér a legtöbb weboldal működésétől.
-A rendszer célja nem a gyors regisztráció megszerzése, hanem az, hogy a felhasználó először valódi értéket kapjon.
-Ezért:
-* a böngészés szabad; 
-* a könyv összeállítása szabad; 
-* a könyv szerkesztése szabad; 
-* a regisztráció csak a PDF-generálás vagy a könyv mentése előtt szükséges. 
-
-7.4 Jelenleg működő funkciók
-A plugin jelenlegi verziója már képes:
-Könyv összeállítása
-A felhasználó különböző kifestőoldalakat hozzáadhat saját könyvéhez.
-
-PDF generálás
-Jelenleg elérhető formátumok:
-* A4 PDF 
-* A5 PDF 
-* Full Book PDF 
-* Half Book PDF 
-* Mini Book PDF 
-
-Könyvkezelés
-A plugin nyilvántartja a kiválasztott oldalakat.
-Ez képezi minden későbbi funkció alapját.
-
-7.5 Tervezett funkciók
-A következő fejlesztési szakaszban készülnek el:
-Drag & Drop sorrendezés
-A felhasználó tetszőleges sorrendbe rendezheti a könyv oldalait.
-
-Egyedi Cover
-A könyv első oldala egy külön szerkeszthető borító lesz.
-
-Több könyv kezelése
-Nem csak egyetlen könyv létezhet.
-A felhasználó például létrehozhat:
-* Animals 
-* Dinosaurs 
-* Farm 
-* Christmas 
-külön könyveket.
-
-Könyvek átnevezése
-Minden könyv saját nevet kap.
-
-Könyvek másolása
-Duplicate funkció.
-
-Könyvek törlése
-Delete funkció.
-
-Könyvek mentése
-A könyvek szerveroldali tárolása.
-
-7.6 A felhasználói állapotok
-A rendszer kétféle állapotot kezel.
-Vendég
-A vendég:
-* böngészhet; 
-* könyvet készíthet; 
-* szerkesztheti azt. 
-Regisztráció nélkül.
-
-Regisztrált felhasználó
-A regisztráció után:
-* több könyv; 
-* mentés; 
-* letöltési előzmények; 
-* kedvencek; 
-* prémium funkciók. 
-
-7.7 Adattárolás
-Jelenlegi állapot
-A plugin jelenleg localStorage-t használ.
-Ez csak átmeneti megoldás.
-
-Végleges cél
-A fejlesztés során végleges döntés született:
-localStorage helyett
-↓
-Visitor ID
-↓
-Server Storage
-↓
-User Storage
-Ez biztosítja:
-* több eszköz támogatását; 
-* adatbiztonságot; 
-* könyvek megőrzését. 
-
-7.8 Visitor ID rendszer
-A projekt egyik legfontosabb jövőbeli eleme.
-Minden vendég kap egy:
-Visitor ID
-Ez alapján a rendszer tudja:
-* mely könyvek tartoznak hozzá. 
-Ez akkor is működik, ha még nincs WordPress felhasználója.
-
-7.9 Visitor → User Merge
-Ez a teljes rendszer egyik kulcseleme.
-Működése:
-
-Guest
-
-↓
-
-Visitor ID
-
-↓
-
-Book
-
-↓
-
-Register
-
-↓
-
-WordPress User
-
-↓
-
-Merge
-
-↓
-
-Books átkerülnek User ID alá
-
-A felhasználó semmit sem veszít el.
-
-7.10 Pending Action rendszer
-A fejlesztés során megszületett a döntés, hogy minden megszakított művelet folytatható legyen.
-Példa:
-
-Generate PDF
-
-↓
-
-Nem bejelentkezett
-
-↓
-
-Pending Action mentése
-
-↓
-
-Login/Register
-
-↓
-
-Merge
-
-↓
-
-Generate PDF automatikusan folytatódik
-
-Ez jelentősen javítja a felhasználói élményt.
-
-7.11 PDF folyamat
-A végleges működés:
-
-Book kész
-
-↓
-
-Generate PDF
-
-↓
-
-Login szükséges?
-
-↓
-
-Nem
-
-↓
-
-Pending Action
-
-↓
-
-Login
-
-↓
-
-Auto Login
-
-↓
-
-Merge
-
-↓
-
-Generate PDF
-
-↓
-
-Download
-
-A felhasználó számára ez megszakítás nélküli folyamatként jelenik meg.
-
-7.12 Dashboard kapcsolat
-A My Coloring Book biztosítja a Dashboard minden adatát.
-Például:
-* könyvek; 
-* letöltések; 
-* kedvencek; 
-* prémium jogosultságok. 
-A Dashboard önmagában csak megjeleníti ezeket.
-
-7.13 Favorites
-Tervezett funkció.
-Nem ugyanaz, mint a könyv.
-A kedvencek:
-gyors gyűjtemény.
-Később egy kattintással könyvvé alakíthatók.
-
-7.14 Download History
-Minden elkészült PDF nyilvántartása.
-Lehetővé teszi:
-* újraletöltést; 
-* korábbi könyvek áttekintését. 
-
-7.15 Premium
-A Premium funkciókat szintén a My Coloring Book kezeli.
-Példák:
-* Unlimited Books 
-* AI Cover 
-* Cloud Backup 
-* Commercial License 
-A jogosultságokat nem a Dashboard kezeli.
-
-7.16 Mit NEM kezel a My Coloring Book?
-Tudatos döntés született arról, hogy a plugin nem foglalkozik:
-* login; 
-* logout; 
-* register; 
-* password; 
-* profile. 
-Ezek kizárólag:
-WordPress
-* 
-WP User Manager
-feladatai.
-
-7.17 A plugin szerepe hosszú távon
-A projekt célja, hogy a My Coloring Book önálló alkalmazássá váljon.
-A WordPress csak keretrendszer.
-A plugin tartalmazza:
-* üzleti logikát; 
-* adatkezelést; 
-* Dashboardot; 
-* könyveket; 
-* PDF-et; 
-* prémium rendszert. 
-
-7.18 Jövőbeli bővítések
-A jelenlegi architektúra lehetővé teszi többek között:
-* felhő alapú mentést; 
-* több eszköz közötti szinkronizálást; 
-* AI Cover generálást; 
-* könyv megosztását; 
-* nyomtatási szolgáltatásokat; 
-* WooCommerce integrációt; 
-* előfizetéses rendszert. 
-Ezek jelenleg még nem részei a projektnek, de az architektúra már felkészíti a rendszert ezek befogadására.
-
-7.19 Fejlesztési prioritások
-A jelenlegi tervezés alapján a következő sorrend javasolt:
-1. Drag & Drop. 
-2. Cover rendszer. 
-3. Visitor ID. 
-4. Server Storage. 
-5. Pending Action. 
-6. Visitor → User Merge. 
-7. Dashboard. 
-8. Multiple Books. 
-9. Favorites. 
-10. Download History. 
-11. Premium. 
-Ez a sorrend biztosítja, hogy minden új funkció stabil alapokra épüljön.
-
-Fejezet összefoglalása
-A My Coloring Book plugin a Free Coloring Pages projekt központi alkalmazása. Nem csupán PDF-ek előállítására szolgál, hanem a teljes könyvépítő folyamatot, az adatkezelést és a jövőbeni prémium szolgáltatásokat is ez valósítja meg.
-A fejlesztés során világos felelősségi körök alakultak ki:
-* WordPress biztosítja az infrastruktúrát és a felhasználókezelést. 
-* WP User Manager kezeli a hitelesítést és a profiladatokat. 
-* My Coloring Book tartalmaz minden üzleti logikát: könyvek, PDF-ek, Visitor ID, Pending Action, Dashboard, kedvencek, letöltési előzmények és prémium funkciók. 
-A plugin architektúrája már most úgy lett megtervezve, hogy hosszú távon is skálázható legyen, és lehetővé tegye új funkciók – például felhőalapú mentés, több könyv kezelése vagy WooCommerce-alapú prémium szolgáltatások – egyszerű bevezetését anélkül, hogy az alapvető rendszerstruktúrát át kellene alakítani.
-
-8. Felhasználói folyamatok (User Flow)
-8.1 A fejezet célja
-Ez a fejezet a Free Coloring Pages projekt teljes felhasználói folyamatát (User Flow) írja le.
-Nem csupán az egyes oldalak sorrendjét dokumentálja, hanem azt is, hogy a felhasználó mit él át, milyen döntési pontok vannak, milyen rendszerfolyamatok zajlanak a háttérben, és ezek milyen technikai elemekkel valósulnak meg.
-A projekt egyik legfontosabb célja, hogy a felhasználó számára minden művelet természetesnek, megszakításmentesnek és egyszerűnek tűnjön.
-
-8.2 UX alapelv
-A teljes projekt egyetlen központi UX-elvre épül:
-A felhasználót nem szabad megszakítani addig, amíg valódi értéket nem szeretne kapni.
-Ez azt jelenti, hogy:
-* nem kérünk regisztrációt az első látogatáskor; 
-* nem kérünk regisztrációt böngészés közben; 
-* nem kérünk regisztrációt a könyv összeállításakor. 
-A regisztráció kizárólag akkor jelenik meg, amikor a felhasználó:
-* PDF-et szeretne generálni; 
-* vagy véglegesen szeretné elmenteni a könyvét. 
-
-8.3 Első látogatás (Guest User Flow)
-A látogató első alkalommal teljes értékű élményt kap.
-A folyamat:
-
-Landing Page
-        │
-        ▼
-Böngészés a kategóriák között
-        │
-        ▼
-Kifestők megnyitása
-        │
-        ▼
-Oldalak hozzáadása a My Coloring Bookhoz
-        │
-        ▼
-Könyv összeállítása
-        │
-        ▼
-(később)
-Drag & Drop
-        │
-        ▼
-(később)
-Cover kiválasztása
-
-A rendszer ebben a szakaszban nem kér semmilyen regisztrációt.
-
-8.4 PDF generálás
-A felhasználó elkészítette könyvét.
-Rákattint:
-
-Generate PDF
-
-A rendszer ellenőrzi:
-
-Be van jelentkezve?
-
-
-Ha igen
-
-Generate PDF
-
-↓
-
-PDF elkészül
-
-↓
-
-Letöltés
-
-Ez a legegyszerűbb út.
-
-Ha nem
-A rendszer nem szakítja meg a munkát.
-Hanem:
-
-Generate PDF
-
-↓
-
-Pending Action mentése
-
-↓
-
-Register / Login Modal
-
-↓
-
-Sikeres Login
-
-↓
-
-Visitor → User Merge
-
-↓
-
-Generate PDF automatikusan folytatódik
-
-↓
-
-PDF elkészül
-
-↓
-
-Letöltés
-
-Ez a projekt egyik legfontosabb UX eleme.
-
-8.5 Regisztráció
-A fejlesztés során végleges döntés született arról, hogy a regisztráció önálló oldalakon történik, amelyeket a WP User Manager biztosít.
-A regisztrációs folyamat:
-1. A felhasználó kitölti a regisztrációs űrlapot. 
-2. A WordPress létrehozza a felhasználói fiókot. 
-3. A WP User Manager automatikusan bejelentkezteti a felhasználót. 
-4. A rendszer végrehajtja a szükséges háttérfolyamatokat (Visitor → User Merge, Pending Action kezelése). 
-5. A felhasználó visszatér az eredeti folyamatba. 
-A cél, hogy a regisztráció ne egy különálló feladat legyen, hanem a felhasználói folyamat természetes része.
-
-8.6 Bejelentkezés
-Ha a felhasználó már rendelkezik fiókkal:
-
-Generate PDF
-
-↓
-
-Login
-
-↓
-
-Sikeres Login
-
-↓
-
-Pending Action ellenőrzése
-
-↓
-
-Ha van:
-
-PDF folytatása
-
-↓
-
-Ha nincs:
-
-Dashboard
-
-
-8.7 Kijelentkezés
-A kijelentkezést a WP User Manager végzi.
-A rendszer:
-* kijelentkezteti a WordPress felhasználót; 
-* végrehajtja a beállított redirectet. 
-A My Coloring Book csak azt érzékeli, hogy a felhasználó már vendégként folytatja a böngészést.
-
-8.8 Jelszó-visszaállítás
-A teljes folyamatot a WP User Manager biztosítja.
-A projekt nem készít saját jelszókezelő rendszert.
-
-8.9 Könyv mentése
-A könyv mentése a jövőben ugyanazt az elvet követi, mint a PDF-generálás.
-Ha a felhasználó még nem jelentkezett be:
-
-Save Book
-
-↓
-
-Pending Action
-
-↓
-
-Register/Login
-
-↓
-
-Merge
-
-↓
-
-Book mentése
-
-↓
-
-Dashboard
-
-
-8.10 Dashboard
-Ha a felhasználó bejelentkezett és nincs függőben lévő művelet:
-a Dashboard jelenik meg.
-Itt érheti el:
-* Continue My Coloring Book 
-* My Coloring Books 
-* Download History 
-* Favorites 
-* Premium 
-* Account Settings 
-
-8.11 Continue My Coloring Book
-Ez lesz a Dashboard legfontosabb funkciója.
-Feladata:
-az utoljára szerkesztett könyv egy kattintással történő megnyitása.
-
-8.12 My Coloring Books
-A felhasználó több könyvet is kezelhet.
-Például:
-
-Animals
-
-Christmas
-
-Farm
-
-Dinosaurs
-
-Minden könyvhöz később tartozhat:
-* Open 
-* Rename 
-* Duplicate 
-* Delete 
-
-8.13 Download History
-A felhasználó korábbi PDF-jei.
-Lehetővé teszi:
-* újraletöltést; 
-* korábbi könyvek áttekintését. 
-
-8.14 Favorites
-A Favorites külön funkció.
-Nem egyenlő a könyvekkel.
-A kedvencek gyors gyűjteményként működnek.
-A felhasználó később ezekből is összeállíthat könyvet.
-
-8.15 Premium
-A Premium menüpont a jövőbeni szolgáltatások belépési pontja.
-Például:
-* Unlimited Books 
-* AI Cover 
-* Cloud Backup 
-* Commercial License 
-
-8.16 Profil kezelés
-A profil szerkesztése nem része a Dashboardnak.
-A Dashboard csak egy:
-
-Account Settings
-
-menüpontot tartalmaz.
-Ez átirányít a WP User Manager profiloldalára.
-Ott történik:
-* e-mail módosítása; 
-* jelszó módosítása; 
-* profil szerkesztése. 
-
-8.17 Jogosultságok
-A rendszer két alapvető felhasználói állapotot kezel.
-Vendég
-Használhatja:
-* böngészést; 
-* könyv összeállítását; 
-* Drag & Drop (később); 
-* Cover szerkesztést (később). 
-Nem használhatja:
-* PDF letöltést; 
-* könyv mentését; 
-* Dashboardot. 
-
-Regisztrált felhasználó
-Elérheti:
-* PDF letöltést; 
-* könyv mentését; 
-* Dashboardot; 
-* több könyvet; 
-* kedvenceket; 
-* letöltési előzményeket; 
-* prémium funkciókat (jogosultságtól függően). 
-
-8.18 Pending Action szerepe
-A Pending Action rendszer biztosítja, hogy a felhasználó soha ne veszítse el az eredeti szándékát.
-Példa:
-
-PDF
-
-↓
-
-Login
-
-↓
-
-Merge
-
-↓
-
-PDF
-
-Nem:
-
-PDF
-
-↓
-
-Login
-
-↓
-
-Dashboard
-
-↓
-
-Felhasználó újra megkeresi a könyvét
-
-↓
-
-PDF
-
-Ez tudatos UX döntés.
-
-8.19 Visitor → User Merge
-A háttérben történő folyamat:
-
-Guest
-
-↓
-
-Visitor ID
-
-↓
-
-Book
-
-↓
-
-Register
-
-↓
-
-WordPress User
-
-↓
-
-Merge
-
-↓
-
-Books User ID alá kerülnek
-
-A felhasználó ebből semmit sem érzékel.
-Ez teljesen automatikus.
-
-8.20 A végleges felhasználói élmény
-A projekt célja nem egy hagyományos WordPress oldal létrehozása.
-Hanem egy olyan webalkalmazás kialakítása, ahol:
-* a felhasználó azonnal elkezdhet alkotni; 
-* a rendszer nem akadályozza felesleges regisztrációval; 
-* a háttérfolyamatok láthatatlanul működnek; 
-* minden megszakított művelet automatikusan folytatódik; 
-* a Dashboard az alkotások központi helyévé válik. 
-
-8.21 A User Flow jövőbeni bővítése
-A jelenlegi architektúra lehetővé teszi, hogy a későbbiekben további folyamatok is ugyanebbe a logikába illeszkedjenek, például:
-* könyv megosztása; 
-* online könyvszerkesztés több eszköz között; 
-* felhőalapú mentés; 
-* prémium funkciók feloldása; 
-* WooCommerce-alapú vásárlás; 
-* AI-alapú borítókészítés. 
-Mindezek ugyanazt az alapelvet követik: a felhasználó műveletei soha ne vesszenek el, és minden folyamat zökkenőmentesen folytatható legyen.
-
-Fejezet összefoglalása
-A Free Coloring Pages projekt felhasználói folyamatait egyetlen központi UX-elv határozza meg: a felhasználó először értéket kap, és csak ezután kérjük a regisztrációt.
-Ennek megvalósítását a következő architekturális elemek biztosítják:
-* WP User Manager végzi a hitelesítést és a profilkezelést. 
-* My Coloring Book kezeli a könyveket, a PDF-generálást, a Visitor → User Merge folyamatot és a Pending Action rendszert. 
-* A Dashboard a felhasználó saját könyveinek és tevékenységeinek központi felületévé válik. 
-A teljes User Flow úgy lett megtervezve, hogy a felhasználó egyetlen művelete se vesszen el, a regisztráció ne jelentsen megszakítást, és a rendszer minden esetben automatikusan visszatérjen ahhoz a feladathoz, amelyet a felhasználó eredetileg el szeretett volna végezni.
-
-9. Design és UX döntések
-9.1 A fejezet célja
-Ez a fejezet összefoglalja azokat a design-, UX- és terméktervezési döntéseket, amelyek a Free Coloring Pages projekt során megszülettek.
-A cél nem csupán egy szép weboldal készítése, hanem egy olyan webalkalmazás létrehozása, amely intuitív, gyorsan használható, és a lehető legkevesebb akadályt gördíti a felhasználó elé.
-A projekt során minden felületet és funkciót ennek az alapelvnek rendeltünk alá.
-
-9.2 Alapfilozófia
-A projekt legfontosabb UX alapelve:
-A felhasználó először alkot, csak utána regisztrál.
-Ez a döntés szinte minden későbbi fejlesztést meghatároz.
-A legtöbb hasonló oldal már a belépéskor regisztrációt kér.
-A Free Coloring Pages ezzel szemben azt szeretné, hogy a látogató először megtapasztalja a szolgáltatás értékét.
-Ezért a felhasználó:
-* szabadon böngészhet; 
-* könyvet építhet; 
-* szerkesztheti azt; 
-* csak a mentés vagy a PDF letöltése előtt kell bejelentkeznie. 
-
-9.3 Az oldal célja nem a regisztráció
-Sok weboldal elsődleges célja:
-Regisztrálj!
-A projekt célja viszont:
-Készíts saját kifestőkönyvet!
-Ez nagyon fontos különbség.
-A regisztráció csak eszköz.
-Nem cél.
-
-9.4 A felhasználói élmény legyen folyamatos
-A fejlesztések során többször is megerősített döntés volt:
-A felhasználó munkája soha ne vesszen el.
-Ezért készül:
-* Pending Action rendszer; 
-* Visitor → User Merge; 
-* automatikus folytatás. 
-A felhasználó számára minden egyetlen folyamatnak tűnik.
-
-9.5 A rendszer legyen alkalmazás jellegű
-A projekt célja nem egy hagyományos WordPress oldal létrehozása.
-Hanem egy webalkalmazás.
-Ez több területen is megjelenik.
-Például:
-* saját Dashboard; 
-* saját könyvkezelő; 
-* saját PDF rendszer; 
-* saját adatkezelés. 
-A WordPress csak a keretrendszer.
-
-9.6 Minimalista felület
-A projekt során többször is előkerült, hogy:
-nem szeretnénk túlzsúfolt felületet.
-Az alapelvek:
-* kevés menüpont; 
-* kevés zavaró elem; 
-* nagy gombok; 
-* jól elkülönülő funkciók; 
-* egyértelmű navigáció. 
-
-9.7 Egy fő cél minden oldalon
-Minden oldalnak legyen egy elsődleges célja.
-Példák:
-Kategória oldal
-Cél:
-kifestők böngészése.
-
-Coloring Page oldal
-Cél:
-oldal hozzáadása a könyvhöz.
-
-Dashboard
-Cél:
-könyvek kezelése.
-
-Register
-Cél:
-gyors regisztráció.
-
-Login
-Cél:
-gyors visszatérés a munkához.
-
-9.8 Ne tereljük el a figyelmet
-A felületeken kerülni kell:
-* felesleges widgeteket; 
-* hosszú oldalsávokat; 
-* bonyolult menüket; 
-* túl sok CTA gombot; 
-* marketing elemeket a könyvszerkesztés közben. 
-A felhasználó mindig tudja, mi a következő lépés.
-
-9.9 Dashboard filozófia
-A Dashboard nem admin felület.
-Nem profil oldal.
-Nem vezérlőpult.
-Hanem:
-a felhasználó saját alkotásainak kezdőoldala.
-Ez alapvető UX döntés.
-
-9.10 A legfontosabb gomb
-A Dashboard legfontosabb eleme:
-Continue My Coloring Book
-Nem:
-Settings
-Nem:
-Profile
-Hanem:
-az alkotás folytatása.
-
-9.11 A profil másodlagos
-A projekt során tudatos döntés született arról, hogy:
-a profil kezelés nem kerül előtérbe.
-A legtöbb felhasználó évente néhány alkalommal módosítja:
-* e-mail címét; 
-* jelszavát. 
-A könyveit viszont rendszeresen használja.
-Ezért a profil a Dashboard egyik kisebb menüpontja marad.
-
-9.12 Egyszerű regisztráció
-A regisztráció során csak a legszükségesebb adatokat kérjük be.
-Nem cél:
-* hosszú adatlap; 
-* részletes profil; 
-* közösségi funkciók. 
-Minél gyorsabban jusson vissza a felhasználó a könyvéhez.
-
-9.13 Egységes vizuális megjelenés
-A projekt a WordPress ökoszisztémáján belül is egységes arculatra törekszik.
-Ennek eszközei:
-* Astra téma; 
-* Gutenberg; 
-* Spectra blokkok; 
-* egyedi CSS. 
-Kerülendő:
-* egymástól eltérő stílusú plugin-oldalak; 
-* idegen megjelenésű admin jellegű felületek. 
-
-9.14 Saját Dashboard
-Az egyik legfontosabb design döntés:
-nem a WP User Manager Dashboardját használjuk.
-Mert:
-* nem illeszkedik a projekthez; 
-* túl általános; 
-* fizetős modulokra épülne. 
-Helyette:
-saját Dashboard készül.
-
-9.15 WP User Manager szerepe
-A felhasználó lehetőleg minél kevesebbet találkozzon vele.
-Feladata:
-* Login; 
-* Register; 
-* Lost Password; 
-* Profile. 
-Minden más:
-My Coloring Book.
-
-9.16 Modal alapú jövőbeli működés
-A fejlesztés során megszületett egy jövőbeli UX elképzelés.
-A PDF generáláskor:
-
-Generate PDF
-
-↓
-
-Modal
-
-↓
-
-Register
-
-Login
-
-↓
-
-Auto Continue
-
-↓
-
-PDF
-
-Ez természetesebb élményt ad, mint külön oldalak között navigálni.
-A megvalósítás későbbi fejlesztési feladat.
-
-9.17 Ne legyen elveszett állapot
-A felhasználó soha ne kerüljön olyan helyzetbe, hogy:
-"Most akkor hol tartottam?"
-Ezért készül:
-* Pending Action; 
-* automatikus redirect; 
-* automatikus folytatás. 
-
-9.18 A rendszer legyen bővíthető
-A design során fontos szempont volt:
-a későbbi funkciók egyszerűen beépíthetők legyenek.
-Például:
-* Premium; 
-* AI Cover; 
-* Cloud Backup; 
-* WooCommerce; 
-* Social Login. 
-Anélkül, hogy a felületet újra kellene tervezni.
-
-9.19 Amit tudatosan elkerülünk
-A projekt során több olyan megoldást is elvetettünk, amely ugyan gyakori más rendszerekben, de nem illeszkedik a projekt céljaihoz.
-Kerüljük:
-* kötelező regisztrációt a böngészés előtt; 
-* bonyolult tagsági rendszereket; 
-* túlzsúfolt Dashboardokat; 
-* pluginok által meghatározott felhasználói élményt; 
-* a WordPress admin felületének kiterjesztését a látogatók számára; 
-* több különböző helyen tárolt üzleti logikát. 
-Minden üzleti funkció a My Coloring Book pluginban összpontosul.
-
-9.20 A fejlesztési filozófia
-A projekt során kialakult egy általános fejlesztési szemlélet is.
-Minden új funkciónál fel kell tenni a kérdést:
-1. Egyszerűbbé teszi a felhasználó életét? 
-2. Illeszkedik a meglévő User Flow-ba? 
-3. Nem szakítja meg az alkotási folyamatot? 
-4. Beilleszthető a meglévő architektúrába? 
-5. Hosszú távon is fenntartható? 
-Ha bármelyik kérdésre nem a válasz, akkor a megoldást újra kell tervezni.
-
-9.21 A végső cél
-A Free Coloring Pages nem egy hagyományos WordPress oldal kíván lenni.
-A cél egy olyan online alkalmazás létrehozása, amely:
-* gyors; 
-* intuitív; 
-* gyermekbarát és szülőbarát; 
-* mobilon és asztali gépen is könnyen használható; 
-* minimális tanulást igényel; 
-* a felhasználót végigvezeti a teljes könyvkészítési folyamaton. 
-A technológia a háttérben marad, a felhasználó pedig kizárólag az alkotásra koncentrálhat.
-
-Fejezet összefoglalása
-A Free Coloring Pages projekt design- és UX-döntéseit egyetlen központi cél vezérli: a könyvkészítés élménye legyen egyszerű, megszakításmentes és örömteli.
-Ennek érdekében:
-* a regisztráció csak akkor jelenik meg, amikor valóban szükséges; 
-* a felhasználó munkája soha nem veszhet el; 
-* a Dashboard nem adminisztrációs felület, hanem az alkotások központja; 
-* a WordPress és a külső bővítmények háttérbe húzódnak, míg a saját fejlesztésű My Coloring Book rendszer kerül a középpontba. 
-Minden jövőbeni fejlesztésnek ezt a filozófiát kell követnie, hogy a rendszer hosszú távon is egységes, könnyen használható és bővíthető maradjon.
-
-10. Fontos technikai döntések
-10.1 A fejezet célja
-Ez a fejezet összefoglalja azokat a technikai és architekturális döntéseket, amelyek a projekt során véglegesítésre kerültek, és amelyek meghatározzák a Free Coloring Pages rendszer teljes jövőbeli fejlesztési irányát.
-Ezek nem egyszerű implementációs részletek, hanem olyan alapelvek, amelyeket a későbbi fejlesztések során is követni kell. Amennyiben ezektől eltérünk, az a rendszer architektúrájának újragondolását igényelheti.
-
-10.2 A WordPress csak keretrendszer
-A projekt egyik legfontosabb döntése, hogy a WordPress kizárólag infrastruktúraként szolgál.
-Feladatai:
-* oldalkezelés; 
-* bejegyzések; 
-* kategóriák; 
-* médiafájlok; 
-* felhasználók; 
-* adminisztráció; 
-* plugin infrastruktúra. 
-A projekt üzleti logikája nem a WordPressben, hanem a saját fejlesztésű pluginban található.
-
-10.3 A My Coloring Book az alkalmazás
-A projekt során végleges döntés született arról, hogy a My Coloring Book plugin lesz az alkalmazás központja.
-Ez tartalmazza:
-* könyvkezelést; 
-* PDF-generálást; 
-* Visitor ID kezelést; 
-* Pending Action rendszert; 
-* Dashboard logikát; 
-* Favorites kezelést; 
-* Premium funkciókat. 
-A plugin nem csak egy WordPress kiegészítő, hanem a teljes üzleti logika hordozója.
-
-10.4 A felhasználókezelés WordPress alapú
-Nem készül saját felhasználói rendszer.
-A projekt minden esetben a WordPress natív felhasználókezelésére épít.
-Ennek előnyei:
-* stabilitás; 
-* biztonság; 
-* kompatibilitás; 
-* egyszerű WooCommerce integráció; 
-* egyszerű social login integráció. 
-
-10.5 WP User Manager kizárólag hitelesítésre
-A WP User Manager szerepe tudatosan korlátozott.
-Feladata:
-* Register 
-* Login 
-* Logout 
-* Lost Password 
-* Profile 
-Nem használjuk:
-* Dashboardként; 
-* tagsági rendszerként; 
-* könyvkezelésre; 
-* prémium rendszerként. 
-Ez csökkenti a külső függőségeket.
-
-10.6 A Dashboard saját fejlesztés
-A projekt egyik legfontosabb döntése:
-A Dashboard nem pluginfüggő.
-A saját Dashboard:
-* külön WordPress oldal; 
-* saját komponensek; 
-* saját adatlekérdezések; 
-* saját dizájn. 
-A Dashboard teljes egészében a My Coloring Book pluginra épül.
-
-10.7 A könyvek nem a WordPress részei
-A könyvek nem:
-* Custom Post Type-ok; 
-* WordPress oldalak; 
-* WooCommerce termékek. 
-A könyvek saját adatszerkezetként léteznek a My Coloring Book rendszerben.
-Ez biztosítja a rugalmasságot és a későbbi bővíthetőséget.
-
-10.8 Visitor ID architektúra
-A jelenlegi localStorage alapú működés átmeneti.
-A végleges rendszer:
-
-Guest
-
-↓
-
-Visitor ID
-
-↓
-
-Server Storage
-
-↓
-
-Register
-
-↓
-
-WordPress User
-
-Ez lehetővé teszi:
-* könyvek megőrzését; 
-* több eszköz támogatását; 
-* felhőalapú működést; 
-* automatikus szinkronizálást. 
-
-10.9 Visitor → User Merge
-Ez a projekt egyik legfontosabb architekturális eleme.
-Feladata:
-a vendégként létrehozott adatok automatikus átvitele a felhasználói fiókba.
-A felhasználó ebből semmit sem érzékel.
-Ez a folyamat automatikusan lefut sikeres regisztráció vagy bejelentkezés után.
-
-10.10 Pending Action rendszer
-Minden olyan műveletet, amely bejelentkezést igényel, a rendszer megszakítás nélkül tud folytatni.
-Példák:
-* PDF-generálás; 
-* könyv mentése; 
-* prémium funkció használata. 
-A folyamat:
-1. az eredeti művelet mentése; 
-2. hitelesítés; 
-3. Visitor → User Merge (ha szükséges); 
-4. az eredeti művelet automatikus folytatása. 
-Ez alapvető UX- és technikai döntés.
-
-10.11 Regisztráció csak szükség esetén
-A rendszer nem alkalmaz előzetes regisztrációt.
-A hitelesítés kizárólag akkor történik, amikor a felhasználó:
-* PDF-et szeretne letölteni; 
-* könyvet szeretne menteni; 
-* olyan funkciót használ, amelyhez felhasználói fiók szükséges. 
-Ez jelentősen csökkenti a belépési küszöböt.
-
-10.12 Az üzleti logika egy helyen marad
-A projekt során többször megerősített döntés:
-Az üzleti logika nem oszlik meg több plugin között.
-A felelősségi körök:
-* WordPress → infrastruktúra; 
-* WP User Manager → hitelesítés; 
-* My Coloring Book → minden üzleti folyamat. 
-Ez egyszerűsíti a karbantartást és a hibakeresést.
-
-10.13 A Premium rendszer saját fejlesztés
-A prémium funkciók nem a WP User Managerhez vagy WooCommerce-hez kötődnek közvetlenül.
-A jogosultságokat a My Coloring Book kezeli.
-Később a WooCommerce kizárólag:
-* vásárlást; 
-* előfizetést; 
-* fizetést; 
-biztosítja.
-A prémium funkciók aktiválása továbbra is a saját plugin feladata marad.
-
-10.14 WooCommerce integráció
-A WooCommerce jelenleg még nincs telepítve.
-A jövőbeni szerepe:
-* fizetés; 
-* előfizetések; 
-* prémium csomagok. 
-A könyvkezelést és a Dashboardot nem veszi át.
-
-10.15 Social Login
-A projekt hosszú távon támogatni szeretné:
-* Google; 
-* Facebook; 
-* esetleg Apple. 
-A fejlesztés során azonban úgy döntöttünk, hogy ez nem része az első verziónak.
-Az architektúra viszont már úgy készül, hogy később egyszerűen hozzáadható legyen.
-
-10.16 Modal alapú hitelesítés
-A jövőbeni fejlesztési irány:
-A PDF-generálás során ne külön oldalra navigáljon a felhasználó, hanem egy modal ablak jelenjen meg.
-A modal tartalmazhatja:
-* Bejelentkezés; 
-* Regisztráció; 
-* (később) Social Login. 
-Ez javítja a felhasználói élményt, és csökkenti a folyamat megszakítását.
-
-10.17 Adatvesztés kizárása
-A projekt egyik legfontosabb technikai követelménye:
-A felhasználó munkája nem veszhet el.
-Ez minden fejlesztés során elsődleges szempont.
-Ennek technikai eszközei:
-* Visitor ID; 
-* szerveroldali tárolás; 
-* Pending Action; 
-* Visitor → User Merge. 
-
-10.18 Pluginfüggetlenség
-A projekt tudatosan kerüli a túlzott függőséget külső bővítményektől.
-Ha egy plugin lecserélhető úgy, hogy az üzleti logika változatlan maradjon, akkor jó döntést hoztunk.
-Ez különösen igaz a:
-* WP User Managerre; 
-* WooCommerce-re; 
-* jövőbeli Social Login pluginokra. 
-
-10.19 Skálázhatóság
-Az architektúrát úgy terveztük meg, hogy később könnyen bővíthető legyen.
-Lehetséges jövőbeni funkciók:
-* több eszköz közötti szinkronizáció; 
-* felhőalapú mentés; 
-* AI Cover; 
-* online könyvszerkesztés; 
-* könyvmegosztás; 
-* nyomtatási szolgáltatások; 
-* mobilalkalmazás. 
-Ezek bevezetéséhez az alaparchitektúrát nem kell újratervezni.
-
-10.20 Fejlesztési irányelvek
-Minden új fejlesztésnél vizsgálni kell:
-1. A funkció a megfelelő rétegbe kerül-e? 
-2. Nem sérti-e a felelősségi körök szétválasztását? 
-3. Nem növeli-e indokolatlanul a külső pluginfüggőséget? 
-4. Összhangban van-e a User Flow-val? 
-5. Támogatja-e a hosszú távú bővíthetőséget? 
-Csak azok a megoldások fogadhatók el, amelyek ezeknek a feltételeknek megfelelnek.
-
-10.21 Végleges architekturális modell
-A projekt jelenlegi végleges rétegmodellje:
-
-WordPress
-│
-├── Infrastruktúra
-├── Felhasználók
-├── Oldalak
-├── Média
-└── Admin
-
-        │
-
-WP User Manager
-│
-├── Register
-├── Login
-├── Logout
-├── Profile
-└── Lost Password
-
-        │
-
-My Coloring Book
-│
-├── Books
-├── Dashboard
-├── Visitor ID
-├── Pending Action
-├── Merge
-├── PDF
-├── Favorites
-├── Premium
-└── Download History
-
-Ez a modell szolgál a projekt minden további fejlesztésének alapjául.
-
-Fejezet összefoglalása
-A projekt során számos technikai döntés született, de a legfontosabb alapelv végig változatlan maradt: a felelősségi körök világos szétválasztása.
-A végleges architektúra három jól elkülönülő rétegre épül:
-* WordPress biztosítja az infrastruktúrát. 
-* WP User Manager felel a hitelesítésért és a profilkezelésért. 
-* My Coloring Book valósítja meg az összes üzleti logikát. 
-Erre az alapra épülnek a projekt legfontosabb technikai megoldásai: a Visitor ID, a Visitor → User Merge, a Pending Action rendszer, a saját Dashboard, valamint a későbbi Premium és WooCommerce integráció.
-Ez az architektúra hosszú távon is stabil, jól karbantartható, és biztosítja, hogy a projekt új funkciókkal bővíthető legyen anélkül, hogy az alapvető rendszerstruktúrát újra kellene tervezni.
-
-11. Nyitott feladatok és fejlesztési roadmap
-11.1 A fejezet célja
-Ez a fejezet összefoglalja a projekt jelenlegi állapotában még hátralévő feladatokat, valamint meghatározza azt a fejlesztési sorrendet, amely biztosítja a rendszer stabil, fokozatos és jól karbantartható bővítését.
-A roadmap nem csupán feladatlista, hanem egy tudatosan felépített fejlesztési stratégia. Az egyes mérföldkövek egymásra épülnek, ezért a sorrendjük megváltoztatása csak külön indoklással javasolt.
-
-11.2 Jelenlegi projektállapot
-A projekt jelenleg túl van az első nagy fejlesztési szakaszon.
-Már rendelkezésre áll:
-* stabil WordPress környezet; 
-* saját My Coloring Book plugin; 
-* működő PDF-generálás; 
-* működő felhasználókezelés (WP User Manager); 
-* kialakított architektúra; 
-* végleges UX koncepció. 
-A további fejlesztések már elsősorban az alkalmazás funkcionalitásának bővítésére irányulnak.
-
-11.3 Következő fejlesztési prioritások
-A jelenlegi tervek alapján a következő sorrend javasolt.
-1. Drag & Drop sorrendezés
-Cél
-A felhasználó szabadon átrendezhesse a könyv oldalait.
-Miért ez az első?
-A könyvszerkesztés egyik legalapvetőbb funkciója.
-Szinte minden további fejlesztés erre épül.
-
-2. Cover rendszer
-Cél
-Lehetővé tenni egy egyedi borító használatát.
-Funkciók
-* Cover oldal; 
-* cím; 
-* esetleges szerző neve; 
-* később AI Cover támogatás. 
-
-3. Multiple Books
-Cél
-Ne csak egyetlen könyv létezhessen.
-A felhasználó több könyvet is kezelhessen.
-Például:
-* Animals 
-* Dinosaurs 
-* Christmas 
-* Farm 
-
-4. Könyvkezelés
-A Multiple Books funkció kiegészítéseként.
-Szükséges műveletek:
-* Rename; 
-* Duplicate; 
-* Delete; 
-* Open. 
-
-5. Visitor ID rendszer
-Cél
-Megszüntetni a kizárólag localStorage alapú működést.
-Bevezetni:
-* Visitor ID; 
-* szerveroldali tárolás. 
-Ez lesz az egyik legfontosabb technikai mérföldkő.
-
-6. Server Storage
-A könyvek már szerveren tárolódnak.
-Előnyök:
-* nagyobb biztonság; 
-* több eszköz támogatása; 
-* felhőalapú működés. 
-
-7. Pending Action rendszer
-Cél
-A megszakított folyamatok automatikus folytatása.
-Példák:
-* PDF; 
-* Save Book; 
-* Premium. 
-
-8. Visitor → User Merge
-Cél
-Vendégként létrehozott könyvek automatikus átvitele a felhasználói fiókba.
-Ez a rendszer egyik legfontosabb UX eleme.
-
-9. Saját Dashboard
-Elkészül:
-My Account.
-A Dashboard lesz a rendszer központi felülete.
-
-10. Favorites
-A felhasználó kedvenc kifestői.
-Külön funkció.
-Nem azonos a könyvekkel.
-
-11. Download History
-Korábbi PDF-ek kezelése.
-Újraletöltési lehetőség.
-
-12. Premium rendszer
-A prémium funkciók kezelése.
-Jelenleg csak architekturális terv.
-
-11.4 Későbbi fejlesztések
-A projekt jelenlegi architektúrája lehetővé teszi számos további funkció bevezetését.
-Például:
-* AI Cover; 
-* Cloud Backup; 
-* Social Login; 
-* WooCommerce fizetések; 
-* előfizetések; 
-* könyvmegosztás; 
-* online könyvszerkesztés; 
-* mobilalkalmazás. 
-Ezek jelenleg nem részei az aktív fejlesztési ütemtervnek.
-
-11.5 Dashboard fejlesztése
-A Dashboard külön projektként kezelendő.
-Feladatai:
-* Continue My Coloring Book; 
-* My Coloring Books; 
-* Download History; 
-* Favorites; 
-* Premium; 
-* Account Settings. 
-A Dashboard minden adatát a My Coloring Book plugin biztosítja.
-
-11.6 WP User Manager finomhangolása
-A plugin működőképes, de a végleges felhasználói élményhez még szükség lehet:
-* egyedi megjelenésre; 
-* egyedi CSS-re; 
-* redirectek finomhangolására; 
-* modal alapú hitelesítés előkészítésére. 
-A plugin üzleti logikáját nem tervezzük módosítani.
-
-11.7 Social Login
-Korábban felmerült igényként:
-* Google; 
-* Facebook. 
-Végleges döntés:
-Nem része az első verziónak.
-A rendszer azonban úgy készül, hogy később egyszerűen hozzáadható legyen.
-
-11.8 WooCommerce integráció
-A WooCommerce jelenleg nem része a projektnek.
-Később várható feladatai:
-* fizetés; 
-* előfizetések; 
-* prémium csomagok. 
-A könyvkezelés továbbra is a My Coloring Book plugin feladata marad.
-
-11.9 Regisztrációs folyamat fejlesztése
-Hosszú távú cél:
-A külön Register oldal helyett:
-modal alapú regisztráció.
-A folyamat:
-
-Generate PDF
-
-↓
-
-Modal
-
-↓
-
-Register/Login
-
-↓
-
-Auto Continue
-
-↓
-
-PDF
-
-Ez jelenleg még nem készül el.
-
-11.10 Technikai adósság
-Jelenleg ismert technikai feladatok:
-* localStorage kiváltása; 
-* szerveroldali adattárolás; 
-* Visitor ID bevezetése; 
-* Merge implementálása; 
-* Pending Action implementálása. 
-Ezek nem hibák, hanem tudatosan későbbre ütemezett fejlesztések.
-
-11.11 Ajánlott fejlesztési sorrend
-A projekt során kialakult végleges sorrend:
-Prioritás	Feladat	Állapot
-1	Drag & Drop	Tervezett
-2	Cover rendszer	Tervezett
-3	Multiple Books	Tervezett
-4	Könyvkezelés (Rename, Duplicate, Delete)	Tervezett
-5	Visitor ID	Tervezett
-6	Server Storage	Tervezett
-7	Pending Action	Tervezett
-8	Visitor → User Merge	Tervezett
-9	Saját Dashboard	Tervezett
-10	Favorites	Tervezett
-11	Download History	Tervezett
-12	Premium rendszer	Tervezett
-13	Social Login	Későbbi verzió
-14	WooCommerce integráció	Későbbi verzió
-15	AI Cover	Jövőbeli fejlesztés
-16	Cloud Backup	Jövőbeli fejlesztés
-11.12 Fejlesztési stratégia
-A projekt során kialakult munkamódszer szerint minden új funkciót három lépésben célszerű megvalósítani:
-1. Architektúra
-Először meg kell tervezni:
-* adatmodellt; 
-* User Flow-t; 
-* UX-et; 
-* technikai kapcsolatokat. 
-
-2. Dokumentáció
-Ezután részletes fejlesztői dokumentáció készül.
-Csak ezután kezdődik a programozás.
-
-3. Implementáció
-A tényleges fejlesztés csak akkor indul, amikor:
-* az architektúra végleges; 
-* nincs nyitott tervezési kérdés; 
-* minden érintett komponens ismert. 
-Ez a módszer jelentősen csökkenti a későbbi újratervezések számát.
-
-11.13 A projekt következő mérföldköve
-A jelenlegi állapot alapján a következő nagy mérföldkő:
-A My Coloring Book szerkesztő teljes funkcionalitásának elkészítése.
-Ennek részei:
-* Drag & Drop; 
-* Cover; 
-* Multiple Books; 
-* könyvkezelési műveletek. 
-Csak ezt követően érdemes áttérni a szerveroldali adattárolás és a Dashboard fejlesztésére, mert ezek már egy kiforrott könyvkezelő rendszerre fognak épülni.
-
-Fejezet összefoglalása
-A projekt jelenlegi állapotában az infrastruktúra, az architektúra és a felhasználói koncepció már stabilnak tekinthető. A további fejlesztések elsődleges célja a My Coloring Book rendszer funkcionalitásának bővítése.
-A fejlesztési roadmap tudatosan három szakaszra bontható:
-1. A könyvszerkesztő továbbfejlesztése (Drag & Drop, Cover, Multiple Books). 
-2. A háttérrendszer kiépítése (Visitor ID, Server Storage, Pending Action, Visitor → User Merge). 
-3. A felhasználói ökoszisztéma bővítése (Dashboard, Favorites, Download History, Premium, WooCommerce és Social Login). 
-Ez a sorrend biztosítja, hogy minden új funkció egy stabil, már kipróbált alapra épüljön, és hosszú távon is fenntartható maradjon a projekt architektúrája.
-
-12. Fontos megjegyzések
-12.1 A fejezet célja
-Ez a fejezet olyan fontos információkat, tapasztalatokat és fejlesztési megjegyzéseket tartalmaz, amelyek nem illeszkednek szorosan egyetlen másik fejezethez sem, ugyanakkor hosszú távon jelentős hatással lehetnek a projekt fejlesztésére.
-A cél, hogy ezek az információk ne vesszenek el, és egy új fejlesztő vagy egy új ChatGPT beszélgetés során is azonnal rendelkezésre álljanak.
-
-12.2 A projekt nem hagyományos WordPress weboldal
-A fejlesztés során többször is megerősítettük, hogy a Free Coloring Pages projektet nem szabad klasszikus WordPress weboldalként kezelni.
-Valójában egy webalkalmazás épül, amelynek a WordPress csupán az alapinfrastruktúrája.
-Ez a szemlélet minden jövőbeli fejlesztésnél irányadó.
-
-12.3 Az architektúra fontosabb, mint a gyors fejlesztés
-A projekt során tudatos döntés volt, hogy minden nagyobb funkció előtt részletes architekturális tervezés készül.
-Nem cél a gyors implementáció, ha az később jelentős újratervezést eredményezne.
-Ez a megközelítés ugyan lassabb kezdeti fejlesztést jelent, de hosszú távon jelentősen csökkenti a technikai adósságot.
-
-12.4 Először tervezünk, utána programozunk
-A közös munkamódszer egyik alapelve:
-1. Igény meghatározása. 
-2. Architektúra megtervezése. 
-3. User Flow kidolgozása. 
-4. Dokumentáció elkészítése. 
-5. Csak ezután kezdődik a fejlesztés. 
-Ez a sorrend több alkalommal is bevált, ezért a projekt további részében is ezt kell követni.
-
-12.5 A pluginok eszközök, nem a rendszer részei
-A projekt során több plugin is felmerült (regisztráció, social login, membership stb.), de végül tudatos döntés született:
-A külső pluginok kizárólag eszközök.
-Nem határozhatják meg a projekt működését.
-Ha egy plugin nem illeszkedik az architektúrához, akkor:
-* lecseréljük; 
-* vagy csak részben használjuk. 
-Az üzleti logika mindig a saját fejlesztésű pluginban marad.
-
-12.6 A WP User Manager kiválasztásának tanulságai
-A WP User Manager kiválasztása hosszabb összehasonlítás eredménye volt.
-A legfontosabb tapasztalatok:
-* stabil frontend regisztrációt biztosít; 
-* a WordPress natív felhasználókezelésére épül; 
-* automatikus bejelentkezést támogat; 
-* rendelkezik redirect lehetőségekkel; 
-* jól illeszkedik a későbbi WooCommerce integrációhoz. 
-Ugyanakkor fontos korlátozások is kiderültek:
-* a mezők bővítése fizetős; 
-* a Dashboard funkciók többsége fizetős; 
-* ezért saját Dashboard készül. 
-
-12.7 A saját Dashboard stratégiai jelentőségű
-A Dashboard nem egyszerű kényelmi funkció.
-Ez lesz a felhasználó elsődleges munkafelülete.
-Ezért:
-* nem épül plugin Dashboardra; 
-* nem használ fizetős Dashboard modult; 
-* teljes egészében a My Coloring Book plugin része lesz. 
-Ez a projekt egyik legfontosabb stratégiai döntése.
-
-12.8 A felhasználó munkája nem veszhet el
-A fejlesztések során ez az egyik legerősebben képviselt alapelv volt.
-A rendszernek minden helyzetben biztosítania kell, hogy:
-* a könyvek megmaradjanak; 
-* a PDF folyamat folytatható legyen; 
-* a regisztráció ne okozzon adatvesztést; 
-* a felhasználónak ne kelljen újrakezdenie a munkát. 
-Ez az alapelv elsőbbséget élvez a legtöbb technikai döntéssel szemben.
-
-12.9 A My Coloring Book nem PDF-generáló plugin
-A fejlesztés elején könnyű lenne úgy tekinteni rá, mint egy PDF-generátorra.
-Ez azonban félrevezető.
-A plugin valójában:
-* könyvszerkesztő; 
-* adatkezelő rendszer; 
-* Dashboard háttérrendszer; 
-* prémium szolgáltatások alapja; 
-* teljes alkalmazás. 
-A PDF csak egy funkció a sok közül.
-
-12.10 A regisztráció csak egy eszköz
-A projekt egyik fontos szemléletváltása volt, hogy a regisztrációt nem tekintjük célnak.
-A cél:
-* könyv készítése; 
-* PDF letöltése; 
-* alkotás. 
-A regisztráció csupán lehetővé teszi:
-* a könyvek mentését; 
-* a letöltéseket; 
-* a több eszköz közötti használatot. 
-
-12.11 A Premium rendszer külön projekt
-A prémium funkciókról többször is szó esett, de fontos rögzíteni:
-A Premium jelenleg nem része az aktív fejlesztésnek.
-Előbb elkészül:
-* stabil könyvkezelés; 
-* stabil Dashboard; 
-* stabil adattárolás. 
-Csak ezután érdemes prémium szolgáltatásokat építeni.
-
-12.12 A WooCommerce nem az alkalmazás része
-A WooCommerce szerepe kizárólag:
-* fizetés; 
-* előfizetés; 
-* számlázás (ha később szükséges). 
-A könyvek, a Dashboard és az üzleti logika továbbra is a saját pluginban maradnak.
-Ez fontos architekturális döntés.
-
-12.13 Social Login
-A projekt támogatni szeretné a közösségi bejelentkezést, de ezt tudatosan elhalasztottuk.
-Indokok:
-* előbb stabil alapok szükségesek; 
-* egyszerűbb hibakeresés; 
-* kevesebb külső függőség. 
-A rendszer már most úgy épül, hogy később egyszerűen bővíthető legyen Google, Facebook vagy más szolgáltatók támogatásával.
-
-12.14 A jelenlegi localStorage csak átmeneti
-A localStorage használata kizárólag ideiglenes megoldás.
-Már most ismert a végleges irány:
-Visitor ID
-↓
-Server Storage
-↓
-User Storage
-A további fejlesztéseket ennek figyelembevételével kell tervezni.
-
-12.15 Minden új funkciónál ugyanazokat a kérdéseket kell feltenni
-A projekt során kialakult egy ellenőrzési szempontrendszer.
-Minden új funkciónál meg kell vizsgálni:
-* Illeszkedik a meglévő architektúrába? 
-* Támogatja a User Flow-t? 
-* Nem növeli feleslegesen a pluginfüggőséget? 
-* A megfelelő rétegbe kerül? 
-* Egyszerű marad a felhasználó számára? 
-Ha bármelyik kérdésre nem a válasz, akkor a megoldást újra kell gondolni.
-
-12.16 Dokumentáció elsődlegessége
-A projekt során kialakult munkamódszer szerint:
-A dokumentáció nem utólag készül.
-Hanem:
-a fejlesztés része.
-Minden jelentős döntést dokumentálni kell még az implementáció előtt.
-Ez biztosítja a projekt hosszú távú fenntarthatóságát.
-
-12.17 A projekt hosszú távú célja
-A Free Coloring Pages nem csupán egy weboldal.
-A hosszú távú cél egy olyan online platform létrehozása, amely:
-* lehetővé teszi saját kifestőkönyvek készítését; 
-* több eszköz között szinkronizál; 
-* felhőalapú mentést biztosít; 
-* prémium szolgáltatásokat kínál; 
-* WooCommerce-alapú fizetést támogat; 
-* később akár önálló SaaS irányba is továbbfejleszthető. 
-A jelenlegi architektúra ezt a jövőképet szolgálja.
-
-Fejezet összefoglalása
-A projekt során nemcsak technikai döntések születtek, hanem egy olyan fejlesztési szemlélet is kialakult, amely hosszú távon meghatározza a Free Coloring Pages fejlődését.
-A legfontosabb alapelvek:
-* A WordPress keretrendszer, nem maga az alkalmazás. 
-* A My Coloring Book plugin a projekt központi üzleti logikája. 
-* A külső pluginok csak támogató szerepet töltenek be. 
-* A dokumentáció és az architekturális tervezés megelőzi a programozást. 
-* A felhasználó munkája semmilyen körülmények között nem veszhet el. 
-Ezek az elvek biztosítják, hogy a projekt a későbbi fejlesztések során is egységes, jól strukturált és könnyen továbbfejleszthető maradjon.
-
-13. A projekt során kialakított fejlesztési szabályok és munkamódszer
-13.1 A fejezet célja
-Ez a fejezet nem a projekt funkcióiról szól, hanem arról a fejlesztési filozófiáról, amely a közös munka során fokozatosan kialakult.
-A projekt előrehaladtával egyértelművé vált, hogy nem elegendő csak a technikai megoldásokat dokumentálni. Ugyanolyan fontos rögzíteni azt is, hogyan születnek a döntések, milyen sorrendben érdemes dolgozni, és milyen alapelvek szerint kell a jövőbeni fejlesztéseket megtervezni.
-Ezek a szabályok a projekt minden további fejlesztésére érvényesek.
-
-13.2 Először gondolkodunk, utána fejlesztünk
-A projekt egyik legfontosabb szabálya:
-Nem kezdünk programozni addig, amíg nem tudjuk pontosan, mit szeretnénk elkészíteni.
-Ez a gyakorlatban azt jelenti, hogy minden nagyobb funkció előtt:
-* meghatározzuk a problémát; 
-* megvizsgáljuk a lehetséges megoldásokat; 
-* kiválasztjuk a legjobb architektúrát; 
-* dokumentáljuk a döntést; 
-* csak ezután kezdődik az implementáció. 
-Ez a módszer jelentősen csökkenti a későbbi újratervezések számát.
-
-13.3 Az architektúra fontosabb, mint a konkrét technológia
-A fejlesztés során többször felmerült különböző pluginok vagy technológiák használata.
-A végleges szabály:
-Nem azt keressük, hogy melyik plugin tudja megoldani a feladatot, hanem azt, hogy milyen architektúra szolgálja legjobban a projekt céljait.
-Ha ehhez egy plugin jól illeszkedik, használjuk.
-Ha nem, saját megoldást készítünk.
-
-13.4 A pluginok csak eszközök
-A projekt során tudatos döntés született arról, hogy:
-* a WordPress nem határozhatja meg az alkalmazás működését; 
-* a külső bővítmények nem irányíthatják az üzleti logikát. 
-A pluginok szerepe:
-* infrastruktúra biztosítása; 
-* technikai feladatok ellátása; 
-* kész funkciók újrahasznosítása. 
-Minden üzleti döntés és folyamat a My Coloring Book pluginban marad.
-
-13.5 Egy funkciónak egy felelőse legyen
-A projekt során következetesen alkalmazott elv:
-Egy funkcióért mindig csak egy komponens feleljen.
-Például:
-Funkció	Felelős
-Felhasználók	WordPress
-Login	WP User Manager
-Register	WP User Manager
-Dashboard	My Coloring Book
-Könyvek	My Coloring Book
-PDF	My Coloring Book
-Premium	My Coloring Book
-Favorites	My Coloring Book
-Ez megakadályozza a felelősségi körök összemosódását.
-
-13.6 Nem írunk felesleges kódot
-A projekt során több alkalommal is felmerült, hogy bizonyos funkciókat saját fejlesztéssel is meg lehetne valósítani.
-A végleges szabály:
-* ha egy stabil, ingyenes és jól karbantartott megoldás rendelkezésre áll, akkor azt használjuk; 
-* csak azt fejlesztjük saját magunk, ami valóban egyedi vagy stratégiai jelentőségű. 
-Ez csökkenti a fejlesztési időt és a karbantartási költségeket.
-
-13.7 Minden nagyobb döntést dokumentálni kell
-A dokumentáció nem opcionális.
-Minden jelentős döntésről rögzíteni kell:
-* mi volt a probléma; 
-* milyen alternatívák merültek fel; 
-* melyiket választottuk; 
-* miért ezt választottuk; 
-* milyen következményei vannak a döntésnek. 
-Ez biztosítja, hogy a későbbi fejlesztések során a döntések háttere is ismert maradjon.
-
-13.8 A felhasználói élmény elsőbbséget élvez
-Ha technikai és UX szempontok ütköznek, akkor minden esetben meg kell vizsgálni, hogyan lehet a felhasználói élményt megőrizni.
-A projekt során többször is ennek megfelelően született döntés:
-* késleltetett regisztráció; 
-* automatikus folytatás; 
-* Pending Action; 
-* Visitor → User Merge. 
-
-13.9 Nem építünk fizetős funkciókra
-A projekt egyik tudatos célja, hogy a lehető legkevesebb fizetős bővítményre támaszkodjon.
-Ennek okai:
-* kisebb költségek; 
-* nagyobb rugalmasság; 
-* jobb kontroll; 
-* kisebb vendor lock-in. 
-Ha egy fizetős funkció stratégiailag fontos, inkább saját fejlesztés készül.
-
-13.10 Minden új funkció illeszkedjen a User Flow-ba
-A projekt során kialakult szabály:
-Egy funkció nem önmagában létezik.
-Minden új fejlesztésnél meg kell határozni:
-* honnan érkezik a felhasználó; 
-* mit szeretne elérni; 
-* mi történik a háttérben; 
-* hová jut a folyamat végén. 
-Ez biztosítja az egységes felhasználói élményt.
-
-13.11 A Dashboard mindig a felhasználó munkájáról szól
-A Dashboard fejlesztésénél külön szabály született:
-Nem adminisztrációs központ.
-Nem profilkezelő.
-Hanem:
-A felhasználó alkotásainak központja.
-Ez minden jövőbeni Dashboard-fejlesztés alapelve.
-
-13.12 A projekt moduláris
-A rendszer minden nagyobb része önálló modulnak tekintendő.
-Például:
-* Books; 
-* PDF; 
-* Favorites; 
-* Premium; 
-* Dashboard; 
-* Visitor ID; 
-* Download History. 
-Ez lehetővé teszi a fokozatos fejlesztést és a könnyebb karbantartást.
-
-13.13 A jövőbeni bővítés mindig szempont
-A fejlesztések során nem csak a jelenlegi igényeket vesszük figyelembe.
-Minden új komponensnél meg kell vizsgálni:
-* bővíthető-e; 
-* cserélhető-e; 
-* skálázható-e. 
-Ezért készült például már most olyan architektúra, amely támogatja a későbbi:
-* WooCommerce integrációt; 
-* Social Logint; 
-* AI Cover funkciót; 
-* Cloud Backupot. 
-
-13.14 Nem félünk elvetni korábbi ötleteket
-A projekt során többször is előfordult, hogy egy korábbi elképzelést később módosítottunk vagy teljesen elvetettünk.
-Ez nem hiba, hanem tudatos tervezési folyamat.
-A végleges döntés mindig a projekt egészének érdekeit szolgálja.
-
-13.15 Egyszerűség minden szinten
-A projekt egyik legfontosabb alapelve:
-A legegyszerűbb jól működő megoldás a legjobb megoldás.
-Ez igaz:
-* a felhasználói felületre; 
-* a kódra; 
-* az architektúrára; 
-* a dokumentációra. 
-Kerülni kell a túltervezést.
-
-13.16 ChatGPT használatának munkamódszere
-A projekt során kialakult egy hatékony együttműködési forma is.
-A jellemző munkafolyamat:
-1. Ötlet vagy probléma felvetése. 
-2. Alternatívák áttekintése. 
-3. Közös döntés. 
-4. Dokumentáció elkészítése. 
-5. Fejlesztési specifikáció készítése. 
-6. Implementáció. 
-Ez a módszer jelentősen javította a döntések minőségét.
-
-13.17 A projekt dokumentációja élő dokumentum
-A projektátadó dokumentum nem tekinthető lezártnak.
-Minden jelentős fejlesztés után frissíteni kell:
-* a döntéseket; 
-* az architektúrát; 
-* a User Flow-t; 
-* a Roadmapet; 
-* a technikai megjegyzéseket. 
-Így a dokumentáció mindig tükrözi a projekt aktuális állapotát.
-
-13.18 A hosszú távú cél változatlan
-A projekt során számos részlet változott, de a végső cél végig ugyanaz maradt:
-Egy professzionális, saját fejlesztésű online Coloring Book platform létrehozása, amely a WordPress stabil alapjaira épül, de működésében egy modern webalkalmazásként viselkedik.
-Minden fejlesztési döntést ennek a célnak kell alárendelni.
-
-Fejezet összefoglalása
-A Free Coloring Pages projekt fejlesztése során nemcsak egy alkalmazás architektúrája alakult ki, hanem egy következetes munkamódszer is.
-A legfontosabb szabályok:
-* Először tervezünk, csak utána fejlesztünk. 
-* Az architektúra fontosabb, mint az aktuálisan rendelkezésre álló technológia. 
-* A pluginok csak eszközök, az üzleti logika mindig saját fejlesztés marad. 
-* Minden nagyobb döntést dokumentálunk. 
-* A felhasználói élmény elsőbbséget élvez a technikai egyszerűséggel szemben. 
-* A rendszer moduláris, könnyen bővíthető és hosszú távon fenntartható. 
-Ezek az alapelvek biztosítják, hogy a projekt a későbbi fejlesztések során is egységes szemlélet szerint fejlődjön, és bármely új fejlesztő vagy új ChatGPT beszélgetés gyorsan fel tudja venni a munka fonalát.
-@inddigoo
-Comment
-</p>
-</body>
-</html>
